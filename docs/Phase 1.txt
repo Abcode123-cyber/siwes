@@ -1,0 +1,815 @@
+# PHASE 1 – FOUNDATION, ACADEMIC STRUCTURE AND SIWES MANAGEMENT
+
+## PHASE OVERVIEW
+
+Phase 1 establishes the foundation of the entire SIWES Monitoring and Attendance System.
+
+This phase focuses on setting up the institution's academic structure, user management, SIWES configuration, organization management, and placement workflows before attendance monitoring begins.
+
+At the completion of this phase, the institution should be able to:
+
+* Configure academic structure
+* Manage users
+* Manage SIWES exercises
+* Manage organizations
+* Approve student organizations
+* Manage placements
+* Assign supervisors
+* Track student SIWES status
+
+Attendance, activity tracking, evaluations, and reports are not implemented in this phase.
+
+---
+
+# PHASE 1 MODULES
+
+## MODULE 1: UNIFIED AUTHENTICATION SYSTEM
+
+### Objective
+
+Provide secure access to the system using a single login page for all users.
+
+---
+
+### Supported Users
+
+* System Administrator
+* Department SIWES Coordinator
+* Industrial Supervisor
+* Student
+
+---
+
+### Features
+
+#### Login
+
+Users login through one portal.
+
+Required:
+
+* Username or Email
+* Password
+
+---
+
+#### Role Detection
+
+After successful login:
+
+System automatically identifies:
+
+* Administrator
+* Coordinator
+* Supervisor
+* Student
+
+and redirects to the appropriate dashboard.
+
+---
+
+#### Logout
+
+System should:
+
+* Destroy Session
+* Redirect to Login Page
+
+---
+
+#### Password Reset
+
+Users can:
+
+* Reset Password
+* Change Password
+
+---
+
+### Deliverables
+
+✓ Unified Login Page
+
+✓ Role-Based Redirect
+
+✓ Session Management
+
+✓ Password Management
+
+---
+
+# MODULE 2: ACADEMIC STRUCTURE MANAGEMENT
+
+## Objective
+
+Allow administrators to configure the institution's academic hierarchy.
+
+---
+
+## Faculty / Institute Management
+
+Administrator can:
+
+* Add Faculty
+* Edit Faculty
+* Activate Faculty
+* Deactivate Faculty
+
+Examples:
+
+* Institute of Technology
+* Institute of Applied Sciences
+
+---
+
+## Department Management
+
+Administrator can:
+
+* Add Department
+* Edit Department
+* Activate Department
+* Deactivate Department
+
+Examples:
+
+* Computer Science
+* Statistics
+
+---
+
+## Programme Management
+
+Administrator can:
+
+* Add Programme
+* Edit Programme
+* Activate Programme
+* Deactivate Programme
+
+Examples:
+
+* ND Computer Science
+* HND Computer Science
+
+---
+
+## Level Management
+
+Administrator can:
+
+* Add Level
+* Edit Level
+* Activate Level
+* Deactivate Level
+
+Examples:
+
+* ND I
+* ND II
+* HND I
+* HND II
+
+---
+
+## Study Mode Management
+
+Administrator can:
+
+* Add Mode
+* Edit Mode
+* Activate Mode
+* Deactivate Mode
+
+Examples:
+
+* FT
+* PT
+* ODFeL
+
+---
+
+## Academic Session Management
+
+Administrator can:
+
+* Create Session
+* Edit Session
+* Activate Session
+* Set Current Session
+
+Examples:
+
+* 2024/2025
+* 2025/2026
+
+---
+
+### Important Rule
+
+Only one academic session can be current at a time.
+
+---
+
+### Deliverables
+
+✓ Complete Academic Structure Setup
+
+✓ Current Session Management
+
+✓ Academic Configuration Ready
+
+---
+
+# MODULE 3: USER MANAGEMENT
+
+## Objective
+
+Manage all system users.
+
+---
+
+## Administrator Management
+
+Can:
+
+* Add Administrator
+* Edit Administrator
+* Activate Administrator
+
+---
+
+## Coordinator Management
+
+Can:
+
+* Add Coordinator
+* Assign Department
+* Edit Coordinator
+* Activate Coordinator
+
+---
+
+### Important Rule
+
+One coordinator may manage one or more departments depending on institutional policy.
+
+---
+
+## Supervisor Management
+
+Can:
+
+* Add Supervisor
+* Edit Supervisor
+* Activate Supervisor
+
+---
+
+## Student Management
+
+Can:
+
+* Add Student
+* Edit Student
+* Activate Student
+* Deactivate Student
+* View Profile
+
+---
+
+### Student Academic Information
+
+Every student must belong to:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+
+---
+
+### Bulk Student Import
+
+Supported Formats:
+
+* Excel
+* CSV
+
+Import Fields:
+
+* Matric Number
+* Student Name
+* Email
+* Phone Number
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+
+---
+
+### Deliverables
+
+✓ User Management
+
+✓ Student Import
+
+✓ Profile Management
+
+✓ Department Assignment
+
+---
+
+# MODULE 4: SIWES CONFIGURATION MANAGEMENT
+
+## Objective
+
+Configure institution-wide SIWES settings.
+
+---
+
+## SIWES Exercise Setup
+
+Administrator can create:
+
+Example:
+
+```text id="t6v8m4"
+2025/2026 SIWES Exercise
+```
+
+---
+
+## Configuration Fields
+
+* Exercise Name
+* Academic Session
+* Start Date
+* End Date
+* Attendance Radius
+* Eligible Levels
+* Status
+
+---
+
+## Example
+
+```text id="v8q2n5"
+Exercise:
+2025/2026 SIWES Exercise
+
+Start:
+01-Aug-2026
+
+End:
+31-Jan-2027
+
+Attendance Radius:
+100 Meters
+
+Eligible Levels:
+ND II
+HND I
+```
+
+---
+
+### Deliverables
+
+✓ SIWES Exercise Setup
+
+✓ Attendance Radius Configuration
+
+✓ Eligibility Configuration
+
+---
+
+# MODULE 5: ORGANIZATION MANAGEMENT
+
+## Objective
+
+Manage organizations participating in SIWES.
+
+---
+
+## Organization Directory
+
+Store:
+
+* Organization Name
+* Contact Person
+* Phone
+* Email
+* Address
+* Latitude
+* Longitude
+
+---
+
+## Coordinator Organization Management
+
+Coordinator can:
+
+* Add Organization
+* Edit Organization
+* Activate Organization
+* Deactivate Organization
+
+---
+
+## Administrator Organization Management
+
+Administrator can:
+
+* View All Organizations
+* Manage All Organizations
+
+---
+
+### Deliverables
+
+✓ Organization Directory
+
+✓ Organization Management
+
+✓ Location Registration
+
+---
+
+# MODULE 6: ORGANIZATION REQUEST MANAGEMENT
+
+## Objective
+
+Allow students to submit organizations for approval.
+
+---
+
+## Student Submission
+
+Student can submit:
+
+* Organization Name
+* Address
+* Contact Person
+* Phone Number
+* Email
+* GPS Coordinates
+
+---
+
+## Request Status
+
+* Pending
+* Approved
+* Rejected
+
+---
+
+## Coordinator Review
+
+Coordinator can:
+
+* Approve
+* Reject
+* Request Correction
+
+---
+
+## Approval Outcome
+
+Approved request:
+
+* Creates official organization record.
+* Makes organization available for placement.
+
+---
+
+### Deliverables
+
+✓ Student Organization Requests
+
+✓ Approval Workflow
+
+✓ Organization Conversion Process
+
+---
+
+# MODULE 7: PLACEMENT MANAGEMENT
+
+## Objective
+
+Manage student placements.
+
+---
+
+## Placement Creation
+
+Coordinator can create placement using:
+
+* Student
+* Organization
+* Supervisor
+* SIWES Exercise
+
+---
+
+## Placement Status
+
+* Pending
+* Approved
+* Rejected
+* Completed
+
+---
+
+## Placement Approval
+
+Coordinator approves placement.
+
+---
+
+## Supervisor Assignment
+
+Coordinator assigns:
+
+* Industrial Supervisor
+
+to placement.
+
+---
+
+### Important Rule
+
+A student can only have one active placement per SIWES exercise.
+
+---
+
+### Deliverables
+
+✓ Placement Management
+
+✓ Placement Approval
+
+✓ Supervisor Assignment
+
+---
+
+# MODULE 8: STUDENT SIWES STATUS MANAGEMENT
+
+## Objective
+
+Provide visibility into student SIWES progress.
+
+---
+
+## Status Types
+
+### Not Eligible
+
+Student level not eligible.
+
+---
+
+### Awaiting Placement
+
+Student has no placement.
+
+---
+
+### Placement Pending Approval
+
+Placement awaiting review.
+
+---
+
+### Placement Approved
+
+Placement approved.
+
+---
+
+### SIWES Starts Soon
+
+Countdown active.
+
+---
+
+### SIWES Active
+
+Attendance and activities available.
+
+---
+
+### SIWES Completed
+
+Exercise completed.
+
+---
+
+### Deliverables
+
+✓ Status Tracking
+
+✓ Student Visibility
+
+✓ Placement Awareness
+
+---
+
+# MODULE 9: DASHBOARD FOUNDATION
+
+## Administrator Dashboard
+
+Display:
+
+* Total Students
+* Total Coordinators
+* Total Supervisors
+* Total Organizations
+* Active Placements
+* Current Session
+* Current SIWES Exercise
+
+---
+
+## Coordinator Dashboard
+
+Display:
+
+* Department Students
+* Pending Requests
+* Placements
+* Organizations
+
+---
+
+## Supervisor Dashboard
+
+Display:
+
+* Assigned Students
+* Active Placements
+
+---
+
+## Student Dashboard
+
+Display:
+
+* SIWES Status
+* Placement Information
+* Assigned Supervisor
+* Organization Information
+
+---
+
+### If SIWES Has Not Started
+
+Display:
+
+```text id="h5z1q7"
+SIWES Begins In
+
+14 Days
+08 Hours
+20 Minutes
+```
+
+---
+
+### Deliverables
+
+✓ Dashboard Foundation
+
+✓ Status Monitoring
+
+✓ Countdown Display
+
+---
+
+# PHASE 1 TESTING CHECKLIST
+
+## Authentication
+
+✓ Login Works
+
+✓ Logout Works
+
+✓ Password Reset Works
+
+✓ Role Detection Works
+
+---
+
+## Academic Structure
+
+✓ Faculty CRUD
+
+✓ Department CRUD
+
+✓ Programme CRUD
+
+✓ Level CRUD
+
+✓ Study Mode CRUD
+
+✓ Session CRUD
+
+---
+
+## User Management
+
+✓ Student Creation
+
+✓ Student Import
+
+✓ Coordinator Creation
+
+✓ Supervisor Creation
+
+---
+
+## SIWES Configuration
+
+✓ Exercise Creation
+
+✓ Session Assignment
+
+✓ Radius Configuration
+
+---
+
+## Organization Management
+
+✓ Organization Creation
+
+✓ Organization Request Submission
+
+✓ Organization Approval
+
+✓ Organization Rejection
+
+---
+
+## Placement Management
+
+✓ Placement Creation
+
+✓ Placement Approval
+
+✓ Supervisor Assignment
+
+---
+
+## Dashboards
+
+✓ Admin Dashboard
+
+✓ Coordinator Dashboard
+
+✓ Supervisor Dashboard
+
+✓ Student Dashboard
+
+---
+
+# PHASE 1 SUCCESS CRITERIA
+
+Phase 1 is complete when:
+
+✓ Academic Structure is fully operational.
+
+✓ Users can authenticate successfully.
+
+✓ Students can be imported and managed.
+
+✓ Coordinators can manage department data.
+
+✓ SIWES exercises can be configured.
+
+✓ Students can submit organization requests.
+
+✓ Coordinators can approve organizations.
+
+✓ Placements can be created and approved.
+
+✓ Supervisors can be assigned.
+
+✓ Student SIWES statuses update correctly.
+
+✓ Dashboard summaries display correctly.
+
+✓ Role-Based Access Control works correctly.
+
+✓ Audit logs capture critical actions.
+
+---
+
+# PHASE 1 DELIVERABLE
+
+A fully functional institutional SIWES management foundation capable of managing academic structures, users, SIWES exercises, organizations, placements, supervisors, and student onboarding workflows in preparation for attendance monitoring in Phase 2.

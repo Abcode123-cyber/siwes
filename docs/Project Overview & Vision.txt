@@ -1,0 +1,232 @@
+# PROJECT OVERVIEW AND SYSTEM VISION
+
+## PROJECT TITLE
+
+**Web-Based SIWES Monitoring and Attendance System Using Location-Based Verification and Activity Tracking**
+
+---
+
+# PROJECT OVERVIEW
+The Student Industrial Work Experience Scheme (SIWES) is an important academic programme designed to provide students with practical industrial experience relevant to their field of study. It serves as a bridge between classroom learning and real-world professional practice by exposing students to actual work environments before graduation.
+
+Despite its importance, the management and monitoring of SIWES activities in many tertiary institutions remain largely manual. Attendance records are often maintained using paper-based registers, student activities are documented manually in logbooks, and supervision is usually limited due to logistical challenges. These challenges make it difficult for institutions to effectively monitor students, verify attendance, assess participation, and ensure that students are genuinely engaged in their industrial training.
+
+The Web-Based SIWES Monitoring and Attendance System is designed to address these challenges by providing a centralized digital platform for managing the complete SIWES lifecycle. The system enables institutions to manage students, organizations, supervisors, placements, attendance records, activity submissions, evaluations, and reports through a single integrated platform.
+
+The system leverages location-based verification technology to ensure that attendance can only be recorded when a student is physically present at an approved SIWES organization. It also provides a structured mechanism for daily activity tracking, supervisor feedback, student evaluation, and administrative monitoring.
+
+The platform is designed to support Polytechnics, Universities, Colleges of Education, and other tertiary institutions operating SIWES programmes.
+
+---
+
+# SYSTEM VISION
+
+The vision of this project is to create a reliable, transparent, secure, and scalable SIWES management platform that improves accountability, reduces attendance fraud, enhances supervision, and provides institutions with real-time visibility into student industrial training activities.
+
+The system aims to replace manual processes with digital workflows while maintaining simplicity, usability, and institutional compliance.
+
+The platform should become a complete SIWES management ecosystem capable of supporting:
+
+* Student onboarding
+* Academic structure management
+* SIWES planning and configuration
+* Organization management
+* Placement management
+* Attendance monitoring
+* Activity tracking
+* Supervisor engagement
+* Student evaluation
+* Performance reporting
+
+---
+
+# PROBLEM STATEMENT
+
+Many institutions face several challenges during SIWES administration, including:
+
+* Difficulty verifying student attendance.
+* Falsification of attendance records.
+* Limited supervision due to geographical constraints.
+* Manual logbook documentation.
+* Delayed student evaluations.
+* Lack of centralized student monitoring.
+* Inefficient reporting processes.
+* Difficulty tracking student progress.
+* Poor visibility into SIWES participation across departments.
+
+These challenges reduce the effectiveness of SIWES programmes and make it difficult for institutions to accurately assess student participation and performance.
+
+---
+
+# PROPOSED SOLUTION
+
+The proposed solution is a web-based platform that digitizes the entire SIWES process from placement registration to final evaluation.
+
+The system introduces:
+
+### Academic Structure Management
+
+Management of:
+
+* Faculties / Institutes
+* Departments
+* Programmes
+* Levels
+* Study Modes
+* Academic Sessions
+
+---
+
+### SIWES Configuration Management
+
+Management of:
+
+* SIWES Exercise
+* SIWES Start Date
+* SIWES End Date
+* Attendance Radius
+* Eligible Student Levels
+
+---
+
+### Placement Management
+
+Support for:
+
+* Student-submitted organization requests
+* Coordinator-created organizations
+* Placement approval workflow
+* Supervisor assignment
+
+---
+
+### Attendance Verification
+
+Attendance can only be recorded when:
+
+* Student has an approved placement.
+* SIWES exercise is active.
+* GPS verification is successful.
+* Attendance has not already been recorded for the day.
+* Attendance selfie evidence is captured.
+
+---
+
+### Activity Tracking
+
+Students can:
+
+* Submit daily activities.
+* Upload images.
+* Upload videos.
+* Maintain digital work records.
+
+---
+
+### Supervision
+
+Industrial Supervisors can:
+
+* Monitor attendance.
+* Review activities.
+* Provide feedback.
+* Evaluate students.
+
+---
+
+### Reporting
+
+Generate:
+
+* Attendance Reports
+* Activity Reports
+* Evaluation Reports
+* Student Performance Reports
+* Department Reports
+
+---
+
+# TARGET USERS
+
+The system is designed for four major user groups.
+
+## System Administrator
+
+Responsible for institution-wide management.
+
+Can manage:
+
+* Academic structure
+* Users
+* SIWES configuration
+* Reports
+* System settings
+
+---
+
+## Department SIWES Coordinator
+
+Responsible for managing SIWES operations within a specific department.
+
+Can:
+
+* Manage department students
+* Manage organizations
+* Approve organization requests
+* Approve placements
+* Assign supervisors
+* Monitor attendance
+* Monitor activities
+
+---
+
+## Industrial Supervisor
+
+Responsible for supervising assigned students.
+
+Can:
+
+* Monitor attendance
+* Review activities
+* Provide feedback
+* Evaluate students
+
+---
+
+## Student
+
+Responsible for participating in SIWES activities.
+
+Can:
+
+* Submit organization requests
+* View placement status
+* Mark attendance
+* Submit activities
+* View feedback
+* View evaluation results
+
+---
+
+# SYSTEM OBJECTIVES
+
+The primary objectives of the system are to:
+
+1. Digitize SIWES monitoring processes.
+2. Improve attendance verification through location-based validation.
+3. Reduce attendance fraud.
+4. Improve supervisor engagement.
+5. Simplify activity tracking and documentation.
+6. Provide centralized student monitoring.
+7. Improve reporting and decision-making.
+8. Increase accountability among SIWES participants.
+9. Enhance institutional oversight of industrial training programmes.
+10. Provide a scalable platform for future institutional growth.
+
+---
+
+# EXPECTED OUTCOME
+
+Upon successful implementation, the system will provide institutions with a comprehensive platform for managing and monitoring SIWES activities while improving transparency, efficiency, accountability, and supervision.
+
+The platform will enable administrators, coordinators, supervisors, and students to collaborate effectively throughout the entire SIWES exercise, from placement approval to final evaluation, thereby enhancing the overall quality and effectiveness of industrial training programmes.

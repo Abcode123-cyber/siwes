@@ -1,0 +1,771 @@
+# USER INTERFACE (UI/UX) ARCHITECTURE AND DASHBOARD DESIGN
+
+## OVERVIEW
+
+The User Interface (UI) and User Experience (UX) architecture defines how users interact with the SIWES Monitoring and Attendance System.
+
+The design should prioritize:
+
+* Simplicity
+* Professionalism
+* Responsiveness
+* Accessibility
+* Performance
+* Ease of Use
+
+The interface should feel like a modern institutional management platform rather than a typical student project.
+
+Students should be able to use the system comfortably on mobile devices while coordinators, supervisors, and administrators should have powerful desktop dashboards.
+
+---
+
+# DESIGN PHILOSOPHY
+
+The interface should follow:
+
+### Clean Design
+
+* Minimal clutter
+* Clear navigation
+* Easy readability
+
+---
+
+### Consistent Design
+
+All modules should use:
+
+* Same buttons
+* Same cards
+* Same colors
+* Same tables
+* Same modal design
+
+---
+
+### Mobile First
+
+Students will mostly access the system through mobile devices.
+
+Attendance and activity submission should be optimized for mobile usage.
+
+---
+
+### Fast Navigation
+
+Users should reach important actions within one or two clicks.
+
+---
+
+# APPLICATION LAYOUT
+
+The system shall use a standard enterprise dashboard layout.
+
+```text id="0j4v7s"
++---------------------------------------------------+
+|                    TOP NAVBAR                     |
++---------------------------------------------------+
+| SIDEBAR |                                         |
+| MENU    |          MAIN CONTENT AREA              |
+|          |                                         |
+|          |                                         |
++---------------------------------------------------+
+```
+
+---
+
+# TOP NAVIGATION BAR
+
+## Components
+
+### System Logo
+
+Displays institution logo.
+
+---
+
+### System Name
+
+Example:
+
+```text id="d4v7m0"
+SIWES Monitoring System
+```
+
+---
+
+### Notifications
+
+Displays:
+
+* Placement Approval
+* Organization Approval
+* Feedback Alerts
+* Evaluation Alerts
+
+---
+
+### User Profile
+
+Contains:
+
+* Profile
+* Change Password
+* Logout
+
+---
+
+# SIDEBAR NAVIGATION
+
+Sidebar changes based on user role.
+
+---
+
+# ADMIN SIDEBAR
+
+```text id="t6w3f5"
+Dashboard
+
+Academic Structure
+    - Faculties
+    - Departments
+    - Programmes
+    - Levels
+    - Study Modes
+    - Sessions
+
+Users
+    - Students
+    - Coordinators
+    - Supervisors
+    - Administrators
+
+SIWES Configuration
+
+Organizations
+
+Placements
+
+Reports
+
+Settings
+
+Audit Logs
+```
+
+---
+
+# COORDINATOR SIDEBAR
+
+```text id="7m3w0d"
+Dashboard
+
+Students
+
+Organizations
+
+Organization Requests
+
+Placements
+
+Attendance
+
+Activities
+
+Reports
+```
+
+---
+
+# SUPERVISOR SIDEBAR
+
+```text id="4q6t9b"
+Dashboard
+
+Assigned Students
+
+Attendance
+
+Activities
+
+Feedback
+
+Evaluations
+```
+
+---
+
+# STUDENT SIDEBAR
+
+```text id="g9u8q3"
+Dashboard
+
+Profile
+
+Organization Request
+
+Attendance
+
+Activities
+
+Feedback
+
+Evaluation
+```
+
+---
+
+# DASHBOARD DESIGN PRINCIPLES
+
+All dashboards should contain:
+
+### Summary Cards
+
+Quick statistics.
+
+---
+
+### Recent Activities
+
+Latest records.
+
+---
+
+### Action Buttons
+
+Frequently used actions.
+
+---
+
+### Analytics
+
+Charts and trends.
+
+---
+
+# ADMIN DASHBOARD
+
+## Summary Cards
+
+Display:
+
+```text id="p4y2z6"
+Total Students
+
+Total Coordinators
+
+Total Supervisors
+
+Total Organizations
+
+Active Placements
+
+Attendance Today
+```
+
+---
+
+## Analytics Section
+
+Display:
+
+* Attendance Trends
+* Activity Trends
+* Placement Statistics
+
+---
+
+## Quick Actions
+
+Buttons:
+
+```text id="z7v8f0"
+Add Student
+
+Import Students
+
+Add Coordinator
+
+Create SIWES Exercise
+```
+
+---
+
+## Recent Activities
+
+Display:
+
+* Recent Placements
+* Recent Attendance
+* Recent Organization Requests
+
+---
+
+# COORDINATOR DASHBOARD
+
+## Summary Cards
+
+Display:
+
+```text id="m1k5r8"
+Department Students
+
+Pending Organization Requests
+
+Approved Placements
+
+Attendance Compliance
+
+Activity Compliance
+```
+
+---
+
+## Quick Actions
+
+```text id="n8s0c4"
+Import Students
+
+Add Organization
+
+Approve Requests
+
+Create Placement
+```
+
+---
+
+## Department Monitoring
+
+Display:
+
+* Students Without Placements
+* Students Without Attendance
+* Students Without Activities
+
+---
+
+# SUPERVISOR DASHBOARD
+
+## Summary Cards
+
+Display:
+
+```text id="b9q1m7"
+Assigned Students
+
+Attendance Reviews
+
+Activity Reviews
+
+Pending Evaluations
+```
+
+---
+
+## Recent Activities
+
+Display:
+
+* Recent Attendance
+* Recent Activity Submissions
+
+---
+
+## Quick Actions
+
+```text id="q5v2h0"
+Review Activities
+
+Provide Feedback
+
+Complete Evaluation
+```
+
+---
+
+# STUDENT DASHBOARD
+
+## MOST IMPORTANT DASHBOARD
+
+The Student Dashboard should immediately show SIWES status.
+
+---
+
+## SIWES STATUS CARD
+
+Possible States:
+
+### Not Eligible
+
+```text id="w3z9n2"
+You are not eligible for SIWES.
+```
+
+---
+
+### Awaiting Placement
+
+```text id="x7c5j1"
+You have not been assigned to any organization.
+```
+
+---
+
+### Placement Pending Approval
+
+```text id="u4b8m9"
+Your placement request is awaiting approval.
+```
+
+---
+
+### Placement Approved
+
+Display:
+
+```text id="y2d6r7"
+Organization Name
+
+Assigned Supervisor
+
+Start Date
+
+End Date
+```
+
+---
+
+### SIWES Active
+
+Display:
+
+```text id="e8m4p2"
+SIWES Currently Active
+```
+
+---
+
+### SIWES Completed
+
+Display:
+
+```text id="r1k7w5"
+SIWES Exercise Completed
+```
+
+---
+
+# SIWES COUNTDOWN CARD
+
+When SIWES has not started:
+
+Display:
+
+```text id="j5t9x0"
+SIWES Begins In
+
+14 Days
+
+08 Hours
+
+35 Minutes
+```
+
+---
+
+This countdown should update automatically.
+
+---
+
+# TODAY'S ATTENDANCE CARD
+
+Display:
+
+### Attendance Already Marked
+
+```text id="s0w6n3"
+Status: Marked
+
+Time: 08:15 AM
+```
+
+---
+
+### Attendance Pending
+
+Display:
+
+```text id="f4m8r1"
+Mark Attendance
+```
+
+button.
+
+---
+
+# ATTENDANCE PAGE DESIGN
+
+## Components
+
+### Organization Information
+
+Display:
+
+* Organization Name
+* Address
+* Supervisor
+
+---
+
+### Attendance Status
+
+Display today's attendance status.
+
+---
+
+### GPS Status
+
+Display:
+
+```text id="k7p2z6"
+Location Verified
+```
+
+or
+
+```text id="t1v5n9"
+Location Not Available
+```
+
+---
+
+### Selfie Capture Section
+
+Display:
+
+```text id="r8m3x7"
+Open Camera
+```
+
+button.
+
+Preview captured image before submission.
+
+---
+
+### Mark Attendance Button
+
+Only enabled when:
+
+✓ GPS Valid
+
+✓ Selfie Captured
+
+✓ SIWES Active
+
+---
+
+# ACTIVITY PAGE DESIGN
+
+## Components
+
+### Activity Form
+
+Fields:
+
+* Activity Title
+* Work Category
+* Activity Description
+
+---
+
+### Evidence Upload
+
+Allow:
+
+* Image Upload
+* Video Upload
+
+---
+
+### Submission History
+
+Display previous activities.
+
+---
+
+# TABLE DESIGN STANDARDS
+
+All tables must support:
+
+### Search
+
+Real-time search.
+
+---
+
+### Filtering
+
+By:
+
+* Date
+* Session
+* Department
+* Status
+
+---
+
+### Pagination
+
+Server-side pagination.
+
+---
+
+### Sorting
+
+Column sorting.
+
+---
+
+# MODAL DESIGN STANDARDS
+
+Use reusable Bootstrap modals.
+
+Examples:
+
+* Add Student
+* Add Organization
+* Approve Request
+* View Activity
+
+---
+
+# FORM DESIGN STANDARDS
+
+Every form should include:
+
+### Validation
+
+Client-side and server-side.
+
+---
+
+### AJAX Submission
+
+No full page reloads.
+
+---
+
+### SweetAlert Responses
+
+Success and error messages.
+
+---
+
+# COLOR SYSTEM
+
+Recommended Color Palette:
+
+### Primary
+
+Institution Brand Color
+
+Example:
+
+```text id="v6p8m4"
+#0D6EFD
+```
+
+---
+
+### Success
+
+```text id="c3t7r2"
+Green
+```
+
+Used for:
+
+* Attendance Marked
+* Approved Records
+
+---
+
+### Warning
+
+```text id="a9n5q1"
+Orange
+```
+
+Used for:
+
+* Pending Records
+
+---
+
+### Danger
+
+```text id="h7w2m8"
+Red
+```
+
+Used for:
+
+* Rejected Records
+* Errors
+
+---
+
+# MOBILE RESPONSIVENESS
+
+The following features must be optimized for mobile devices:
+
+### Attendance
+
+* GPS Verification
+* Selfie Capture
+* Attendance Submission
+
+---
+
+### Activities
+
+* Activity Submission
+* Evidence Upload
+
+---
+
+### Student Dashboard
+
+* SIWES Status
+* Countdown
+* Attendance
+
+---
+
+# USER EXPERIENCE GOALS
+
+The interface should ensure:
+
+✓ Minimal Learning Curve
+
+✓ Fast Navigation
+
+✓ Mobile Compatibility
+
+✓ Clear Status Visibility
+
+✓ Simple Attendance Process
+
+✓ Simple Activity Submission
+
+✓ Consistent Design Across Modules
+
+✓ Professional Institutional Appearance
+
+---
+
+# FINAL UI/UX GOAL
+
+The system should provide a modern, responsive, and user-friendly experience that allows administrators, coordinators, supervisors, and students to perform their responsibilities efficiently while maintaining a professional institutional appearance suitable for real-world deployment.

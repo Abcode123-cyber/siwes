@@ -1,0 +1,713 @@
+# SECURITY ARCHITECTURE AND BUSINESS RULES
+
+## OVERVIEW
+
+The Security Architecture and Business Rules define how the SIWES Monitoring and Attendance System protects data, enforces institutional policies, prevents abuse, and ensures that all SIWES processes follow approved workflows.
+
+The system must implement security at multiple levels:
+
+* Authentication Security
+* Authorization Security
+* Attendance Security
+* Data Validation
+* File Security
+* Audit Logging
+* Business Rule Enforcement
+
+Every action performed within the system must comply with these rules.
+
+---
+
+# AUTHENTICATION SECURITY
+
+## Unified Authentication System
+
+The application shall use a single login page for all users.
+
+Supported Roles:
+
+* System Administrator
+* Department SIWES Coordinator
+* Industrial Supervisor
+* Student
+
+---
+
+## Password Security
+
+Passwords must never be stored in plain text.
+
+Use:
+
+```text id="p1q9u5"
+password_hash()
+```
+
+for password encryption.
+
+---
+
+## Password Requirements
+
+Minimum:
+
+* 8 Characters
+* At least 1 Uppercase Letter
+* At least 1 Lowercase Letter
+* At least 1 Number
+
+---
+
+## Account Status Validation
+
+Only active accounts can login.
+
+Example:
+
+```text id="q8m2t7"
+Active = Login Allowed
+
+Inactive = Login Denied
+```
+
+---
+
+## Session Security
+
+After successful login:
+
+Create secure session.
+
+Store:
+
+```text id="k4v8r1"
+user_id
+
+user_type
+
+reference_id
+```
+
+---
+
+## Session Timeout
+
+Automatically logout inactive users after configurable period.
+
+Recommended:
+
+```text id="w3f5d9"
+30 Minutes
+```
+
+---
+
+# AUTHORIZATION SECURITY
+
+## Role-Based Access Control (RBAC)
+
+Every route must verify:
+
+### Authentication
+
+User is logged in.
+
+---
+
+### Authorization
+
+User has permission.
+
+---
+
+## Examples
+
+Administrator:
+
+```text id="z2m7n4"
+/admin/*
+```
+
+---
+
+Coordinator:
+
+```text id="j5p1t8"
+/coordinator/*
+```
+
+---
+
+Supervisor:
+
+```text id="x6r3c0"
+/supervisor/*
+```
+
+---
+
+Student:
+
+```text id="b9w4y7"
+/student/*
+```
+
+---
+
+# DEPARTMENT DATA ISOLATION
+
+## Coordinator Restriction
+
+Coordinators can only access students within their assigned department.
+
+Example:
+
+Computer Science Coordinator
+
+Can Access:
+
+```text id="v1d8m6"
+Computer Science Students
+```
+
+Cannot Access:
+
+```text id="a7n3q2"
+Statistics Students
+
+Accountancy Students
+```
+
+---
+
+# SIWES BUSINESS RULES
+
+## Rule 1
+
+Only eligible students can participate in SIWES.
+
+---
+
+## Rule 2
+
+Student must belong to current academic session.
+
+---
+
+## Rule 3
+
+Student must have approved placement.
+
+---
+
+## Rule 4
+
+Student must have assigned supervisor.
+
+---
+
+## Rule 5
+
+SIWES must be active before attendance and activities become available.
+
+---
+
+# SIWES STATUS RULES
+
+A student can only be in one status at a time.
+
+Possible statuses:
+
+```text id="u2m6v8"
+Not Eligible
+
+Awaiting Placement
+
+Placement Pending Approval
+
+Placement Approved
+
+SIWES Active
+
+SIWES Completed
+```
+
+---
+
+# ORGANIZATION REQUEST RULES
+
+## Student Submission Rules
+
+Students can submit organization requests.
+
+Required:
+
+* Organization Name
+* Address
+* Contact Person
+* Phone
+* GPS Coordinates
+
+---
+
+## Approval Rules
+
+Only:
+
+* Administrator
+* Department Coordinator
+
+can approve requests.
+
+---
+
+## Rejection Rules
+
+Rejected requests must contain reason.
+
+---
+
+# PLACEMENT RULES
+
+## Placement Creation
+
+A placement cannot be created without:
+
+* Student
+* Organization
+* Supervisor
+* SIWES Exercise
+
+---
+
+## Placement Approval
+
+Only Coordinators and Administrators can approve placements.
+
+---
+
+## Placement Status
+
+Allowed:
+
+```text id="n7r4x1"
+Pending
+
+Approved
+
+Rejected
+
+Completed
+```
+
+---
+
+## Active Placement Rule
+
+Student can only have one active placement per SIWES exercise.
+
+---
+
+# ATTENDANCE SECURITY RULES
+
+## Attendance Eligibility
+
+Attendance allowed only when:
+
+✓ Placement Approved
+
+✓ SIWES Active
+
+✓ GPS Verified
+
+✓ Selfie Captured
+
+✓ Attendance Not Previously Marked
+
+---
+
+## GPS Verification Rule
+
+System captures:
+
+```text id="r9m7k4"
+Latitude
+
+Longitude
+
+Accuracy
+```
+
+---
+
+## Location Validation
+
+System calculates distance between:
+
+```text id="s5v1d8"
+Student Location
+
+Organization Location
+```
+
+---
+
+## Radius Rule
+
+Example:
+
+```text id="t3q6m1"
+Allowed Radius = 100 Meters
+```
+
+If:
+
+```text id="u7k9r2"
+Distance <= 100m
+```
+
+Attendance Accepted.
+
+---
+
+If:
+
+```text id="f8w4n6"
+Distance > 100m
+```
+
+Attendance Rejected.
+
+---
+
+## Daily Attendance Rule
+
+Student can only record attendance once per day.
+
+---
+
+## Selfie Capture Rule
+
+Attendance requires selfie capture.
+
+Student must:
+
+* Open Camera
+* Capture Photo
+* Submit Attendance
+
+Attendance cannot proceed without image.
+
+---
+
+## Attendance Timestamp Rule
+
+System-generated timestamp only.
+
+Students cannot edit:
+
+* Date
+* Time
+
+---
+
+# ACTIVITY SUBMISSION RULES
+
+## Eligibility
+
+Activity submission allowed only when:
+
+* SIWES Active
+* Placement Approved
+
+---
+
+## Required Fields
+
+* Activity Title
+* Activity Description
+* Activity Date
+
+---
+
+## Evidence Upload
+
+Optional but recommended.
+
+Allowed:
+
+* Images
+* Videos
+
+---
+
+## Modification Rules
+
+Students can edit activity only before supervisor review.
+
+After review:
+
+Activity becomes locked.
+
+---
+
+# FEEDBACK RULES
+
+Only assigned supervisors can provide feedback.
+
+---
+
+Students:
+
+Can View
+
+Cannot Edit
+
+Cannot Delete
+
+---
+
+# EVALUATION RULES
+
+Only assigned supervisors can evaluate students.
+
+---
+
+## Evaluation Components
+
+### Attendance Score
+
+Based on attendance records.
+
+---
+
+### Activity Score
+
+Based on submitted activities.
+
+---
+
+### Remarks
+
+Supervisor comments.
+
+---
+
+### Recommendation
+
+Final recommendation.
+
+---
+
+## Submission Rule
+
+Completed evaluations become read-only.
+
+---
+
+# FILE UPLOAD SECURITY
+
+## Allowed Image Formats
+
+```text id="e2n7m4"
+jpg
+
+jpeg
+
+png
+
+webp
+```
+
+---
+
+## Allowed Video Formats
+
+```text id="q6w8r1"
+mp4
+
+webm
+```
+
+---
+
+## Maximum File Size
+
+Administrator configurable.
+
+Recommended:
+
+```text id="h3k9t5"
+10MB
+```
+
+---
+
+## Rejected File Types
+
+```text id="x5m8d3"
+exe
+
+bat
+
+php
+
+js
+
+sh
+```
+
+---
+
+# DATA VALIDATION RULES
+
+## Students
+
+Must have unique:
+
+```text id="c8n4w6"
+Matric Number
+```
+
+---
+
+## Supervisors
+
+Must have unique:
+
+```text id="m7q1v9"
+Staff Number
+```
+
+---
+
+## Users
+
+Must have unique:
+
+```text id="d4r8t2"
+Username
+
+Email
+```
+
+---
+
+## Academic Sessions
+
+Only one session can be current.
+
+---
+
+## SIWES Exercises
+
+Only one active SIWES exercise per academic session.
+
+---
+
+# AUDIT LOGGING REQUIREMENTS
+
+The system must record:
+
+### Authentication Events
+
+* Login
+* Logout
+* Password Reset
+
+---
+
+### Placement Events
+
+* Placement Creation
+* Placement Approval
+* Placement Rejection
+
+---
+
+### Organization Events
+
+* Organization Creation
+* Organization Approval
+* Organization Rejection
+
+---
+
+### Attendance Events
+
+* Attendance Submission
+
+---
+
+### Activity Events
+
+* Activity Submission
+* Activity Review
+
+---
+
+### Evaluation Events
+
+* Evaluation Submission
+
+---
+
+# ERROR HANDLING RULES
+
+All system errors must:
+
+* Be logged
+* Return friendly messages
+* Avoid exposing system internals
+
+---
+
+## Example
+
+Do NOT show:
+
+```text id="z1r7k3"
+SQL Error Near Line 25
+```
+
+---
+
+Show:
+
+```text id="g6n4m8"
+An unexpected error occurred. Please try again.
+```
+
+---
+
+# SECURITY BEST PRACTICES
+
+The system must implement:
+
+✓ Password Hashing
+
+✓ Session Protection
+
+✓ CSRF Protection
+
+✓ XSS Protection
+
+✓ Input Validation
+
+✓ File Validation
+
+✓ Audit Logging
+
+✓ Role-Based Access Control
+
+✓ Department-Level Data Isolation
+
+✓ Secure Upload Handling
+
+---
+
+# FINAL SECURITY GOAL
+
+The security architecture should ensure that all SIWES activities are performed by authorized users, all attendance records are verifiable, all student data is protected, and every critical action is traceable.
+
+The business rules should enforce institutional policies and guarantee that the SIWES workflow remains accurate, transparent, accountable, and resistant to abuse or manipulation.

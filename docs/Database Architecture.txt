@@ -1,0 +1,833 @@
+# DATABASE ARCHITECTURE AND ENTITY RELATIONSHIP DESIGN
+
+## OVERVIEW
+
+The database architecture serves as the backbone of the SIWES Monitoring and Attendance System.
+
+The database must be:
+
+* Normalized
+* Scalable
+* Secure
+* Maintainable
+* Optimized for reporting
+* Optimized for analytics
+
+The architecture should avoid unnecessary duplication while ensuring efficient data retrieval and future expansion.
+
+The database follows a relational structure using MySQL 8+.
+
+---
+
+# DATABASE DESIGN PRINCIPLES
+
+The database must follow:
+
+### First Normal Form (1NF)
+
+* No repeating columns
+* Atomic values only
+
+---
+
+### Second Normal Form (2NF)
+
+* Eliminate partial dependency
+
+---
+
+### Third Normal Form (3NF)
+
+* Eliminate redundant data
+* Avoid duplicate storage
+
+---
+
+# DATABASE CATEGORIES
+
+The database is divided into:
+
+## Academic Structure Tables
+
+Stores institutional academic hierarchy.
+
+---
+
+## User Management Tables
+
+Stores users and authentication data.
+
+---
+
+## SIWES Management Tables
+
+Stores organizations, requests, placements, and SIWES configuration.
+
+---
+
+## Attendance Tables
+
+Stores location-based attendance records.
+
+---
+
+## Activity Tracking Tables
+
+Stores activities and evidence.
+
+---
+
+## Evaluation Tables
+
+Stores student assessments.
+
+---
+
+## System Tables
+
+Stores notifications, settings, and logs.
+
+---
+
+# ACADEMIC STRUCTURE TABLES
+
+## faculties
+
+Stores faculties, institutes, schools, or colleges.
+
+### Relationships
+
+Faculty
+
+↓
+
+Departments
+
+---
+
+## departments
+
+Stores departments.
+
+### Relationships
+
+Department
+
+↓
+
+Programmes
+
+Coordinator Assignment
+
+Supervisor Assignment
+
+Student Assignment
+
+---
+
+## programmes
+
+Stores academic programmes.
+
+### Relationships
+
+Programme
+
+↓
+
+Students
+
+---
+
+## levels
+
+Stores academic levels.
+
+Examples:
+
+* ND I
+* ND II
+* HND I
+* HND II
+
+---
+
+## study_modes
+
+Stores:
+
+* FT
+* PT
+* ODFeL
+
+---
+
+## academic_sessions
+
+Stores:
+
+* 2024/2025
+* 2025/2026
+* 2026/2027
+
+Only one session can be current.
+
+---
+
+# USER MANAGEMENT TABLES
+
+## students
+
+Stores student records.
+
+### Academic Relationships
+
+Student belongs to:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+
+---
+
+### Student Relationships
+
+Student
+
+↓
+
+Organization Requests
+
+↓
+
+Placements
+
+↓
+
+Attendance
+
+↓
+
+Activities
+
+↓
+
+Evaluations
+
+---
+
+## coordinators
+
+Stores department SIWES coordinators.
+
+### Relationships
+
+Coordinator
+
+↓
+
+Department
+
+↓
+
+Organizations
+
+↓
+
+Placements
+
+↓
+
+Approvals
+
+---
+
+## supervisors
+
+Stores industrial supervisors.
+
+### Relationships
+
+Supervisor
+
+↓
+
+Assigned Students
+
+↓
+
+Feedback
+
+↓
+
+Evaluations
+
+---
+
+## administrators
+
+Stores administrators.
+
+---
+
+## users
+
+Stores login credentials.
+
+Supports:
+
+* Administrator
+* Coordinator
+* Supervisor
+* Student
+
+---
+
+# SIWES MANAGEMENT TABLES
+
+## siwes_exercises
+
+Stores SIWES exercise configuration.
+
+### Example
+
+```text id="u7jz8r"
+2025/2026 SIWES Exercise
+```
+
+---
+
+### Fields
+
+```text id="d8ndj6"
+Exercise Name
+
+Session
+
+Start Date
+
+End Date
+
+Attendance Radius
+
+Eligible Levels
+
+Status
+```
+
+---
+
+### Relationships
+
+SIWES Exercise
+
+↓
+
+Placements
+
+↓
+
+Attendance
+
+↓
+
+Activities
+
+---
+
+# ORGANIZATION TABLES
+
+## organizations
+
+Stores approved organizations.
+
+### Information
+
+* Organization Name
+* Contact Person
+* Phone
+* Email
+* Address
+* Latitude
+* Longitude
+
+---
+
+## organization_requests
+
+Stores student-submitted organizations.
+
+### Workflow
+
+Student
+
+↓
+
+Organization Request
+
+↓
+
+Coordinator Review
+
+↓
+
+Approve / Reject
+
+↓
+
+Organization Creation
+
+---
+
+### Relationships
+
+Student
+
+↓
+
+Organization Request
+
+↓
+
+Coordinator Review
+
+---
+
+# PLACEMENT TABLES
+
+## placements
+
+Stores approved placements.
+
+### Relationships
+
+Student
+
+↓
+
+Placement
+
+↓
+
+Organization
+
+↓
+
+Supervisor
+
+↓
+
+SIWES Exercise
+
+---
+
+### Placement Status
+
+* Pending
+* Approved
+* Rejected
+* Completed
+
+---
+
+# ATTENDANCE TABLES
+
+## attendance
+
+Stores attendance records.
+
+### Attendance Record
+
+Contains:
+
+* Student
+* Placement
+* SIWES Exercise
+* Date
+* Time
+* Latitude
+* Longitude
+* Distance
+* Selfie Photo
+
+---
+
+### Relationships
+
+Student
+
+↓
+
+Attendance
+
+↓
+
+SIWES Exercise
+
+---
+
+### Constraints
+
+One attendance record per student per day.
+
+---
+
+# ACTIVITY TRACKING TABLES
+
+## activities
+
+Stores daily activity submissions.
+
+### Relationships
+
+Student
+
+↓
+
+Activity
+
+↓
+
+Placement
+
+---
+
+### Information
+
+* Activity Date
+* Title
+* Description
+* Status
+
+---
+
+## activity_files
+
+Stores activity evidence.
+
+### Supported Files
+
+* Images
+* Videos
+
+---
+
+### Relationships
+
+Activity
+
+↓
+
+Multiple Files
+
+---
+
+# FEEDBACK TABLES
+
+## feedback
+
+Stores supervisor comments.
+
+### Relationships
+
+Supervisor
+
+↓
+
+Feedback
+
+↓
+
+Activity
+
+---
+
+# EVALUATION TABLES
+
+## evaluations
+
+Stores final student assessment.
+
+### Relationships
+
+Student
+
+↓
+
+Evaluation
+
+↓
+
+Supervisor
+
+↓
+
+Placement
+
+---
+
+### Components
+
+* Attendance Score
+* Activity Score
+* Remarks
+* Recommendation
+
+---
+
+# SYSTEM TABLES
+
+## notifications
+
+Stores system notifications.
+
+### Recipients
+
+* Students
+* Supervisors
+* Coordinators
+* Administrators
+
+---
+
+## settings
+
+Stores application settings.
+
+Examples:
+
+```text id="97l7an"
+Institution Name
+
+Institution Logo
+
+Attendance Radius
+
+System Email
+```
+
+---
+
+## audit_logs
+
+Stores system activity history.
+
+### Logged Events
+
+* Login
+* Logout
+* Student Creation
+* Organization Approval
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+* Evaluation Submission
+
+---
+
+# MASTER TABLES
+
+Master tables rarely change.
+
+### Master Tables
+
+```text id="w7mztf"
+faculties
+
+departments
+
+programmes
+
+levels
+
+study_modes
+
+academic_sessions
+
+students
+
+coordinators
+
+supervisors
+
+administrators
+
+organizations
+
+siwes_exercises
+```
+
+---
+
+# TRANSACTION TABLES
+
+Transaction tables grow continuously.
+
+### Transaction Tables
+
+```text id="tpsgta"
+organization_requests
+
+placements
+
+attendance
+
+activities
+
+activity_files
+
+feedback
+
+evaluations
+
+notifications
+
+audit_logs
+```
+
+---
+
+# DATABASE RELATIONSHIP OVERVIEW
+
+```text id="0v9x0c"
+FACULTY
+    │
+    ▼
+DEPARTMENT
+    │
+    ▼
+PROGRAMME
+    │
+    ▼
+STUDENT
+    │
+    ├────────────► ORGANIZATION_REQUESTS
+    │
+    ├────────────► PLACEMENTS
+    │                    │
+    │                    ▼
+    │              ORGANIZATIONS
+    │
+    ├────────────► ATTENDANCE
+    │
+    ├────────────► ACTIVITIES
+    │                    │
+    │                    ▼
+    │              ACTIVITY_FILES
+    │
+    └────────────► EVALUATIONS
+
+COORDINATOR
+    │
+    ├────────► ORGANIZATION APPROVALS
+    │
+    ├────────► PLACEMENTS
+    │
+    └────────► DEPARTMENT STUDENTS
+
+SUPERVISOR
+    │
+    ├────────► ASSIGNED STUDENTS
+    │
+    ├────────► FEEDBACK
+    │
+    └────────► EVALUATIONS
+```
+
+---
+
+# DATABASE CONSTRAINTS
+
+## Academic Constraints
+
+A student must belong to:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+
+---
+
+## Placement Constraints
+
+A placement requires:
+
+* Student
+* Organization
+* Supervisor
+* SIWES Exercise
+
+---
+
+## Attendance Constraints
+
+Attendance requires:
+
+* Approved Placement
+* Active SIWES Exercise
+* GPS Verification
+* Selfie Capture
+
+---
+
+## Activity Constraints
+
+Activity submission requires:
+
+* Active Placement
+* Active SIWES Exercise
+
+---
+
+# INDEXING STRATEGY
+
+Indexes should be added on:
+
+### Students
+
+```text id="a8iq5z"
+matric_no
+department_id
+programme_id
+session_id
+```
+
+---
+
+### Attendance
+
+```text id="0z6x39"
+student_id
+attendance_date
+```
+
+---
+
+### Activities
+
+```text id="8zb0j7"
+student_id
+activity_date
+```
+
+---
+
+### Placements
+
+```text id="fycqcb"
+student_id
+organization_id
+supervisor_id
+```
+
+---
+
+# FINAL DATABASE GOAL
+
+The database architecture should provide a secure, normalized, and scalable foundation capable of supporting attendance monitoring, activity tracking, supervision, evaluation, analytics, and reporting while maintaining strong academic relationships and institutional data integrity.

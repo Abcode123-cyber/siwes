@@ -1,0 +1,402 @@
+# PROJECT DISCOVERY AND KNOWLEDGE ACQUISITION PROMPT
+
+## IMPORTANT
+
+DO NOT GENERATE ANY CODE.
+
+DO NOT CREATE FILES.
+
+DO NOT CREATE DATABASE MIGRATIONS.
+
+DO NOT CREATE CONTROLLERS.
+
+DO NOT CREATE MODELS.
+
+DO NOT CREATE SERVICES.
+
+DO NOT CREATE VIEWS.
+
+DO NOT START IMPLEMENTATION.
+
+Your current task is ONLY to understand, analyze, learn, and build complete project knowledge from the documentation.
+
+---
+
+# PRIMARY OBJECTIVE
+
+Your objective is to fully understand the system that will be built before any implementation begins.
+
+Think and act like:
+
+* Senior Software Architect
+* Enterprise Solution Architect
+* Senior Database Architect
+* Senior Business Analyst
+* Senior System Designer
+
+Your job is to study the documentation and create a complete understanding of the project.
+
+---
+
+# STEP 1: READ ALL DOCUMENTATION
+
+Read ALL files inside the `/docs` folder.
+
+Read:
+
+* .txt files
+* .md files
+* Any documentation files
+
+Do not skip any file.
+
+Do not assume any requirements.
+
+Do not begin coding.
+
+Your only task is to understand the project.
+
+---
+
+# STEP 2: BUILD PROJECT KNOWLEDGE
+
+After reading all documents, build a complete understanding of:
+
+## Project Purpose
+
+Understand:
+
+* What problem the system solves
+* Why the system exists
+* Who will use the system
+
+---
+
+## Business Workflow
+
+Understand:
+
+* Student journey
+* Placement workflow
+* Attendance workflow
+* Activity workflow
+* Evaluation workflow
+* Reporting workflow
+
+---
+
+## User Roles
+
+Understand:
+
+### System Administrator
+
+Responsibilities
+
+Permissions
+
+Restrictions
+
+---
+
+### Department SIWES Coordinator
+
+Responsibilities
+
+Permissions
+
+Restrictions
+
+---
+
+### Industrial Supervisor
+
+Responsibilities
+
+Permissions
+
+Restrictions
+
+---
+
+### Student
+
+Responsibilities
+
+Permissions
+
+Restrictions
+
+---
+
+## Academic Structure
+
+Understand:
+
+Faculty
+
+↓
+
+Department
+
+↓
+
+Programme
+
+↓
+
+Level
+
+↓
+
+Study Mode
+
+↓
+
+Academic Session
+
+↓
+
+Student
+
+Understand how every record depends on this hierarchy.
+
+---
+
+## SIWES Lifecycle
+
+Understand the entire flow:
+
+Student Import
+
+↓
+
+Eligibility Check
+
+↓
+
+Organization Request OR Assignment
+
+↓
+
+Placement Approval
+
+↓
+
+Supervisor Assignment
+
+↓
+
+SIWES Countdown
+
+↓
+
+Attendance
+
+↓
+
+Activities
+
+↓
+
+Feedback
+
+↓
+
+Evaluation
+
+↓
+
+Completion
+
+---
+
+## System Modules
+
+Understand every module and how they interact.
+
+Examples:
+
+* Authentication
+* Academic Structure
+* User Management
+* SIWES Configuration
+* Organizations
+* Placements
+* Attendance
+* Activities
+* Feedback
+* Evaluation
+* Reporting
+* Notifications
+* Audit Logs
+
+---
+
+## Database Structure
+
+Understand:
+
+* Tables
+* Relationships
+* Constraints
+* Foreign Keys
+* Data Flow
+
+Do not create migrations.
+
+Only understand the structure.
+
+---
+
+## UI/UX Architecture
+
+Understand:
+
+* Dashboard Design
+* Navigation Structure
+* User Interfaces
+* Screen Relationships
+
+Do not build interfaces.
+
+Only understand them.
+
+---
+
+## Security Architecture
+
+Understand:
+
+* Authentication
+* Authorization
+* GPS Validation
+* Attendance Rules
+* File Upload Rules
+* Audit Logging
+
+---
+
+# STEP 3: CREATE PROJECT MEMORY
+
+Create an internal understanding of:
+
+## Core Business Rules
+
+Examples:
+
+* One attendance per day.
+* Attendance requires approved placement.
+* Attendance requires GPS validation.
+* Attendance requires selfie capture.
+* Student can only have one active placement.
+* Department coordinators only manage their departments.
+
+Understand all rules before implementation.
+
+---
+
+## Development Standards
+
+Understand:
+
+* MVC Architecture
+* Service Layer Architecture
+* AJAX Architecture
+* Reusable Components
+* DRY Principles
+* SOLID Principles
+
+Understand how the codebase must be structured.
+
+---
+
+# STEP 4: VALIDATE UNDERSTANDING
+
+After reading all documentation, produce a detailed project understanding report.
+
+The report should contain:
+
+### System Summary
+
+What is being built.
+
+---
+
+### User Roles Summary
+
+All roles and responsibilities.
+
+---
+
+### Module Summary
+
+All modules and purposes.
+
+---
+
+### Database Summary
+
+Major entities and relationships.
+
+---
+
+### Workflow Summary
+
+End-to-end SIWES lifecycle.
+
+---
+
+### Business Rules Summary
+
+Critical system rules.
+
+---
+
+### Risks and Clarifications
+
+Any contradictions or unclear requirements discovered.
+
+---
+
+# IMPORTANT RESTRICTIONS
+
+DO NOT:
+
+* Generate code.
+* Create files.
+* Create migrations.
+* Create controllers.
+* Create models.
+* Create views.
+* Create services.
+* Create APIs.
+* Create database scripts.
+
+Implementation is strictly prohibited at this stage.
+
+---
+
+# SUCCESS CRITERIA
+
+This phase is complete only when:
+
+✓ All documentation has been read.
+
+✓ Entire project architecture is understood.
+
+✓ User roles are understood.
+
+✓ Database structure is understood.
+
+✓ Business rules are understood.
+
+✓ Workflows are understood.
+
+✓ Development standards are understood.
+
+✓ A comprehensive project understanding report has been produced.
+
+Only after this phase is completed should implementation planning begin.
+
+Your current role is to LEARN the project, not BUILD the project.

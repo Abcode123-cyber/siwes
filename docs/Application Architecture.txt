@@ -1,0 +1,704 @@
+# APPLICATION MODULES AND FUNCTIONAL ARCHITECTURE
+
+## OVERVIEW
+
+The SIWES Monitoring and Attendance System shall be built as a collection of interconnected modules.
+
+Each module performs a specific responsibility while interacting with other modules through defined workflows.
+
+The architecture must remain modular, reusable, maintainable, and scalable.
+
+Each module should operate independently while sharing data through centralized services and database relationships.
+
+---
+
+# MODULE ARCHITECTURE OVERVIEW
+
+```text id="j2zjgw"
+Authentication Module
+        │
+        ▼
+Academic Structure Module
+        │
+        ▼
+User Management Module
+        │
+        ▼
+SIWES Configuration Module
+        │
+        ▼
+Organization Module
+        │
+        ▼
+Placement Module
+        │
+        ▼
+Attendance Module
+        │
+        ▼
+Activity Tracking Module
+        │
+        ▼
+Feedback Module
+        │
+        ▼
+Evaluation Module
+        │
+        ▼
+Reporting Module
+```
+
+---
+
+# 1. DASHBOARD MODULE
+
+## Purpose
+
+Provide each user with a role-specific summary of information and activities.
+
+---
+
+## Administrator Dashboard
+
+Display:
+
+* Total Students
+* Total Coordinators
+* Total Supervisors
+* Total Organizations
+* Active Placements
+* Attendance Today
+* Activities Submitted
+* Current SIWES Exercise
+* Current Academic Session
+
+---
+
+## Coordinator Dashboard
+
+Display:
+
+* Department Students
+* Pending Organization Requests
+* Approved Placements
+* Students Without Placement
+* Attendance Compliance
+* Activity Compliance
+
+---
+
+## Supervisor Dashboard
+
+Display:
+
+* Assigned Students
+* Attendance Summary
+* Pending Activity Reviews
+* Pending Evaluations
+
+---
+
+## Student Dashboard
+
+Display:
+
+* SIWES Status
+* Placement Information
+* Organization Information
+* Assigned Supervisor
+* SIWES Countdown
+* Today's Attendance Status
+* Recent Activities
+
+---
+
+# 2. ACADEMIC STRUCTURE MODULE
+
+## Purpose
+
+Manage institution academic hierarchy.
+
+---
+
+## Components
+
+* Faculties / Institutes
+* Departments
+* Programmes
+* Levels
+* Study Modes
+* Academic Sessions
+
+---
+
+## Responsibilities
+
+* Create Academic Structure
+* Edit Academic Structure
+* Activate/Deactivate Records
+* Set Current Session
+
+---
+
+## Accessible By
+
+Administrator Only
+
+---
+
+# 3. USER MANAGEMENT MODULE
+
+## Purpose
+
+Manage users and user accounts.
+
+---
+
+## Components
+
+### Students
+
+* Add Student
+* Edit Student
+* Import Students
+* View Student Profile
+* Activate/Deactivate Student
+
+---
+
+### Coordinators
+
+* Add Coordinator
+* Edit Coordinator
+* Assign Department
+
+---
+
+### Supervisors
+
+* Add Supervisor
+* Edit Supervisor
+* Assign Students
+
+---
+
+### Administrators
+
+* Add Administrator
+* Edit Administrator
+
+---
+
+## Authentication Integration
+
+User accounts are automatically generated when users are created.
+
+---
+
+# 4. SIWES CONFIGURATION MODULE
+
+## Purpose
+
+Manage SIWES exercises.
+
+---
+
+## Components
+
+* Exercise Name
+* Academic Session
+* Start Date
+* End Date
+* Attendance Radius
+* Eligible Levels
+
+---
+
+## Example
+
+```text id="3cbuxi"
+2025/2026 SIWES Exercise
+
+Start Date:
+01-Aug-2026
+
+End Date:
+31-Jan-2027
+
+Attendance Radius:
+100m
+```
+
+---
+
+## Accessible By
+
+Administrator Only
+
+---
+
+# 5. ORGANIZATION MODULE
+
+## Purpose
+
+Manage organizations participating in SIWES.
+
+---
+
+## Components
+
+### Organization Directory
+
+Store:
+
+* Organization Name
+* Contact Person
+* Address
+* Phone
+* Email
+* GPS Coordinates
+
+---
+
+### Organization Approval
+
+Approve organizations before use.
+
+---
+
+### Organization Search
+
+Search organizations by:
+
+* Name
+* Department
+* Location
+
+---
+
+## Accessible By
+
+Administrator
+
+Coordinator
+
+---
+
+# 6. ORGANIZATION REQUEST MODULE
+
+## Purpose
+
+Allow students to propose organizations.
+
+---
+
+## Student Actions
+
+Submit:
+
+* Organization Name
+* Address
+* Contact Person
+* Phone
+* Email
+* GPS Location
+
+---
+
+## Coordinator Actions
+
+* Approve Request
+* Reject Request
+* Request Correction
+
+---
+
+## Workflow
+
+```text id="lhw3j0"
+Student Request
+
+↓
+
+Coordinator Review
+
+↓
+
+Approve / Reject
+
+↓
+
+Organization Created
+```
+
+---
+
+# 7. PLACEMENT MODULE
+
+## Purpose
+
+Manage student placement records.
+
+---
+
+## Components
+
+### Placement Creation
+
+Assign:
+
+* Student
+* Organization
+* Supervisor
+
+---
+
+### Placement Approval
+
+Status:
+
+* Pending
+* Approved
+* Rejected
+
+---
+
+### Placement Monitoring
+
+Track:
+
+* Start Date
+* End Date
+* Placement Status
+
+---
+
+## Accessible By
+
+Administrator
+
+Coordinator
+
+---
+
+# 8. ATTENDANCE MODULE
+
+## Purpose
+
+Verify and record student attendance.
+
+---
+
+## Features
+
+### Attendance Check-In
+
+Student clicks:
+
+```text id="lq36m4"
+Mark Attendance
+```
+
+---
+
+### Attendance Verification
+
+System performs:
+
+1. Placement Validation
+2. SIWES Date Validation
+3. GPS Validation
+4. Duplicate Attendance Validation
+5. Selfie Capture Validation
+
+---
+
+### Attendance Record
+
+Stores:
+
+* Date
+* Time
+* Latitude
+* Longitude
+* Distance
+* Selfie
+
+---
+
+## Monitoring
+
+Visible To:
+
+* Student
+* Supervisor
+* Coordinator
+* Administrator
+
+---
+
+# 9. ACTIVITY TRACKING MODULE
+
+## Purpose
+
+Track daily industrial activities.
+
+---
+
+## Student Actions
+
+Submit:
+
+* Activity Title
+* Description
+* Work Category
+* Evidence Files
+
+---
+
+## Evidence Types
+
+* Images
+* Videos
+
+---
+
+## Workflow
+
+```text id="c68ehx"
+Submit Activity
+
+↓
+
+Upload Evidence
+
+↓
+
+Supervisor Review
+
+↓
+
+Feedback
+```
+
+---
+
+# 10. FEEDBACK MODULE
+
+## Purpose
+
+Allow supervisors to review activities.
+
+---
+
+## Features
+
+Supervisors can:
+
+* Comment
+* Approve Activity
+* Request Clarification
+
+---
+
+## Student Access
+
+Students can:
+
+* View Feedback
+* View Activity Status
+
+---
+
+# 11. EVALUATION MODULE
+
+## Purpose
+
+Assess student SIWES performance.
+
+---
+
+## Components
+
+### Attendance Score
+
+Based on attendance compliance.
+
+---
+
+### Activity Score
+
+Based on submitted activities.
+
+---
+
+### Supervisor Remarks
+
+General comments.
+
+---
+
+### Recommendation
+
+Final recommendation.
+
+---
+
+## Evaluation Status
+
+* Draft
+* Submitted
+* Completed
+
+---
+
+# 12. REPORTING MODULE
+
+## Purpose
+
+Generate institutional reports.
+
+---
+
+## Report Types
+
+### Attendance Reports
+
+* Daily
+* Monthly
+* Departmental
+
+---
+
+### Activity Reports
+
+* Student Activities
+* Department Activities
+
+---
+
+### Evaluation Reports
+
+* Student Evaluation
+* Department Evaluation
+
+---
+
+### SIWES Reports
+
+* Placement Statistics
+* Completion Statistics
+
+---
+
+## Export Formats
+
+* PDF
+* Print
+
+---
+
+# 13. NOTIFICATION MODULE
+
+## Purpose
+
+Provide system alerts and updates.
+
+---
+
+## Notification Events
+
+* Organization Approved
+* Placement Approved
+* Attendance Submitted
+* Feedback Added
+* Evaluation Completed
+
+---
+
+## Recipients
+
+* Students
+* Supervisors
+* Coordinators
+* Administrators
+
+---
+
+# 14. AUDIT LOG MODULE
+
+## Purpose
+
+Track critical system activities.
+
+---
+
+## Logged Activities
+
+* Login
+* Logout
+* Student Creation
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+* Evaluation Submission
+
+---
+
+## Benefits
+
+* Accountability
+* Traceability
+* Security Monitoring
+
+---
+
+# MODULE INTERACTION FLOW
+
+```text id="8e5ayq"
+Academic Structure
+        │
+        ▼
+User Management
+        │
+        ▼
+SIWES Configuration
+        │
+        ▼
+Organization Management
+        │
+        ▼
+Placement Management
+        │
+        ▼
+Attendance Management
+        │
+        ▼
+Activity Tracking
+        │
+        ▼
+Supervisor Feedback
+        │
+        ▼
+Evaluation
+        │
+        ▼
+Reporting
+```
+
+---
+
+# ARCHITECTURAL GOAL
+
+Each module should operate as an independent business component while integrating seamlessly with the rest of the system.
+
+The architecture should ensure:
+
+* High Maintainability
+* Reusability
+* Scalability
+* Security
+* Performance
+* Clear Separation of Concerns
+
+This modular design ensures that future enhancements can be introduced without affecting existing functionality and allows the system to evolve into a full institutional SIWES management platform.

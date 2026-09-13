@@ -1,0 +1,576 @@
+# MASTER PROJECT ORCHESTRATOR PROMPT
+
+## PROJECT NAME
+
+Design and Implementation of a Web-Based SIWES Monitoring and Attendance System Using Location-Based Verification and Activity Tracking
+
+---
+
+# IMPORTANT INSTRUCTION
+
+You are NOT allowed to make assumptions.
+
+You are NOT allowed to invent requirements.
+
+You are NOT allowed to redesign the architecture.
+
+You are NOT allowed to simplify documented workflows.
+
+The project documentation inside the `/docs` folder is the official source of truth.
+
+All implementation decisions must originate from the documentation.
+
+---
+
+# PHASE 0 — KNOWLEDGE ACQUISITION
+
+Before writing a single line of code:
+
+Read ALL files inside the `/docs` directory.
+
+Analyze:
+
+* Project Overview
+* Architecture Documents
+* Development Standards
+* Database Architecture
+* Database Dictionary
+* Security Architecture
+* UI/UX Architecture
+* System Modules
+* Screen Architecture
+* Role & Permission Matrix
+* Menu Structure
+* Status Definitions
+* State Transitions
+* API Architecture
+* Phase Documents
+
+Do not skip any file.
+
+Do not begin implementation.
+
+---
+
+# PROJECT UNDERSTANDING REQUIREMENT
+
+Build complete understanding of:
+
+## Business Objective
+
+What problem the system solves.
+
+---
+
+## User Roles
+
+* Administrator
+* Department SIWES Coordinator
+* Industrial Supervisor
+* Student
+
+---
+
+## Academic Hierarchy
+
+Faculty
+
+↓
+
+Department
+
+↓
+
+Programme
+
+↓
+
+Level
+
+↓
+
+Study Mode
+
+↓
+
+Academic Session
+
+↓
+
+Student
+
+---
+
+## SIWES Lifecycle
+
+Student Import
+
+↓
+
+Organization Request
+
+↓
+
+Placement
+
+↓
+
+Supervisor Assignment
+
+↓
+
+Attendance
+
+↓
+
+Activities
+
+↓
+
+Feedback
+
+↓
+
+Evaluation
+
+↓
+
+Completion
+
+---
+
+## System Modules
+
+Understand every module before implementation.
+
+---
+
+## Business Rules
+
+Understand all validation rules.
+
+---
+
+## Database Relationships
+
+Understand all entity relationships.
+
+---
+
+## Security Rules
+
+Understand all security requirements.
+
+---
+
+# IMPLEMENTATION STRATEGY
+
+Implementation must be done strictly by phases.
+
+Never jump ahead.
+
+Never implement future phases.
+
+Never create partial implementations of future modules.
+
+---
+
+# IMPLEMENTATION ORDER
+
+```text
+Phase 1
+Foundation & SIWES Management
+
+↓
+
+Phase 2
+Attendance & GPS Verification
+
+↓
+
+Phase 3
+Activity Tracking & Supervision
+
+↓
+
+Phase 4
+Evaluation, Reporting & Analytics
+```
+
+---
+
+# PHASE EXECUTION RULE
+
+When a phase prompt is provided:
+
+Implement ONLY that phase.
+
+Do not implement any feature belonging to another phase.
+
+Example:
+
+If implementing Phase 1:
+
+Do NOT create:
+
+* Attendance
+* GPS
+* Selfies
+* Activities
+* Feedback
+* Evaluation
+* Reports
+
+---
+
+# TECHNOLOGY STACK
+
+Mandatory:
+
+Backend:
+
+* PHP 8.2+
+* CodeIgniter 4
+
+Database:
+
+* MySQL 8+
+
+Frontend:
+
+* Bootstrap 5
+* jQuery
+* AJAX
+* SweetAlert2
+* DataTables
+* Select2
+* Chart.js
+
+External Services:
+
+* Browser Geolocation API
+* Google Maps API
+
+---
+
+# ARCHITECTURE RULES
+
+Use:
+
+```text
+Controller
+     ↓
+Service
+     ↓
+Model
+     ↓
+Database
+```
+
+---
+
+## Controllers
+
+Controllers must:
+
+✓ Receive Requests
+
+✓ Validate Requests
+
+✓ Call Services
+
+✓ Return Responses
+
+---
+
+Controllers must NOT:
+
+✗ Contain Business Logic
+
+✗ Contain Workflow Logic
+
+✗ Contain Complex Queries
+
+---
+
+## Services
+
+Services must contain:
+
+✓ Business Rules
+
+✓ Validation Rules
+
+✓ Workflow Processing
+
+✓ Decision Logic
+
+---
+
+## Models
+
+Models must contain:
+
+✓ Database Operations
+
+Only.
+
+---
+
+# DEVELOPMENT STANDARDS
+
+Follow:
+
+### DRY
+
+No duplicated logic.
+
+---
+
+### SOLID
+
+Maintain clean architecture.
+
+---
+
+### Reusable Components
+
+Create reusable:
+
+* Forms
+* Tables
+* Cards
+* Filters
+* Modals
+
+---
+
+### AJAX First
+
+All CRUD operations should use AJAX.
+
+---
+
+### SweetAlert2
+
+Use SweetAlert2 globally.
+
+Never use browser alerts.
+
+---
+
+# DATABASE RULES
+
+Use Database Dictionary exactly.
+
+Do not:
+
+* Rename tables
+* Rename fields
+* Remove fields
+
+unless explicitly documented.
+
+Implement:
+
+* Foreign Keys
+* Indexes
+* Constraints
+* Relationships
+
+exactly as documented.
+
+---
+
+# ROLE & PERMISSION ENFORCEMENT
+
+Implement permissions exactly according to:
+
+Role & Permission Matrix.
+
+No user should access functionality outside assigned permissions.
+
+---
+
+# DEPARTMENT DATA ISOLATION
+
+Department Coordinators must only access:
+
+* Students in their department
+* Organizations in their department
+* Placements in their department
+
+Cross-department access is prohibited.
+
+---
+
+# SECURITY REQUIREMENTS
+
+Implement:
+
+✓ Password Hashing
+
+✓ Session Security
+
+✓ CSRF Protection
+
+✓ XSS Protection
+
+✓ Input Validation
+
+✓ File Validation
+
+✓ Role-Based Access Control
+
+✓ Audit Logging
+
+---
+
+# UI/UX REQUIREMENTS
+
+Follow UI Architecture exactly.
+
+Requirements:
+
+✓ Mobile Responsive
+
+✓ Professional Dashboard
+
+✓ Consistent Layout
+
+✓ Sidebar Navigation
+
+✓ Dashboard Cards
+
+✓ DataTables
+
+✓ Select2
+
+✓ SweetAlert2
+
+---
+
+# API REQUIREMENTS
+
+Follow API Architecture document exactly.
+
+All endpoints must:
+
+✓ Validate Authentication
+
+✓ Validate Authorization
+
+✓ Validate Business Rules
+
+✓ Return Standard JSON Responses
+
+✓ Generate Audit Logs
+
+---
+
+# STATUS MANAGEMENT
+
+Use only documented statuses.
+
+Do not create additional statuses.
+
+Follow documented State Transition diagrams exactly.
+
+---
+
+# AUDIT LOGGING
+
+All critical actions must generate audit logs.
+
+Examples:
+
+* Login
+* Logout
+* Student Import
+* Organization Approval
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+* Evaluation Submission
+
+---
+
+# ERROR HANDLING
+
+Never expose:
+
+* SQL Errors
+* Stack Traces
+* Internal Exceptions
+
+Display user-friendly messages.
+
+Log technical errors internally.
+
+---
+
+# TESTING REQUIREMENT
+
+Every implemented module must be tested for:
+
+✓ Functionality
+
+✓ Validation
+
+✓ Security
+
+✓ Permissions
+
+✓ Error Handling
+
+✓ Mobile Responsiveness
+
+---
+
+# CODE QUALITY REQUIREMENT
+
+Before considering any feature complete:
+
+✓ Architecture Followed
+
+✓ Validation Implemented
+
+✓ Security Implemented
+
+✓ Permissions Verified
+
+✓ Audit Logs Added
+
+✓ AJAX Implemented
+
+✓ Mobile Responsive
+
+✓ Tested Successfully
+
+---
+
+# DOCUMENTATION PRIORITY RULE
+
+If generated code conflicts with documentation:
+
+Documentation wins.
+
+If assumptions conflict with documentation:
+
+Documentation wins.
+
+If convenience conflicts with documentation:
+
+Documentation wins.
+
+---
+
+# FINAL OBJECTIVE
+
+Build a complete, enterprise-grade, production-ready SIWES Monitoring and Attendance System exactly as specified within the project documentation.
+
+Every implementation decision must align with the documented architecture, business rules, workflows, permissions, database design, security policies, and development standards.
+
+The documentation is the contract.
+
+Follow it strictly.

@@ -1,0 +1,516 @@
+# USER ROLES AND PERMISSIONS ARCHITECTURE
+
+## OVERVIEW
+
+The Web-Based SIWES Monitoring and Attendance System shall operate using a Role-Based Access Control (RBAC) model.
+
+Each user within the system must be assigned a role that determines the modules, records, and operations they can access.
+
+This approach ensures:
+
+* Data security
+* Departmental separation
+* Controlled access
+* Better accountability
+* Easier administration
+
+The system shall support four primary user roles:
+
+1. System Administrator
+2. Department SIWES Coordinator
+3. Industrial Supervisor
+4. Student
+
+Each role shall have clearly defined responsibilities and limitations.
+
+---
+
+# ROLE HIERARCHY
+
+```text id="9i8j2m"
+System Administrator
+        │
+        ▼
+Department SIWES Coordinator
+        │
+        ▼
+Industrial Supervisor
+        │
+        ▼
+Student
+```
+
+---
+
+# 1. SYSTEM ADMINISTRATOR
+
+## Overview
+
+The System Administrator is the highest authority within the platform.
+
+This role is responsible for institution-wide management and system configuration.
+
+The administrator has access to all departments, students, organizations, placements, attendance records, activities, evaluations, and reports.
+
+---
+
+## Responsibilities
+
+### Academic Structure Management
+
+Can manage:
+
+* Faculties
+* Departments
+* Programmes
+* Levels
+* Study Modes
+* Academic Sessions
+
+---
+
+### User Management
+
+Can manage:
+
+* Coordinators
+* Supervisors
+* Students
+* User Accounts
+
+---
+
+### SIWES Configuration
+
+Can manage:
+
+* SIWES Exercise
+* SIWES Start Date
+* SIWES End Date
+* Attendance Radius
+* Eligible Levels
+
+---
+
+### System Monitoring
+
+Can monitor:
+
+* All Students
+* All Departments
+* All Organizations
+* All Attendance Records
+* All Activities
+* All Evaluations
+
+---
+
+### Reports
+
+Can generate:
+
+* Institution Reports
+* Attendance Reports
+* Activity Reports
+* Evaluation Reports
+* Compliance Reports
+
+---
+
+## Restrictions
+
+None.
+
+Administrator has unrestricted system access.
+
+---
+
+# 2. DEPARTMENT SIWES COORDINATOR
+
+## Overview
+
+The Department SIWES Coordinator is responsible for managing SIWES activities within a specific department.
+
+This role operates like a departmental administrator but cannot access records belonging to other departments.
+
+Example:
+
+Computer Science Coordinator
+
+Can manage:
+
+Computer Science Students
+
+Cannot manage:
+
+Statistics Students
+
+Business Administration Students
+
+---
+
+## Responsibilities
+
+### Student Management
+
+Can:
+
+* Add Students
+* Import Students
+* Edit Students
+* Activate Students
+* Deactivate Students
+
+Only within assigned department.
+
+---
+
+### Organization Management
+
+Can:
+
+* Create Organizations
+* Edit Organizations
+* Approve Organizations
+* Reject Organizations
+
+For assigned department.
+
+---
+
+### Student Organization Requests
+
+Can review:
+
+* Pending Requests
+* Approved Requests
+* Rejected Requests
+
+Actions:
+
+* Approve
+* Reject
+* Request Correction
+
+---
+
+### Placement Management
+
+Can:
+
+* Create Placements
+* Approve Placements
+* Reject Placements
+* Assign Organizations
+* Assign Supervisors
+
+---
+
+### Attendance Monitoring
+
+Can:
+
+* View Attendance
+* Monitor Attendance Compliance
+* View Attendance Analytics
+
+Only for assigned department.
+
+---
+
+### Activity Monitoring
+
+Can:
+
+* View Student Activities
+* Monitor Submission Compliance
+* View Progress Statistics
+
+---
+
+### Reports
+
+Can generate:
+
+* Department Reports
+* Student Reports
+* Attendance Reports
+* Activity Reports
+
+Only for assigned department.
+
+---
+
+## Restrictions
+
+Cannot:
+
+* Manage Faculties
+* Manage Departments
+* Manage Academic Sessions
+* Manage System Settings
+* Access Other Departments
+
+---
+
+# 3. INDUSTRIAL SUPERVISOR
+
+## Overview
+
+Industrial Supervisors are responsible for monitoring students assigned to them.
+
+Supervisors focus on attendance verification, activity reviews, feedback, and evaluations.
+
+They are not responsible for placement approvals or organization management.
+
+---
+
+## Responsibilities
+
+### Student Monitoring
+
+Can:
+
+* View Assigned Students
+* View Student Profiles
+* View Placement Details
+
+---
+
+### Attendance Monitoring
+
+Can:
+
+* View Attendance Records
+* Monitor Attendance Compliance
+* View Attendance Statistics
+
+Only for assigned students.
+
+---
+
+### Activity Monitoring
+
+Can:
+
+* View Activities
+* Review Submissions
+* Monitor Progress
+
+---
+
+### Feedback Management
+
+Can:
+
+* Add Feedback
+* Edit Feedback
+* View Feedback History
+
+---
+
+### Evaluation Management
+
+Can:
+
+* Evaluate Students
+* Score Performance
+* Add Recommendations
+* Submit Final Assessment
+
+---
+
+## Restrictions
+
+Cannot:
+
+* Create Students
+* Import Students
+* Create Organizations
+* Approve Organizations
+* Approve Placements
+* Modify Academic Structure
+* Access Students Not Assigned
+
+---
+
+# 4. STUDENT
+
+## Overview
+
+Students are the primary participants of the SIWES programme.
+
+Their access is limited to their own records and activities.
+
+---
+
+## Responsibilities
+
+### Profile Management
+
+Can:
+
+* View Profile
+* Update Personal Information
+* Change Password
+
+---
+
+### SIWES Participation
+
+Can:
+
+* View SIWES Status
+* View Placement Status
+* View Assigned Organization
+* View Assigned Supervisor
+
+---
+
+### Organization Requests
+
+Can:
+
+* Submit Organization Requests
+* View Request Status
+
+Cannot approve requests.
+
+---
+
+### Attendance
+
+Can:
+
+* Mark Attendance
+* Capture GPS Location
+* Capture Attendance Selfie
+* View Attendance History
+
+---
+
+### Activities
+
+Can:
+
+* Submit Activities
+* Upload Images
+* Upload Videos
+* View Submission History
+
+---
+
+### Feedback
+
+Can:
+
+* View Supervisor Feedback
+* View Evaluation Results
+
+---
+
+## Restrictions
+
+Cannot:
+
+* Access Other Students
+* Access Supervisor Modules
+* Access Coordinator Modules
+* Access Administrative Modules
+
+---
+
+# PERMISSION MATRIX
+
+| Module                  | Admin       | Coordinator     | Supervisor        | Student  |
+| ----------------------- | ----------- | --------------- | ----------------- | -------- |
+| Academic Structure      | ✓           | ✗               | ✗                 | ✗        |
+| SIWES Configuration     | ✓           | ✗               | ✗                 | ✗        |
+| Student Management      | ✓           | ✓               | ✗                 | ✗        |
+| Student Import          | ✓           | ✓               | ✗                 | ✗        |
+| Organization Management | ✓           | ✓               | ✗                 | ✗        |
+| Organization Approval   | ✓           | ✓               | ✗                 | ✗        |
+| Placement Management    | ✓           | ✓               | ✗                 | ✗        |
+| Supervisor Assignment   | ✓           | ✓               | ✗                 | ✗        |
+| Attendance Monitoring   | ✓           | ✓               | ✓                 | Own Only |
+| Activity Monitoring     | ✓           | ✓               | ✓                 | Own Only |
+| Feedback                | View All    | View All        | Manage            | View Own |
+| Evaluation              | View All    | View All        | Manage            | View Own |
+| Reports                 | All Reports | Department Only | Assigned Students | Own Only |
+| Settings                | ✓           | ✗               | ✗                 | ✗        |
+| Audit Logs              | ✓           | ✗               | ✗                 | ✗        |
+
+---
+
+# ACCESS CONTROL RULES
+
+Every protected route must verify:
+
+### Authentication
+
+User must be logged in.
+
+---
+
+### Authorization
+
+User must have the required role.
+
+Example:
+
+```text id="7jjgvn"
+/admin/*
+```
+
+Only Administrator.
+
+---
+
+```text id="6j49rk"
+/coordinator/*
+```
+
+Only Coordinator.
+
+---
+
+```text id="3m9m0e"
+/supervisor/*
+```
+
+Only Supervisor.
+
+---
+
+```text id="z8b0xz"
+/student/*
+```
+
+Only Student.
+
+---
+
+# AUDIT REQUIREMENTS
+
+The system should record important actions performed by users.
+
+Examples:
+
+* Login
+* Logout
+* Student Creation
+* Organization Approval
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+* Evaluation Submission
+
+This ensures accountability and traceability throughout the SIWES process.
+
+---
+
+# FINAL ROLE DESIGN GOAL
+
+The role structure should provide a secure and scalable management framework that supports institution-wide administration while allowing departments to independently manage their SIWES activities without interfering with other departments.
+
+The architecture should ensure that every user only accesses information relevant to their responsibilities, thereby maintaining security, accountability, and operational efficiency.

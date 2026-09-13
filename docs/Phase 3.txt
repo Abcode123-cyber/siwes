@@ -1,0 +1,746 @@
+# PHASE 3 – ACTIVITY TRACKING, SUPERVISION AND ENGAGEMENT
+
+## PHASE OVERVIEW
+
+Phase 3 focuses on monitoring the actual work performed by students during their SIWES exercise.
+
+While Phase 2 confirms that a student is physically present at an approved organization, Phase 3 confirms that the student is actively participating and carrying out meaningful industrial training activities.
+
+This phase introduces:
+
+* Daily Activity Logging
+* Activity Evidence Upload
+* Supervisor Review
+* Supervisor Feedback
+* Activity Monitoring
+* Student Progress Tracking
+* Compliance Monitoring
+
+The objective is to replace traditional SIWES logbooks with a structured digital activity management system.
+
+---
+
+# PHASE OBJECTIVE
+
+To provide a transparent mechanism for documenting, monitoring, reviewing, and evaluating student daily industrial activities throughout the SIWES period.
+
+The system should ensure that students not only attend work but also document what they learn and accomplish during the training period.
+
+---
+
+# MODULE 1: ACTIVITY ELIGIBILITY VALIDATION
+
+## Objective
+
+Determine whether a student can submit activities.
+
+---
+
+## Requirements
+
+Students can only submit activities when:
+
+✓ SIWES Exercise is Active
+
+✓ Placement is Approved
+
+✓ Student Account is Active
+
+✓ SIWES Period has Started
+
+---
+
+## Validation Workflow
+
+```text id="z4m8k7"
+Student Login
+      │
+      ▼
+Placement Validation
+      │
+      ▼
+SIWES Status Validation
+      │
+      ▼
+Activity Access Granted
+```
+
+---
+
+## Validation Messages
+
+### No Placement
+
+```text id="j5v2m9"
+You do not have an approved placement.
+```
+
+---
+
+### SIWES Not Active
+
+```text id="q8m4r7"
+Activity submission is not available yet.
+```
+
+---
+
+### SIWES Completed
+
+```text id="w3k9t1"
+This SIWES exercise has ended.
+```
+
+---
+
+# MODULE 2: DAILY ACTIVITY LOGGING
+
+## Objective
+
+Allow students to document daily work activities.
+
+---
+
+## Activity Submission Form
+
+Students can submit:
+
+### Activity Date
+
+Automatically defaults to current date.
+
+---
+
+### Activity Title
+
+Example:
+
+```text id="t8m6q2"
+Network Installation
+```
+
+---
+
+### Work Category
+
+Examples:
+
+```text id="v1k4r8"
+Software Development
+
+Networking
+
+Database Management
+
+Technical Support
+
+System Maintenance
+
+Hardware Repair
+```
+
+---
+
+### Activity Description
+
+Detailed explanation of work performed.
+
+Example:
+
+```text id="g9m3x6"
+Installed and configured network switches for the organization.
+```
+
+---
+
+### Learning Outcome
+
+Optional field.
+
+Example:
+
+```text id="c7r2w4"
+Learned switch configuration and network troubleshooting.
+```
+
+---
+
+# MODULE 3: ACTIVITY EVIDENCE MANAGEMENT
+
+## Objective
+
+Allow students to provide evidence of completed work.
+
+---
+
+## Supported Evidence Types
+
+### Images
+
+Examples:
+
+* Workplace Activities
+* Equipment Setup
+* Development Screenshots
+
+---
+
+### Videos
+
+Examples:
+
+* Demonstrations
+* Practical Activities
+* Technical Processes
+
+---
+
+## Upload Rules
+
+Allowed Formats:
+
+Images:
+
+```text id="d6k1q8"
+jpg
+jpeg
+png
+webp
+```
+
+---
+
+Videos:
+
+```text id="s4m9t3"
+mp4
+webm
+```
+
+---
+
+## Multiple Evidence Upload
+
+Students may upload multiple files for one activity.
+
+Example:
+
+```text id="a8w5n2"
+Activity
+
+├── Image 1
+├── Image 2
+├── Video 1
+```
+
+---
+
+# MODULE 4: ACTIVITY STATUS MANAGEMENT
+
+## Objective
+
+Track the review status of activities.
+
+---
+
+## Activity Statuses
+
+### Draft
+
+Activity created but not submitted.
+
+---
+
+### Submitted
+
+Awaiting supervisor review.
+
+---
+
+### Reviewed
+
+Supervisor has reviewed activity.
+
+---
+
+### Requires Attention
+
+Supervisor requests clarification.
+
+---
+
+## Workflow
+
+```text id="r5v8m1"
+Draft
+
+↓
+
+Submitted
+
+↓
+
+Supervisor Review
+
+↓
+
+Reviewed
+```
+
+---
+
+# MODULE 5: SUPERVISOR ACTIVITY REVIEW
+
+## Objective
+
+Allow supervisors to review submitted activities.
+
+---
+
+## Supervisor Functions
+
+Can:
+
+* View Activity
+* View Evidence
+* Review Activity Details
+* Provide Feedback
+
+---
+
+## Review Information
+
+Display:
+
+* Student Name
+* Activity Date
+* Activity Title
+* Description
+* Evidence Files
+
+---
+
+## Filters
+
+Filter by:
+
+* Student
+* Date Range
+* Status
+
+---
+
+# MODULE 6: SUPERVISOR FEEDBACK MANAGEMENT
+
+## Objective
+
+Provide engagement between students and supervisors.
+
+---
+
+## Feedback Features
+
+Supervisor can provide:
+
+### Comments
+
+Example:
+
+```text id="u2k7q9"
+Good progress on networking tasks.
+```
+
+---
+
+### Recommendations
+
+Example:
+
+```text id="n5m3w7"
+Focus more on troubleshooting documentation.
+```
+
+---
+
+### Clarification Requests
+
+Example:
+
+```text id="y8r1v4"
+Provide more details about the installation process.
+```
+
+---
+
+## Student Access
+
+Students can:
+
+* View Feedback
+* View Recommendations
+* View Clarification Requests
+
+---
+
+Students cannot:
+
+* Modify Feedback
+* Delete Feedback
+
+---
+
+# MODULE 7: STUDENT ACTIVITY HISTORY
+
+## Objective
+
+Allow students to review previous submissions.
+
+---
+
+## Activity Timeline
+
+Display:
+
+* Date
+* Title
+* Status
+* Feedback Available
+
+---
+
+## Filters
+
+* Month
+* Year
+* Category
+
+---
+
+## Activity Details
+
+Students can view:
+
+* Activity Information
+* Uploaded Evidence
+* Supervisor Feedback
+
+---
+
+# MODULE 8: STUDENT PROGRESS TRACKING
+
+## Objective
+
+Track overall SIWES participation.
+
+---
+
+## Dashboard Cards
+
+Display:
+
+### Activities Submitted
+
+Example:
+
+```text id="x9m4k2"
+45 Activities
+```
+
+---
+
+### Reviewed Activities
+
+Example:
+
+```text id="p6r8t5"
+38 Reviewed
+```
+
+---
+
+### Pending Reviews
+
+Example:
+
+```text id="m1q7v3"
+7 Pending
+```
+
+---
+
+### Evidence Uploaded
+
+Example:
+
+```text id="k5w2n8"
+120 Files
+```
+
+---
+
+# MODULE 9: SUPERVISOR MONITORING DASHBOARD
+
+## Objective
+
+Provide supervisors with student activity visibility.
+
+---
+
+## Dashboard Statistics
+
+Display:
+
+* Assigned Students
+* Activities Submitted
+* Pending Reviews
+* Reviewed Activities
+
+---
+
+## Compliance Monitoring
+
+Identify:
+
+* Students Not Submitting Activities
+* Students Behind Schedule
+* Students Requiring Follow-Up
+
+---
+
+# MODULE 10: COORDINATOR ACTIVITY MONITORING
+
+## Objective
+
+Allow coordinators to monitor department-wide participation.
+
+---
+
+## Dashboard Statistics
+
+Display:
+
+* Total Activities Submitted
+* Submission Rate
+* Students Without Activities
+* Pending Reviews
+
+---
+
+## Filters
+
+* Programme
+* Level
+* Session
+* Organization
+
+---
+
+## Compliance Monitoring
+
+Identify:
+
+* Students Not Participating
+* Students Without Recent Activities
+* Organizations With Low Engagement
+
+---
+
+# MODULE 11: ADMINISTRATIVE ACTIVITY MONITORING
+
+## Objective
+
+Provide institution-wide visibility.
+
+---
+
+## Dashboard Statistics
+
+Display:
+
+* Total Activities Submitted
+* Active Students
+* Reviewed Activities
+* Pending Reviews
+
+---
+
+## Analytics
+
+Display:
+
+* Activities by Department
+* Activities by Programme
+* Activities by Organization
+
+---
+
+# MODULE 12: ACTIVITY COMPLIANCE TRACKING
+
+## Objective
+
+Monitor student participation consistency.
+
+---
+
+## Compliance Rules
+
+Students should submit activities regularly during SIWES.
+
+---
+
+## Compliance Indicators
+
+### Good Compliance
+
+Regular activity submissions.
+
+---
+
+### Moderate Compliance
+
+Irregular activity submissions.
+
+---
+
+### Poor Compliance
+
+Long periods without activity submissions.
+
+---
+
+## Alerts
+
+Flag students who:
+
+* Have not submitted activities recently
+* Have excessive pending reviews
+* Have insufficient activity records
+
+---
+
+# MODULE 13: DASHBOARD ENHANCEMENTS
+
+## Student Dashboard
+
+Display:
+
+* Recent Activities
+* Pending Reviews
+* Feedback Notifications
+* Activity Statistics
+
+---
+
+## Supervisor Dashboard
+
+Display:
+
+* Activities Awaiting Review
+* Recent Submissions
+* Student Progress
+
+---
+
+## Coordinator Dashboard
+
+Display:
+
+* Department Activity Statistics
+* Students Without Activities
+* Compliance Trends
+
+---
+
+# PHASE 3 TESTING CHECKLIST
+
+## Activity Submission
+
+✓ Student Can Create Activity
+
+✓ Activity Saved Successfully
+
+✓ Activity Date Recorded
+
+✓ Work Category Saved
+
+---
+
+## Evidence Upload
+
+✓ Images Upload Successfully
+
+✓ Videos Upload Successfully
+
+✓ Multiple Files Supported
+
+---
+
+## Supervisor Review
+
+✓ Supervisor Can View Activities
+
+✓ Supervisor Can Review Activities
+
+✓ Supervisor Can Add Feedback
+
+---
+
+## Student Access
+
+✓ Students Can View Activity History
+
+✓ Students Can View Feedback
+
+---
+
+## Monitoring
+
+✓ Supervisor Monitoring Works
+
+✓ Coordinator Monitoring Works
+
+✓ Institution Monitoring Works
+
+---
+
+## Compliance Tracking
+
+✓ Missing Activities Detected
+
+✓ Compliance Reports Generated
+
+---
+
+# PHASE 3 SUCCESS CRITERIA
+
+Phase 3 is complete when:
+
+✓ Students can submit daily activities.
+
+✓ Activity evidence uploads work correctly.
+
+✓ Multiple evidence files are supported.
+
+✓ Activity history displays correctly.
+
+✓ Supervisors can review activities.
+
+✓ Supervisors can provide feedback.
+
+✓ Students can view feedback.
+
+✓ Progress tracking works correctly.
+
+✓ Compliance monitoring works correctly.
+
+✓ Coordinator monitoring works correctly.
+
+✓ Administrative monitoring works correctly.
+
+✓ Activity analytics are accurate.
+
+---
+
+# PHASE 3 DELIVERABLE
+
+A fully functional Digital Activity Tracking and Supervision System that enables students to document industrial training activities, upload supporting evidence, receive supervisor feedback, track progress, and provide institutions with comprehensive visibility into student engagement throughout the SIWES exercise.

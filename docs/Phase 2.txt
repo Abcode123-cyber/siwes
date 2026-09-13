@@ -1,0 +1,776 @@
+# PHASE 2 – ATTENDANCE AND LOCATION VERIFICATION
+
+## PHASE OVERVIEW
+
+Phase 2 introduces the core functionality of the SIWES Monitoring and Attendance System.
+
+This phase focuses on verifying student presence at approved SIWES organizations through GPS-based location validation and attendance evidence capture.
+
+The objective is to eliminate attendance fraud, improve accountability, and provide real-time attendance monitoring for students, supervisors, coordinators, and administrators.
+
+Attendance should only be available to students with approved placements during an active SIWES exercise.
+
+---
+
+# PHASE OBJECTIVE
+
+To ensure that attendance can only be recorded when:
+
+* Student is eligible for SIWES
+* Student has an approved placement
+* SIWES exercise is active
+* Student is physically present at the approved organization
+* Attendance selfie evidence is captured
+* Attendance has not already been recorded for the day
+
+---
+
+# MODULE 1: ATTENDANCE ELIGIBILITY VALIDATION
+
+## Objective
+
+Verify whether a student is allowed to access attendance services.
+
+---
+
+## Attendance Requirements
+
+Student must satisfy all conditions below:
+
+✓ Active Account
+
+✓ Eligible Level
+
+✓ Active SIWES Exercise
+
+✓ Approved Placement
+
+✓ Assigned Supervisor
+
+✓ Organization Approved
+
+---
+
+## Validation Workflow
+
+```text id="5p7j2a"
+Student Login
+      │
+      ▼
+Check Eligibility
+      │
+      ▼
+Check Placement
+      │
+      ▼
+Check SIWES Status
+      │
+      ▼
+Attendance Access Granted
+```
+
+---
+
+## Failed Validation Messages
+
+### No Placement
+
+```text id="8u4g5m"
+You have not been assigned to any organization yet.
+```
+
+---
+
+### Placement Pending
+
+```text id="7t2z8c"
+Your placement is awaiting approval.
+```
+
+---
+
+### SIWES Not Started
+
+```text id="3v6m1n"
+Attendance will become available when SIWES begins.
+```
+
+---
+
+### SIWES Completed
+
+```text id="1q8d4x"
+This SIWES exercise has ended.
+```
+
+---
+
+# MODULE 2: ATTENDANCE CHECK-IN SYSTEM
+
+## Objective
+
+Allow students to record attendance.
+
+---
+
+## Student Workflow
+
+```text id="9m5k7b"
+Open Attendance Page
+       │
+       ▼
+Verify GPS
+       │
+       ▼
+Capture Selfie
+       │
+       ▼
+Mark Attendance
+       │
+       ▼
+Attendance Saved
+```
+
+---
+
+## Attendance Data Captured
+
+```text id="2r6w9p"
+student_id
+
+placement_id
+
+siwes_exercise_id
+
+attendance_date
+
+check_in_time
+
+latitude
+
+longitude
+
+distance
+
+attendance_photo
+
+attendance_status
+```
+
+---
+
+## Attendance Status
+
+Possible Values:
+
+```text id="4x8c2t"
+Present
+
+Rejected
+```
+
+---
+
+# MODULE 3: GPS LOCATION VERIFICATION
+
+## Objective
+
+Verify student location before attendance is accepted.
+
+---
+
+## Geolocation Capture
+
+System should request permission using:
+
+```text id="6h4q8y"
+Browser Geolocation API
+```
+
+---
+
+## Captured Data
+
+```text id="1b5m9u"
+Latitude
+
+Longitude
+
+Accuracy
+```
+
+---
+
+## GPS Permission Rule
+
+If permission denied:
+
+Attendance must fail.
+
+Message:
+
+```text id="3w8k1e"
+Location access is required to mark attendance.
+```
+
+---
+
+# MODULE 4: ORGANIZATION LOCATION VALIDATION
+
+## Objective
+
+Confirm that the student is physically present at the approved organization.
+
+---
+
+## Organization Coordinates
+
+Retrieved from:
+
+```text id="0j7m2v"
+organizations
+```
+
+table.
+
+---
+
+## Distance Calculation
+
+Use:
+
+```text id="8q3r5n"
+Haversine Formula
+```
+
+to calculate distance between:
+
+* Student Coordinates
+* Organization Coordinates
+
+---
+
+## Attendance Radius Rule
+
+Example:
+
+```text id="5n9p3k"
+100 Meters
+```
+
+---
+
+### Valid
+
+```text id="7w2r4m"
+Distance = 80 Meters
+```
+
+Attendance Accepted.
+
+---
+
+### Invalid
+
+```text id="2m6q8x"
+Distance = 250 Meters
+```
+
+Attendance Rejected.
+
+---
+
+# MODULE 5: ATTENDANCE SELFIE CAPTURE
+
+## Objective
+
+Provide visual attendance evidence.
+
+---
+
+## Purpose
+
+Prevent students from giving credentials to another person.
+
+This is not facial recognition.
+
+It is attendance evidence capture only.
+
+---
+
+## Workflow
+
+Student clicks:
+
+```text id="6v1r8z"
+Open Camera
+```
+
+---
+
+System:
+
+* Opens Webcam
+* Captures Photo
+* Displays Preview
+
+---
+
+Student confirms image.
+
+---
+
+Attendance submission becomes available.
+
+---
+
+## Rules
+
+Attendance cannot be submitted without selfie.
+
+---
+
+## Storage
+
+Store:
+
+```text id="3k9t7m"
+attendance_photo
+```
+
+with attendance record.
+
+---
+
+## Supervisor Review
+
+Supervisors can view:
+
+* Attendance Photo
+* Attendance Location
+* Attendance Time
+
+---
+
+# MODULE 6: ATTENDANCE STATUS MANAGEMENT
+
+## Objective
+
+Track daily attendance status.
+
+---
+
+## Daily Attendance Rule
+
+One attendance record per day.
+
+---
+
+## Example
+
+Student marks attendance:
+
+```text id="9n3q5x"
+08:10 AM
+```
+
+---
+
+Second attempt:
+
+```text id="1m7r2v"
+Attendance already recorded today.
+```
+
+---
+
+## Student Dashboard Status
+
+### Attendance Marked
+
+Display:
+
+```text id="5j8k4n"
+Attendance Marked
+
+08:10 AM
+```
+
+---
+
+### Attendance Pending
+
+Display:
+
+```text id="2w6p8m"
+Mark Attendance
+```
+
+button.
+
+---
+
+# MODULE 7: ATTENDANCE HISTORY
+
+## Objective
+
+Allow students to review attendance records.
+
+---
+
+## Display Fields
+
+* Date
+* Time
+* Status
+
+---
+
+## Filters
+
+* Month
+* Year
+
+---
+
+## Calendar View
+
+Display:
+
+Green = Present
+
+Red = Missing
+
+---
+
+# MODULE 8: STUDENT ATTENDANCE ANALYTICS
+
+## Objective
+
+Provide attendance statistics.
+
+---
+
+## Dashboard Cards
+
+Display:
+
+### Total Attendance
+
+```text id="4m9q2r"
+85 Days
+```
+
+---
+
+### Attendance Percentage
+
+```text id="8v5n1x"
+92%
+```
+
+---
+
+### Current Month Attendance
+
+```text id="7j2m8q"
+18 Days
+```
+
+---
+
+### Missed Days
+
+```text id="6k4p9w"
+3 Days
+```
+
+---
+
+# MODULE 9: SUPERVISOR ATTENDANCE MONITORING
+
+## Objective
+
+Allow supervisors to monitor assigned students.
+
+---
+
+## Features
+
+View:
+
+* Attendance Records
+* Attendance Selfies
+* Attendance Statistics
+* Attendance Compliance
+
+---
+
+## Filters
+
+* Student
+* Date Range
+
+---
+
+## Dashboard Cards
+
+Display:
+
+* Assigned Students
+* Attendance Rate
+* Missing Attendance Records
+
+---
+
+# MODULE 10: COORDINATOR ATTENDANCE MONITORING
+
+## Objective
+
+Monitor attendance at department level.
+
+---
+
+## Features
+
+View:
+
+* Department Attendance
+* Students Without Attendance
+* Attendance Compliance Rate
+
+---
+
+## Filters
+
+* Programme
+* Level
+* Session
+* Organization
+
+---
+
+## Compliance Monitoring
+
+Identify:
+
+* Students Frequently Missing Attendance
+* Students Below Attendance Threshold
+
+---
+
+# MODULE 11: ADMIN ATTENDANCE MONITORING
+
+## Objective
+
+Provide institution-wide attendance visibility.
+
+---
+
+## Dashboard Statistics
+
+Display:
+
+* Total Attendance Today
+* Total Students Present
+* Total Students Absent
+* Attendance Percentage
+
+---
+
+## Filters
+
+* Faculty
+* Department
+* Programme
+* Level
+* Session
+* Organization
+
+---
+
+# MODULE 12: SIWES COUNTDOWN AND ACTIVATION
+
+## Objective
+
+Control attendance availability.
+
+---
+
+## Before SIWES Starts
+
+Display:
+
+```text id="3c7n9v"
+SIWES Begins In
+
+14 Days
+
+08 Hours
+
+15 Minutes
+```
+
+---
+
+Attendance Button:
+
+Disabled
+
+---
+
+## During Active SIWES
+
+Display:
+
+```text id="1p8m4r"
+SIWES Active
+```
+
+---
+
+Attendance Button:
+
+Enabled
+
+---
+
+## After SIWES Ends
+
+Display:
+
+```text id="5q2w7n"
+SIWES Completed
+```
+
+---
+
+Attendance Button:
+
+Disabled
+
+---
+
+# MODULE 13: ATTENDANCE SETTINGS
+
+## Objective
+
+Manage attendance configuration.
+
+---
+
+## Configurable Settings
+
+Administrator can configure:
+
+* Attendance Radius
+* Attendance Start Time
+* Attendance End Time
+
+---
+
+## Example
+
+```text id="8n6k3m"
+Attendance Window
+
+Start:
+07:00 AM
+
+End:
+10:00 AM
+```
+
+---
+
+Outside allowed time:
+
+Attendance rejected.
+
+---
+
+# PHASE 2 TESTING CHECKLIST
+
+## GPS Verification
+
+✓ GPS Captured Successfully
+
+✓ GPS Permission Validation Works
+
+✓ Distance Calculation Works
+
+---
+
+## Attendance Submission
+
+✓ Attendance Saved Successfully
+
+✓ Duplicate Attendance Prevented
+
+✓ Selfie Required
+
+---
+
+## Placement Validation
+
+✓ Approved Placement Required
+
+✓ SIWES Active Required
+
+---
+
+## Dashboard
+
+✓ Student Attendance Status Visible
+
+✓ Attendance History Visible
+
+✓ Countdown Working
+
+---
+
+## Monitoring
+
+✓ Supervisor Monitoring Works
+
+✓ Coordinator Monitoring Works
+
+✓ Administrator Monitoring Works
+
+---
+
+# PHASE 2 SUCCESS CRITERIA
+
+Phase 2 is complete when:
+
+✓ Attendance eligibility validation works correctly.
+
+✓ GPS verification works correctly.
+
+✓ Organization distance validation works correctly.
+
+✓ Attendance selfie capture works correctly.
+
+✓ Duplicate attendance is prevented.
+
+✓ Attendance history displays correctly.
+
+✓ Student attendance analytics are accurate.
+
+✓ Supervisor attendance monitoring works.
+
+✓ Coordinator attendance monitoring works.
+
+✓ Institution-wide attendance monitoring works.
+
+✓ SIWES countdown works correctly.
+
+✓ Attendance activation and deactivation works automatically.
+
+✓ Attendance settings are configurable.
+
+---
+
+# PHASE 2 DELIVERABLE
+
+A fully functional Location-Based Attendance Monitoring System capable of verifying student presence at approved SIWES organizations using GPS validation and attendance selfie evidence while providing real-time attendance visibility to students, supervisors, coordinators, and administrators.

@@ -1,0 +1,716 @@
+# ACADEMIC STRUCTURE ARCHITECTURE
+
+## OVERVIEW
+
+The Academic Structure Architecture serves as the foundation of the entire SIWES Monitoring and Attendance System.
+
+Every student record, organization placement, attendance record, activity submission, evaluation, report, and analytics record must be tied to an academic structure.
+
+The system must support the academic hierarchy used by Polytechnics, Universities, Colleges of Education, and other tertiary institutions.
+
+This architecture ensures proper data organization, filtering, reporting, monitoring, and departmental accountability.
+
+---
+
+# ACADEMIC HIERARCHY
+
+The system shall follow the following hierarchy:
+
+```text id="m4i9v0"
+Institution
+     │
+     ▼
+Faculty / Institute / School
+     │
+     ▼
+Department
+     │
+     ▼
+Programme
+     │
+     ▼
+Level
+     │
+     ▼
+Study Mode
+     │
+     ▼
+Academic Session
+     │
+     ▼
+Student
+```
+
+Every student must belong to this hierarchy.
+
+---
+
+# FACULTY / INSTITUTE MANAGEMENT
+
+## Purpose
+
+Represents the highest academic division within the institution.
+
+Examples:
+
+* Institute of Technology
+* Institute of Applied Sciences
+* Faculty of Engineering
+* Faculty of Management Studies
+
+---
+
+## Features
+
+Administrator can:
+
+* Create Faculty
+* Edit Faculty
+* Activate Faculty
+* Deactivate Faculty
+* View Faculty Statistics
+
+---
+
+## Relationships
+
+One Faculty can contain multiple Departments.
+
+Example:
+
+```text id="n8hm8q"
+Institute of Technology
+
+├── Computer Science
+├── Software Engineering
+├── Electrical Engineering
+```
+
+---
+
+# DEPARTMENT MANAGEMENT
+
+## Purpose
+
+Represents academic departments under a Faculty.
+
+Examples:
+
+* Computer Science
+* Statistics
+* Accountancy
+* Electrical Engineering
+
+---
+
+## Features
+
+Administrator can:
+
+* Create Department
+* Edit Department
+* Activate Department
+* Deactivate Department
+
+---
+
+## Relationships
+
+One Department belongs to one Faculty.
+
+One Department can contain multiple Programmes.
+
+---
+
+# PROGRAMME MANAGEMENT
+
+## Purpose
+
+Represents academic programmes offered by a department.
+
+Examples:
+
+* ND Computer Science
+* HND Computer Science
+* B.Sc Computer Science
+
+---
+
+## Features
+
+Administrator can:
+
+* Create Programme
+* Edit Programme
+* Activate Programme
+* Deactivate Programme
+
+---
+
+## Relationships
+
+One Programme belongs to one Department.
+
+One Programme can contain multiple Levels.
+
+---
+
+# LEVEL MANAGEMENT
+
+## Purpose
+
+Represents academic level or class.
+
+The system must support both Polytechnic and University structures.
+
+---
+
+## Polytechnic Examples
+
+* ND I
+* ND II
+* HND I
+* HND II
+
+---
+
+## University Examples
+
+* 100 Level
+* 200 Level
+* 300 Level
+* 400 Level
+* 500 Level
+
+---
+
+## Features
+
+Administrator can:
+
+* Create Level
+* Edit Level
+* Activate Level
+* Deactivate Level
+
+---
+
+## Level Order
+
+Levels should contain an order field.
+
+Example:
+
+```text id="lkh7ab"
+ND I = 1
+
+ND II = 2
+
+HND I = 3
+
+HND II = 4
+```
+
+This allows proper sorting.
+
+---
+
+# STUDY MODE MANAGEMENT
+
+## Purpose
+
+Represents mode of study.
+
+Examples:
+
+* Full Time (FT)
+* Part Time (PT)
+* ODFeL
+* Sandwich
+* Weekend Programme
+
+---
+
+## Features
+
+Administrator can:
+
+* Create Mode
+* Edit Mode
+* Activate Mode
+* Deactivate Mode
+
+---
+
+## Relationships
+
+Students must belong to a Study Mode.
+
+---
+
+# ACADEMIC SESSION MANAGEMENT
+
+## Purpose
+
+Represents institution academic sessions.
+
+Examples:
+
+* 2024/2025
+* 2025/2026
+* 2026/2027
+
+---
+
+## Features
+
+Administrator can:
+
+* Create Session
+* Edit Session
+* Activate Session
+* Deactivate Session
+* Set Current Session
+
+---
+
+## Current Session Concept
+
+Only one academic session can be active at a time.
+
+Example:
+
+```text id="1xewjz"
+2025/2026
+```
+
+is marked as Current Session.
+
+All dashboards, analytics, and reports should automatically use the current session unless another session is selected.
+
+---
+
+## Benefits
+
+This allows:
+
+* Historical records
+* Session comparison
+* Multi-session reporting
+
+---
+
+# STUDENT ACADEMIC PROFILE
+
+Every student record must contain:
+
+### Personal Information
+
+* Matric Number
+* Surname
+* First Name
+* Other Name
+* Gender
+* Email
+* Phone Number
+* Photograph
+
+---
+
+### Academic Information
+
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+
+---
+
+### SIWES Information
+
+* SIWES Eligibility
+* Placement Status
+* Assigned Organization
+* Assigned Supervisor
+
+---
+
+# STUDENT IMPORT ARCHITECTURE
+
+## Purpose
+
+Allow bulk student onboarding.
+
+---
+
+## Import Formats
+
+Supported:
+
+* Excel
+* CSV
+
+---
+
+## Required Fields
+
+* Matric Number
+* Student Name
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+* Email
+* Phone Number
+
+---
+
+## Validation
+
+System must verify:
+
+* Duplicate Matric Number
+* Invalid Department
+* Invalid Programme
+* Invalid Session
+* Missing Required Fields
+
+---
+
+# SIWES ELIGIBILITY MANAGEMENT
+
+## Purpose
+
+Determine which students are eligible for SIWES.
+
+Not every level participates in SIWES.
+
+---
+
+## Configuration
+
+Administrator can define eligible levels.
+
+Example:
+
+```text id="qv5yl8"
+Eligible:
+
+ND II
+HND I
+```
+
+---
+
+```text id="jlwm0y"
+Not Eligible:
+
+ND I
+HND II
+```
+
+---
+
+## Benefits
+
+Only eligible students can:
+
+* Submit Organization Requests
+* Receive Placements
+* Participate in SIWES Activities
+
+---
+
+# ACADEMIC FILTERING ARCHITECTURE
+
+Every major module should support academic filtering.
+
+---
+
+## Student Filters
+
+Filter by:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+
+---
+
+## Placement Filters
+
+Filter by:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Session
+
+---
+
+## Attendance Filters
+
+Filter by:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Session
+* Organization
+
+---
+
+## Activity Filters
+
+Filter by:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Session
+
+---
+
+## Evaluation Filters
+
+Filter by:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Session
+
+---
+
+# ANALYTICS ARCHITECTURE
+
+All analytics must support academic breakdowns.
+
+---
+
+## Attendance Analytics
+
+Examples:
+
+* Attendance by Faculty
+* Attendance by Department
+* Attendance by Programme
+* Attendance by Level
+
+---
+
+## Activity Analytics
+
+Examples:
+
+* Activities Submitted by Department
+* Activities Submitted by Programme
+* Students Without Activities
+
+---
+
+## Evaluation Analytics
+
+Examples:
+
+* Evaluation Completion Rate
+* Department Performance
+* Student Performance Distribution
+
+---
+
+# REPORTING ARCHITECTURE
+
+All reports should support academic filters.
+
+---
+
+## Supported Filters
+
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+
+---
+
+## Examples
+
+### Attendance Report
+
+Computer Science
+
+HND I
+
+FT
+
+2025/2026
+
+---
+
+### Activity Report
+
+Computer Science
+
+ND II
+
+2025/2026
+
+---
+
+### Evaluation Report
+
+Institute of Technology
+
+2025/2026
+
+---
+
+# DEPARTMENT DATA ISOLATION
+
+Department SIWES Coordinators should only access students belonging to their assigned department.
+
+Example:
+
+Computer Science Coordinator
+
+Can Access:
+
+```text id="tpf34h"
+Computer Science Students
+```
+
+Cannot Access:
+
+```text id="5jz2pq"
+Statistics Students
+
+Accountancy Students
+```
+
+This ensures departmental autonomy and data security.
+
+---
+
+# RELATIONSHIP TO OTHER MODULES
+
+Every major module must inherit the academic structure.
+
+Examples:
+
+### Placements
+
+Student
+
+↓
+
+Department
+
+↓
+
+Programme
+
+↓
+
+Session
+
+---
+
+### Attendance
+
+Student
+
+↓
+
+Department
+
+↓
+
+Level
+
+↓
+
+Session
+
+---
+
+### Activities
+
+Student
+
+↓
+
+Department
+
+↓
+
+Programme
+
+↓
+
+Session
+
+---
+
+### Evaluations
+
+Student
+
+↓
+
+Department
+
+↓
+
+Programme
+
+↓
+
+Session
+
+---
+
+# FINAL ARCHITECTURAL RULE
+
+Every student-related record in the system must be traceable through:
+
+Faculty
+
+↓
+
+Department
+
+↓
+
+Programme
+
+↓
+
+Level
+
+↓
+
+Study Mode
+
+↓
+
+Academic Session
+
+↓
+
+Student
+
+This academic hierarchy becomes the backbone of the entire SIWES Monitoring and Attendance System and serves as the foundation for monitoring, supervision, analytics, reporting, and institutional decision-making.

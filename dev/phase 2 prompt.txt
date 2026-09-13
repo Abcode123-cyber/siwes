@@ -1,0 +1,830 @@
+# PHASE 2 IMPLEMENTATION PROMPT
+
+## IMPORTANT
+
+Phase 1 has been completed successfully.
+
+Before starting Phase 2:
+
+Verify that the following modules are fully functional:
+
+✓ Authentication Module
+
+✓ Academic Structure Module
+
+✓ User Management Module
+
+✓ SIWES Configuration Module
+
+✓ Organization Module
+
+✓ Organization Request Module
+
+✓ Placement Module
+
+✓ SIWES Status Module
+
+✓ Dashboard Foundation
+
+Do not modify Phase 1 architecture unless fixing defects.
+
+---
+
+# CURRENT IMPLEMENTATION SCOPE
+
+## IMPLEMENT ONLY PHASE 2
+
+Do NOT implement:
+
+* Activity Tracking
+* Evidence Upload
+* Supervisor Feedback
+* Evaluation
+* Reporting
+* Analytics
+
+These belong to later phases.
+
+Focus strictly on:
+
+### Attendance & Location Verification
+
+---
+
+# PHASE 2 OBJECTIVE
+
+Build a secure and reliable attendance monitoring system that verifies student physical presence at approved SIWES organizations before attendance can be recorded.
+
+The system must prevent:
+
+* Fake Attendance
+* Duplicate Attendance
+* Remote Attendance
+* Attendance Without Placement
+
+---
+
+# MODULES TO IMPLEMENT
+
+```text
+Attendance Eligibility Validation
+
+↓
+
+Attendance Check-In
+
+↓
+
+GPS Verification
+
+↓
+
+Organization Location Validation
+
+↓
+
+Selfie Capture
+
+↓
+
+Attendance History
+
+↓
+
+Attendance Monitoring
+
+↓
+
+Attendance Analytics
+
+↓
+
+SIWES Countdown & Activation
+```
+
+---
+
+# STEP 1: DATABASE IMPLEMENTATION
+
+Create migrations and models ONLY for Phase 2 tables.
+
+Implement:
+
+## attendance
+
+Use the Database Dictionary exactly.
+
+Do not modify documented fields.
+
+---
+
+## Attendance Table
+
+Must include:
+
+```text
+student_id
+
+placement_id
+
+siwes_exercise_id
+
+attendance_date
+
+check_in_time
+
+latitude
+
+longitude
+
+accuracy
+
+distance
+
+attendance_photo
+
+status
+```
+
+---
+
+## Unique Constraint
+
+Prevent duplicate attendance:
+
+```sql
+(student_id, attendance_date)
+```
+
+---
+
+# STEP 2: ATTENDANCE ELIGIBILITY ENGINE
+
+Create:
+
+## AttendanceService
+
+This service becomes the gatekeeper for attendance.
+
+---
+
+## Validate:
+
+### Student Exists
+
+---
+
+### Student Active
+
+---
+
+### Approved Placement Exists
+
+---
+
+### Supervisor Assigned
+
+---
+
+### SIWES Exercise Active
+
+---
+
+### SIWES Start Date Reached
+
+---
+
+### SIWES End Date Not Passed
+
+---
+
+### Attendance Not Already Marked
+
+---
+
+# Validation Response Example
+
+```json
+{
+    "status": false,
+    "message": "Attendance already recorded today."
+}
+```
+
+---
+
+# STEP 3: GPS LOCATION VERIFICATION
+
+Implement:
+
+## Browser Geolocation API
+
+Capture:
+
+```text
+Latitude
+
+Longitude
+
+Accuracy
+```
+
+---
+
+## Validation Rules
+
+Location access required.
+
+---
+
+If denied:
+
+```text
+Location access is required to mark attendance.
+```
+
+---
+
+Attendance submission must stop.
+
+---
+
+# STEP 4: ORGANIZATION LOCATION MATCHING
+
+Implement:
+
+## Organization Coordinate Retrieval
+
+Retrieve:
+
+```text
+organization.latitude
+
+organization.longitude
+```
+
+from approved placement.
+
+---
+
+## Distance Calculation
+
+Implement:
+
+### Haversine Formula
+
+Calculate distance between:
+
+```text
+Student Coordinates
+
+Organization Coordinates
+```
+
+---
+
+Store:
+
+```text
+distance
+```
+
+inside attendance table.
+
+---
+
+# STEP 5: ATTENDANCE RADIUS VALIDATION
+
+Retrieve:
+
+```text
+attendance_radius
+```
+
+from active SIWES Exercise.
+
+---
+
+## Validation
+
+Example:
+
+```text
+Allowed Radius = 100 meters
+```
+
+---
+
+If:
+
+```text
+distance <= 100
+```
+
+Attendance accepted.
+
+---
+
+If:
+
+```text
+distance > 100
+```
+
+Attendance rejected.
+
+---
+
+Response:
+
+```text
+You are outside the approved attendance area.
+```
+
+---
+
+# STEP 6: ATTENDANCE SELFIE CAPTURE
+
+## IMPORTANT
+
+This is NOT facial recognition.
+
+This is attendance evidence capture.
+
+---
+
+Implement:
+
+### Webcam Access
+
+---
+
+### Open Camera
+
+---
+
+### Capture Image
+
+---
+
+### Preview Image
+
+---
+
+### Retake Image
+
+---
+
+### Confirm Image
+
+---
+
+## Rules
+
+Attendance cannot be submitted without selfie.
+
+---
+
+Store:
+
+```text
+attendance_photo
+```
+
+---
+
+# STEP 7: ATTENDANCE CHECK-IN
+
+Create:
+
+## AttendanceController
+
+### markAttendance()
+
+Workflow:
+
+```text
+Validate Eligibility
+
+↓
+
+Capture GPS
+
+↓
+
+Validate Radius
+
+↓
+
+Capture Selfie
+
+↓
+
+Save Attendance
+
+↓
+
+Generate Audit Log
+
+↓
+
+Return Success
+```
+
+---
+
+# Successful Response
+
+```json
+{
+    "status": true,
+    "message": "Attendance recorded successfully."
+}
+```
+
+---
+
+# STEP 8: ATTENDANCE STATUS MANAGEMENT
+
+Student Dashboard must show:
+
+---
+
+## Attendance Marked
+
+```text
+Attendance Recorded
+
+08:15 AM
+```
+
+---
+
+## Attendance Pending
+
+Display:
+
+```text
+Mark Attendance
+```
+
+button.
+
+---
+
+## Attendance Rejected
+
+Display rejection reason.
+
+---
+
+# STEP 9: ATTENDANCE HISTORY
+
+Create:
+
+## Student Attendance History
+
+Display:
+
+* Date
+* Time
+* Status
+
+---
+
+Filters:
+
+* Month
+* Year
+
+---
+
+## Calendar View
+
+Display:
+
+### Present
+
+Green
+
+---
+
+### Missing
+
+Red
+
+---
+
+# STEP 10: STUDENT ATTENDANCE ANALYTICS
+
+Dashboard Cards:
+
+---
+
+## Total Attendance
+
+Example:
+
+```text
+85 Days
+```
+
+---
+
+## Attendance Percentage
+
+Example:
+
+```text
+92%
+```
+
+---
+
+## Current Month Attendance
+
+---
+
+## Missed Attendance
+
+---
+
+# STEP 11: SUPERVISOR ATTENDANCE MONITORING
+
+Create:
+
+## Attendance Monitoring Page
+
+Supervisor can view:
+
+* Student Attendance
+* Attendance Photos
+* Attendance Coordinates
+* Attendance Distance
+
+---
+
+Filters:
+
+* Student
+* Date Range
+
+---
+
+# STEP 12: COORDINATOR ATTENDANCE MONITORING
+
+Coordinator can view:
+
+* Department Attendance
+* Students Missing Attendance
+* Attendance Compliance
+
+---
+
+Filters:
+
+* Session
+* Level
+* Programme
+* Organization
+
+---
+
+# STEP 13: ADMIN ATTENDANCE MONITORING
+
+Administrator can view:
+
+* Institution Attendance
+* Daily Attendance Summary
+* Attendance Compliance
+
+---
+
+Filters:
+
+* Faculty
+* Department
+* Session
+* Organization
+
+---
+
+# STEP 14: SIWES COUNTDOWN & ACTIVATION
+
+Implement automatic attendance control.
+
+---
+
+## Before Start Date
+
+Display:
+
+```text
+SIWES Begins In
+
+14 Days
+08 Hours
+20 Minutes
+```
+
+Attendance button disabled.
+
+---
+
+## During Active SIWES
+
+Attendance enabled.
+
+---
+
+## After End Date
+
+Attendance disabled.
+
+---
+
+Display:
+
+```text
+SIWES Completed
+```
+
+---
+
+# UI REQUIREMENTS
+
+Attendance Page must contain:
+
+---
+
+## Placement Information Card
+
+Display:
+
+* Organization
+* Address
+* Supervisor
+
+---
+
+## GPS Verification Card
+
+Display:
+
+```text
+Location Verified
+```
+
+or
+
+```text
+Location Not Verified
+```
+
+---
+
+## Selfie Capture Card
+
+Display preview.
+
+---
+
+## Attendance Submission Button
+
+Enabled only when:
+
+✓ GPS Verified
+
+✓ Selfie Captured
+
+✓ Eligible
+
+---
+
+# AJAX REQUIREMENTS
+
+Attendance submission must use AJAX.
+
+No page refresh allowed.
+
+---
+
+# SWEETALERT2 REQUIREMENTS
+
+Success:
+
+```text
+Attendance Recorded Successfully
+```
+
+---
+
+Error:
+
+```text
+Unable To Record Attendance
+```
+
+---
+
+Warning:
+
+```text
+Location Access Required
+```
+
+---
+
+# SECURITY REQUIREMENTS
+
+Implement:
+
+✓ Attendance Eligibility Validation
+
+✓ Placement Validation
+
+✓ GPS Validation
+
+✓ Radius Validation
+
+✓ Selfie Requirement
+
+✓ Duplicate Attendance Prevention
+
+✓ Role Permissions
+
+✓ Audit Logging
+
+---
+
+# AUDIT LOGGING
+
+Log:
+
+* Attendance Submission
+* Attendance Rejection
+* GPS Validation Failure
+
+---
+
+# TESTING REQUIREMENTS
+
+Verify:
+
+✓ Attendance Only For Approved Placement
+
+✓ GPS Capture Works
+
+✓ Radius Validation Works
+
+✓ Selfie Capture Works
+
+✓ Duplicate Attendance Prevented
+
+✓ Attendance History Works
+
+✓ Attendance Analytics Accurate
+
+✓ Supervisor Monitoring Works
+
+✓ Coordinator Monitoring Works
+
+✓ Admin Monitoring Works
+
+✓ Countdown Works
+
+✓ Attendance Activation Works
+
+---
+
+# PHASE 2 COMPLETION CRITERIA
+
+Phase 2 is complete only when:
+
+✓ Attendance eligibility engine works.
+
+✓ GPS verification works.
+
+✓ Radius validation works.
+
+✓ Selfie capture works.
+
+✓ Attendance recording works.
+
+✓ Duplicate attendance prevented.
+
+✓ Attendance history available.
+
+✓ Attendance analytics available.
+
+✓ Supervisor monitoring available.
+
+✓ Coordinator monitoring available.
+
+✓ Administrator monitoring available.
+
+✓ Countdown and SIWES activation work correctly.
+
+✓ Audit logs generated.
+
+Do not proceed to Phase 3 until every Phase 2 requirement has been implemented, tested, and verified.

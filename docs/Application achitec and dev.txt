@@ -1,0 +1,782 @@
+# APPLICATION ARCHITECTURE AND DEVELOPMENT STANDARDS
+
+## OVERVIEW
+
+The SIWES Monitoring and Attendance System shall be developed using a modular, scalable, maintainable, and enterprise-grade architecture.
+
+The architecture must ensure:
+
+* Separation of Concerns
+* Reusable Components
+* Centralized Business Logic
+* Consistent Development Standards
+* Easy Maintenance
+* Future Scalability
+
+The system shall be developed using:
+
+* PHP 8.2+
+* CodeIgniter 4
+* MySQL 8+
+* Bootstrap 5
+* jQuery
+* AJAX
+* SweetAlert2
+
+---
+
+# ARCHITECTURAL PATTERN
+
+The application shall follow:
+
+## MVC + SERVICE LAYER ARCHITECTURE
+
+```text id="h6c1jd"
+User
+
+↓
+
+View
+
+↓
+
+Controller
+
+↓
+
+Service
+
+↓
+
+Model
+
+↓
+
+Database
+```
+
+This ensures that every layer has a clearly defined responsibility.
+
+---
+
+# PRESENTATION LAYER
+
+## Purpose
+
+Handles everything the user sees and interacts with.
+
+---
+
+## Responsibilities
+
+* User Interface
+* Form Inputs
+* Data Display
+* AJAX Requests
+* Client-side Validation
+
+---
+
+## Technologies
+
+* HTML5
+* CSS3
+* Bootstrap 5
+* JavaScript
+* jQuery
+
+---
+
+# CONTROLLER LAYER
+
+## Purpose
+
+Acts as the communication bridge between the frontend and backend.
+
+---
+
+## Responsibilities
+
+Controllers should ONLY:
+
+* Receive Requests
+* Validate Requests
+* Call Services
+* Return Responses
+
+---
+
+## Controllers SHOULD NOT
+
+Contain:
+
+* Complex Business Logic
+* Long Database Queries
+* Calculation Logic
+* Attendance Verification Logic
+
+These belong inside Services.
+
+---
+
+## Example
+
+```text id="2d3s0q"
+AttendanceController
+
+MarkAttendance()
+
+↓
+
+AttendanceService
+
+↓
+
+AttendanceModel
+```
+
+---
+
+# SERVICE LAYER
+
+## Purpose
+
+Contains all business rules and system logic.
+
+This is the most important layer of the application.
+
+---
+
+## Responsibilities
+
+### Attendance Logic
+
+* Verify Placement
+* Verify SIWES Period
+* Verify GPS Location
+* Verify Attendance Radius
+* Verify Selfie Capture
+
+---
+
+### Placement Logic
+
+* Placement Validation
+* Approval Workflow
+* Supervisor Assignment
+
+---
+
+### Organization Logic
+
+* Organization Approval
+* Organization Creation
+* Request Validation
+
+---
+
+### Evaluation Logic
+
+* Score Calculation
+* Performance Analysis
+
+---
+
+## Benefits
+
+* Reusable Logic
+* Cleaner Controllers
+* Easier Testing
+* Easier Maintenance
+
+---
+
+# MODEL LAYER
+
+## Purpose
+
+Handle database communication.
+
+---
+
+## Responsibilities
+
+Models should only:
+
+* Insert Data
+* Update Data
+* Delete Data
+* Retrieve Data
+
+---
+
+## Models SHOULD NOT
+
+Contain:
+
+* Business Rules
+* Attendance Logic
+* Approval Logic
+
+---
+
+# REQUEST FLOW ARCHITECTURE
+
+## Example: Attendance Submission
+
+```text id="t0v8x3"
+Student
+
+↓
+
+AJAX Request
+
+↓
+
+AttendanceController
+
+↓
+
+AttendanceService
+
+↓
+
+AttendanceModel
+
+↓
+
+Database
+
+↓
+
+Response
+
+↓
+
+SweetAlert Success
+```
+
+---
+
+## Example: Organization Approval
+
+```text id="x7e2ya"
+Coordinator
+
+↓
+
+AJAX Request
+
+↓
+
+OrganizationController
+
+↓
+
+OrganizationService
+
+↓
+
+OrganizationModel
+
+↓
+
+Database
+
+↓
+
+Success Response
+```
+
+---
+
+# FOLDER STRUCTURE
+
+## Recommended CodeIgniter Structure
+
+```text id="pn0q8f"
+app/
+
+├── Config/
+
+├── Controllers/
+│
+├── Auth/
+│
+├── Admin/
+│
+├── Coordinator/
+│
+├── Supervisor/
+│
+└── Student/
+
+├── Models/
+
+├── Services/
+
+├── Libraries/
+
+├── Helpers/
+
+├── Filters/
+
+├── Traits/
+
+├── Views/
+
+├── Database/
+
+└── Validation/
+```
+
+---
+
+# ROLE-BASED MODULE STRUCTURE
+
+## Admin Module
+
+```text id="0m4e6z"
+Admin
+
+├── Dashboard
+├── Academic Structure
+├── Users
+├── SIWES Exercises
+├── Reports
+├── Settings
+```
+
+---
+
+## Coordinator Module
+
+```text id="5y3c9j"
+Coordinator
+
+├── Dashboard
+├── Students
+├── Organizations
+├── Organization Requests
+├── Placements
+├── Attendance Monitoring
+├── Activities
+├── Reports
+```
+
+---
+
+## Supervisor Module
+
+```text id="4d4m5a"
+Supervisor
+
+├── Dashboard
+├── Assigned Students
+├── Attendance
+├── Activities
+├── Feedback
+├── Evaluations
+```
+
+---
+
+## Student Module
+
+```text id="t4s6np"
+Student
+
+├── Dashboard
+├── Profile
+├── Organization Requests
+├── Attendance
+├── Activities
+├── Feedback
+├── Evaluations
+```
+
+---
+
+# REUSABLE COMPONENT ARCHITECTURE
+
+## Purpose
+
+Prevent duplicated code.
+
+---
+
+## Shared Components
+
+### Tables
+
+Single reusable DataTable component.
+
+Used across:
+
+* Students
+* Organizations
+* Placements
+* Attendance
+* Activities
+
+---
+
+### Modals
+
+Reusable modal system.
+
+Used for:
+
+* Add
+* Edit
+* Delete
+* View Details
+
+---
+
+### Forms
+
+Reusable form components.
+
+Examples:
+
+* Student Form
+* Organization Form
+* Placement Form
+
+---
+
+### Cards
+
+Reusable dashboard cards.
+
+---
+
+# HELPER ARCHITECTURE
+
+## Purpose
+
+Centralize common functions.
+
+---
+
+## Examples
+
+```php id="e2i5z0"
+currentUser()
+```
+
+Returns logged-in user.
+
+---
+
+```php id="9z0z5f"
+uploadFile()
+```
+
+Handles file uploads.
+
+---
+
+```php id="w7m7qo"
+generateReference()
+```
+
+Creates unique references.
+
+---
+
+```php id="0y2qpk"
+formatDate()
+```
+
+Formats dates.
+
+---
+
+```php id="0n7hgm"
+calculateDistance()
+```
+
+Calculates GPS distance.
+
+---
+
+```php id="u3c5zr"
+responseSuccess()
+```
+
+Standard success response.
+
+---
+
+```php id="w4v8xj"
+responseError()
+```
+
+Standard error response.
+
+---
+
+# AJAX ARCHITECTURE
+
+## Purpose
+
+Provide seamless user experience.
+
+---
+
+## AJAX Operations
+
+Must use AJAX:
+
+* Login
+* Student Creation
+* Student Update
+* Student Import
+* Organization Creation
+* Organization Approval
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+* Feedback Submission
+* Evaluation Submission
+
+---
+
+## Benefits
+
+* No Page Reload
+* Faster User Experience
+* Better Responsiveness
+
+---
+
+# STANDARD RESPONSE FORMAT
+
+## Success Response
+
+```json id="8m7s4o"
+{
+  "status": true,
+  "message": "Operation completed successfully",
+  "data": {}
+}
+```
+
+---
+
+## Error Response
+
+```json id="g7j6qo"
+{
+  "status": false,
+  "message": "Operation failed"
+}
+```
+
+---
+
+All modules must follow this structure.
+
+---
+
+# ALERT ARCHITECTURE
+
+## SweetAlert2 Only
+
+The system shall use SweetAlert2 globally.
+
+---
+
+## Success Alert
+
+```text id="u6h5mv"
+Student Created Successfully
+```
+
+---
+
+## Error Alert
+
+```text id="b2o7ms"
+Unable To Save Record
+```
+
+---
+
+## Warning Alert
+
+```text id="l4w4qv"
+Please Complete Required Fields
+```
+
+---
+
+## Confirmation Alert
+
+```text id="p8r9ec"
+Are You Sure You Want To Delete This Record?
+```
+
+---
+
+Browser alert() should never be used.
+
+---
+
+# LOADER ARCHITECTURE
+
+## Purpose
+
+Provide consistent loading experience.
+
+---
+
+## Global Loader Functions
+
+```javascript id="s9f2a0"
+showLoader()
+```
+
+---
+
+```javascript id="j8x4gw"
+hideLoader()
+```
+
+---
+
+Used automatically during:
+
+* AJAX Requests
+* File Uploads
+* Imports
+* Report Generation
+
+---
+
+# FILE MANAGEMENT ARCHITECTURE
+
+## Purpose
+
+Manage uploads consistently.
+
+---
+
+## Attendance Files
+
+Store:
+
+* Attendance Selfies
+
+---
+
+## Activity Files
+
+Store:
+
+* Images
+* Videos
+
+---
+
+## Validation
+
+Verify:
+
+* File Type
+* File Size
+* Allowed Extensions
+
+---
+
+# SECURITY ARCHITECTURE
+
+## Authentication
+
+* Password Hashing
+* Session Validation
+* Account Status Validation
+
+---
+
+## Authorization
+
+Role-Based Access Control.
+
+---
+
+## CSRF Protection
+
+Enabled globally.
+
+---
+
+## XSS Protection
+
+Escape all outputs.
+
+---
+
+## File Upload Security
+
+Reject:
+
+* Executable Files
+* Unsupported Formats
+
+---
+
+# PERFORMANCE OPTIMIZATION
+
+## Database
+
+* Proper Indexing
+* Optimized Queries
+* Relationship Loading
+
+---
+
+## UI
+
+* AJAX Loading
+* Pagination
+* Lazy Loading
+
+---
+
+## Files
+
+* Compressed Uploads
+* Organized Storage Structure
+
+---
+
+# MAINTAINABILITY RULES
+
+Every new feature must:
+
+✓ Use Service Layer
+
+✓ Use AJAX
+
+✓ Use SweetAlert2
+
+✓ Follow Response Format
+
+✓ Use Reusable Components
+
+✓ Follow RBAC
+
+✓ Use Audit Logging
+
+✓ Support Mobile Responsiveness
+
+---
+
+# FINAL ARCHITECTURAL GOAL
+
+The application architecture should provide a professional, enterprise-level foundation capable of supporting long-term institutional use while remaining easy to maintain, extend, test, and deploy.
+
+The codebase must remain clean, modular, reusable, secure, and scalable throughout the lifecycle of the project.

@@ -1,0 +1,674 @@
+# ROLE & PERMISSION MATRIX, MENU STRUCTURE, STATUS DEFINITIONS, STATE TRANSITIONS & API ARCHITECTURE
+
+# SECTION 1: ROLE & PERMISSION MATRIX
+
+## SYSTEM ROLES
+
+### 1. System Administrator
+
+Full system access.
+
+### 2. Department SIWES Coordinator
+
+Department-level management access.
+
+### 3. Industrial Supervisor
+
+Student supervision and evaluation access.
+
+### 4. Student
+
+Personal SIWES participation access.
+
+---
+
+## PERMISSION MATRIX
+
+| Feature                      | Admin | Coordinator         | Supervisor | Student |
+| ---------------------------- | ----- | ------------------- | ---------- | ------- |
+| Login                        | ✓     | ✓                   | ✓          | ✓       |
+| Change Password              | ✓     | ✓                   | ✓          | ✓       |
+| Dashboard Access             | ✓     | ✓                   | ✓          | ✓       |
+| Manage Faculties             | ✓     | ✗                   | ✗          | ✗       |
+| Manage Departments           | ✓     | ✗                   | ✗          | ✗       |
+| Manage Programmes            | ✓     | ✗                   | ✗          | ✗       |
+| Manage Levels                | ✓     | ✗                   | ✗          | ✗       |
+| Manage Study Modes           | ✓     | ✗                   | ✗          | ✗       |
+| Manage Academic Sessions     | ✓     | ✗                   | ✗          | ✗       |
+| Manage Administrators        | ✓     | ✗                   | ✗          | ✗       |
+| Manage Coordinators          | ✓     | ✗                   | ✗          | ✗       |
+| Manage Supervisors           | ✓     | ✗                   | ✗          | ✗       |
+| Manage Students              | ✓     | ✓ (Department Only) | ✗          | ✗       |
+| Import Students              | ✓     | ✓                   | ✗          | ✗       |
+| Manage SIWES Exercises       | ✓     | ✗                   | ✗          | ✗       |
+| Manage Organizations         | ✓     | ✓                   | ✗          | ✗       |
+| Submit Organization Request  | ✗     | ✗                   | ✗          | ✓       |
+| Approve Organization Request | ✓     | ✓                   | ✗          | ✗       |
+| Create Placement             | ✓     | ✓                   | ✗          | ✗       |
+| Approve Placement            | ✓     | ✓                   | ✗          | ✗       |
+| Assign Supervisor            | ✓     | ✓                   | ✗          | ✗       |
+| View Assigned Students       | ✓     | ✓                   | ✓          | ✗       |
+| Submit Attendance            | ✗     | ✗                   | ✗          | ✓       |
+| View Attendance              | ✓     | ✓                   | ✓          | Own     |
+| Submit Activity              | ✗     | ✗                   | ✗          | ✓       |
+| View Activities              | ✓     | ✓                   | ✓          | Own     |
+| Review Activities            | ✗     | ✗                   | ✓          | ✗       |
+| Give Feedback                | ✗     | ✗                   | ✓          | ✗       |
+| View Feedback                | ✗     | ✗                   | ✓          | ✓       |
+| Evaluate Student             | ✗     | ✗                   | ✓          | ✗       |
+| View Evaluation              | ✓     | ✓                   | ✓          | Own     |
+| View Reports                 | ✓     | ✓                   | ✗          | ✗       |
+| Export Reports               | ✓     | ✓                   | ✗          | ✗       |
+| View Audit Logs              | ✓     | ✗                   | ✗          | ✗       |
+| Manage Settings              | ✓     | ✗                   | ✗          | ✗       |
+
+---
+
+# SECTION 2: COMPLETE MENU STRUCTURE
+
+# ADMIN MENU
+
+```text
+Dashboard
+
+Academic Structure
+ ├── Faculties
+ ├── Departments
+ ├── Programmes
+ ├── Levels
+ ├── Study Modes
+ └── Academic Sessions
+
+Users
+ ├── Students
+ ├── Coordinators
+ ├── Supervisors
+ └── Administrators
+
+SIWES Management
+ ├── SIWES Exercises
+ ├── Organizations
+ ├── Organization Requests
+ ├── Placements
+ └── Supervisor Assignment
+
+Attendance
+ ├── Attendance Records
+ ├── Attendance Monitoring
+ └── Attendance Analytics
+
+Activities
+ ├── Activity Monitoring
+ ├── Activity Reviews
+ └── Compliance Monitoring
+
+Reports
+ ├── Attendance Reports
+ ├── Activity Reports
+ ├── Evaluation Reports
+ └── Completion Reports
+
+Audit Logs
+
+Settings
+```
+
+---
+
+# COORDINATOR MENU
+
+```text
+Dashboard
+
+Students
+ ├── Student List
+ ├── Student Details
+ └── Import Students
+
+Organizations
+ ├── Organization List
+ ├── Add Organization
+ └── Edit Organization
+
+Organization Requests
+ ├── Pending Requests
+ ├── Approved Requests
+ └── Rejected Requests
+
+Placements
+ ├── Placement List
+ ├── Create Placement
+ ├── Approve Placement
+ └── Assign Supervisor
+
+Attendance
+ ├── Attendance Records
+ ├── Attendance Monitoring
+ └── Compliance
+
+Activities
+ ├── Activity Monitoring
+ ├── Student Progress
+ └── Compliance
+
+Reports
+ ├── Attendance Reports
+ ├── Activity Reports
+ └── Completion Reports
+```
+
+---
+
+# SUPERVISOR MENU
+
+```text
+Dashboard
+
+Assigned Students
+
+Attendance
+ ├── Attendance Records
+ └── Attendance Details
+
+Activities
+ ├── Activity Reviews
+ ├── Activity Details
+ └── Student Progress
+
+Feedback
+ ├── Create Feedback
+ └── Feedback History
+
+Evaluation
+ ├── Evaluate Student
+ ├── Evaluation List
+ └── Evaluation Details
+```
+
+---
+
+# STUDENT MENU
+
+```text
+Dashboard
+
+Profile
+
+Organization Request
+ ├── Submit Request
+ ├── Request History
+ └── Request Status
+
+Placement Information
+
+Attendance
+ ├── Mark Attendance
+ ├── Attendance History
+ └── Attendance Calendar
+
+Activities
+ ├── Submit Activity
+ ├── Activity History
+ └── Activity Details
+
+Feedback
+
+Evaluation
+```
+
+---
+
+# SECTION 3: STATUS DEFINITIONS
+
+# STUDENT SIWES STATUS
+
+```text
+Not Eligible
+Awaiting Placement
+Placement Pending Approval
+Placement Approved
+SIWES Starts Soon
+SIWES Active
+SIWES Completed
+```
+
+---
+
+# ORGANIZATION REQUEST STATUS
+
+```text
+Pending
+Approved
+Rejected
+```
+
+---
+
+# PLACEMENT STATUS
+
+```text
+Pending
+Approved
+Rejected
+Completed
+```
+
+---
+
+# ATTENDANCE STATUS
+
+```text
+Present
+Rejected
+```
+
+---
+
+# ACTIVITY STATUS
+
+```text
+Draft
+Submitted
+Reviewed
+Requires Attention
+```
+
+---
+
+# EVALUATION STATUS
+
+```text
+Draft
+Submitted
+Completed
+```
+
+---
+
+# USER STATUS
+
+```text
+Active
+Inactive
+```
+
+---
+
+# SIWES EXERCISE STATUS
+
+```text
+Active
+Inactive
+```
+
+---
+
+# SECTION 4: STATE TRANSITIONS
+
+# ORGANIZATION REQUEST WORKFLOW
+
+```text
+Pending
+   │
+   ├────────► Approved
+   │
+   └────────► Rejected
+```
+
+---
+
+# PLACEMENT WORKFLOW
+
+```text
+Pending
+   │
+   ├────────► Approved
+   │              │
+   │              ▼
+   │          Completed
+   │
+   └────────► Rejected
+```
+
+---
+
+# ATTENDANCE WORKFLOW
+
+```text
+Attendance Attempt
+        │
+        ├────────► Present
+        │
+        └────────► Rejected
+```
+
+---
+
+# ACTIVITY WORKFLOW
+
+```text
+Draft
+   │
+   ▼
+Submitted
+   │
+   ├────────► Reviewed
+   │
+   └────────► Requires Attention
+```
+
+---
+
+# EVALUATION WORKFLOW
+
+```text
+Draft
+   │
+   ▼
+Submitted
+   │
+   ▼
+Completed
+```
+
+Completed = Read Only
+
+---
+
+# SIWES LIFECYCLE
+
+```text
+Student Imported
+
+↓
+
+Eligible For SIWES
+
+↓
+
+Organization Request / Assignment
+
+↓
+
+Placement Approval
+
+↓
+
+Supervisor Assignment
+
+↓
+
+SIWES Starts Soon
+
+↓
+
+SIWES Active
+
+↓
+
+Attendance Tracking
+
+↓
+
+Activity Tracking
+
+↓
+
+Feedback
+
+↓
+
+Evaluation
+
+↓
+
+SIWES Completed
+```
+
+---
+
+# SECTION 5: API & AJAX ENDPOINT ARCHITECTURE
+
+# AUTHENTICATION
+
+```text
+POST   /auth/login
+POST   /auth/logout
+POST   /auth/change-password
+POST   /auth/reset-password
+```
+
+---
+
+# ACADEMIC STRUCTURE
+
+```text
+GET    /faculties
+POST   /faculties/create
+PUT    /faculties/update
+DELETE /faculties/delete
+
+GET    /departments
+POST   /departments/create
+PUT    /departments/update
+
+GET    /programmes
+POST   /programmes/create
+
+GET    /levels
+POST   /levels/create
+
+GET    /study-modes
+POST   /study-modes/create
+
+GET    /academic-sessions
+POST   /academic-sessions/create
+POST   /academic-sessions/set-current
+```
+
+---
+
+# USER MANAGEMENT
+
+```text
+GET    /students
+POST   /students/create
+POST   /students/import
+PUT    /students/update
+
+GET    /coordinators
+POST   /coordinators/create
+
+GET    /supervisors
+POST   /supervisors/create
+
+GET    /administrators
+POST   /administrators/create
+```
+
+---
+
+# SIWES EXERCISES
+
+```text
+GET    /siwes-exercises
+POST   /siwes-exercises/create
+PUT    /siwes-exercises/update
+```
+
+---
+
+# ORGANIZATIONS
+
+```text
+GET    /organizations
+POST   /organizations/create
+PUT    /organizations/update
+GET    /organizations/view/{id}
+```
+
+---
+
+# ORGANIZATION REQUESTS
+
+```text
+POST   /organization-requests/create
+GET    /organization-requests
+
+POST   /organization-requests/approve
+POST   /organization-requests/reject
+```
+
+---
+
+# PLACEMENTS
+
+```text
+GET    /placements
+POST   /placements/create
+
+POST   /placements/approve
+POST   /placements/reject
+
+POST   /placements/assign-supervisor
+```
+
+---
+
+# ATTENDANCE
+
+```text
+POST   /attendance/check-in
+
+GET    /attendance/history
+
+GET    /attendance/student/{id}
+
+GET    /attendance/analytics
+```
+
+---
+
+# ACTIVITIES
+
+```text
+POST   /activities/create
+
+POST   /activities/submit
+
+GET    /activities/history
+
+GET    /activities/view/{id}
+
+POST   /activities/upload-files
+```
+
+---
+
+# FEEDBACK
+
+```text
+POST   /feedback/create
+
+GET    /feedback/student/{id}
+
+GET    /feedback/activity/{id}
+```
+
+---
+
+# EVALUATIONS
+
+```text
+POST   /evaluations/create
+
+POST   /evaluations/submit
+
+GET    /evaluations/view/{id}
+
+GET    /evaluations/student/{id}
+```
+
+---
+
+# REPORTS
+
+```text
+GET /reports/attendance
+
+GET /reports/activities
+
+GET /reports/evaluations
+
+GET /reports/completion
+
+GET /reports/export/pdf
+```
+
+---
+
+# ANALYTICS
+
+```text
+GET /analytics/admin
+
+GET /analytics/coordinator
+
+GET /analytics/supervisor
+
+GET /analytics/student
+```
+
+---
+
+# NOTIFICATIONS
+
+```text
+GET  /notifications
+
+POST /notifications/read
+```
+
+---
+
+# AUDIT LOGS
+
+```text
+GET /audit-logs
+
+GET /audit-logs/view/{id}
+```
+
+---
+
+# SETTINGS
+
+```text
+GET  /settings
+
+POST /settings/update
+```
+
+---
+
+# FINAL ARCHITECTURE RULE
+
+Every endpoint must:
+
+✓ Validate Authentication
+
+✓ Validate Permissions
+
+✓ Validate Business Rules
+
+✓ Generate Audit Logs
+
+✓ Return Standard JSON Responses
+
+✓ Support AJAX Requests
+
+✓ Follow MVC + Service Layer Architecture
+
+✓ Respect Department-Level Data Isolation
+
+This document serves as the operational blueprint for permissions, navigation, workflows, status management, and backend API implementation across the entire SIWES Monitoring and Attendance System.

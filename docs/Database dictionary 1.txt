@@ -1,0 +1,617 @@
+# DATABASE DICTIONARY
+
+## OVERVIEW
+
+This document defines all database tables, fields, data types, relationships, constraints, and business purposes for the SIWES Monitoring and Attendance System.
+
+All tables must use:
+
+```sql
+id BIGINT UNSIGNED AUTO_INCREMENT PRIMARY KEY
+```
+
+and should contain:
+
+```sql
+created_at DATETIME NULL
+updated_at DATETIME NULL
+```
+
+where applicable.
+
+---
+
+# TABLE: users
+
+## Purpose
+
+Stores login credentials for all system users.
+
+| Field        | Type         | Description                             |
+| ------------ | ------------ | --------------------------------------- |
+| id           | BIGINT       | Primary Key                             |
+| username     | VARCHAR(100) | Login Username                          |
+| email        | VARCHAR(150) | Login Email                             |
+| password     | VARCHAR(255) | Hashed Password                         |
+| user_type    | ENUM         | admin, coordinator, supervisor, student |
+| reference_id | BIGINT       | Linked record ID                        |
+| last_login   | DATETIME     | Last Login Time                         |
+| is_active    | TINYINT(1)   | Account Status                          |
+| created_at   | DATETIME     | Record Created                          |
+| updated_at   | DATETIME     | Record Updated                          |
+
+---
+
+# TABLE: faculties
+
+## Purpose
+
+Stores Faculties / Institutes.
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | BIGINT       |
+| name       | VARCHAR(150) |
+| code       | VARCHAR(20)  |
+| status     | TINYINT(1)   |
+| created_at | DATETIME     |
+| updated_at | DATETIME     |
+
+---
+
+# TABLE: departments
+
+## Purpose
+
+Stores Departments.
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | BIGINT       |
+| faculty_id | BIGINT       |
+| name       | VARCHAR(150) |
+| code       | VARCHAR(20)  |
+| status     | TINYINT(1)   |
+| created_at | DATETIME     |
+| updated_at | DATETIME     |
+
+---
+
+# TABLE: programmes
+
+## Purpose
+
+Stores Academic Programmes.
+
+| Field         | Type         |
+| ------------- | ------------ |
+| id            | BIGINT       |
+| department_id | BIGINT       |
+| name          | VARCHAR(150) |
+| code          | VARCHAR(20)  |
+| status        | TINYINT(1)   |
+| created_at    | DATETIME     |
+| updated_at    | DATETIME     |
+
+---
+
+# TABLE: levels
+
+## Purpose
+
+Stores Academic Levels.
+
+| Field       | Type         |
+| ----------- | ------------ |
+| id          | BIGINT       |
+| name        | VARCHAR(100) |
+| level_order | INT          |
+| status      | TINYINT(1)   |
+| created_at  | DATETIME     |
+| updated_at  | DATETIME     |
+
+### Examples
+
+```text
+ND I
+ND II
+HND I
+HND II
+```
+
+---
+
+# TABLE: study_modes
+
+## Purpose
+
+Stores Study Modes.
+
+| Field  | Type         |
+| ------ | ------------ |
+| id     | BIGINT       |
+| name   | VARCHAR(100) |
+| code   | VARCHAR(20)  |
+| status | TINYINT(1)   |
+
+### Examples
+
+```text
+FT
+PT
+ODFeL
+```
+
+---
+
+# TABLE: academic_sessions
+
+## Purpose
+
+Stores Academic Sessions.
+
+| Field        | Type        |
+| ------------ | ----------- |
+| id           | BIGINT      |
+| session_name | VARCHAR(50) |
+| is_current   | TINYINT(1)  |
+| status       | TINYINT(1)  |
+| created_at   | DATETIME    |
+| updated_at   | DATETIME    |
+
+---
+
+# TABLE: administrators
+
+## Purpose
+
+Stores System Administrators.
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | BIGINT       |
+| full_name  | VARCHAR(150) |
+| phone      | VARCHAR(30)  |
+| email      | VARCHAR(150) |
+| status     | TINYINT(1)   |
+| created_at | DATETIME     |
+| updated_at | DATETIME     |
+
+---
+
+# TABLE: coordinators
+
+## Purpose
+
+Stores Department SIWES Coordinators.
+
+| Field         | Type         |
+| ------------- | ------------ |
+| id            | BIGINT       |
+| department_id | BIGINT       |
+| full_name     | VARCHAR(150) |
+| phone         | VARCHAR(30)  |
+| email         | VARCHAR(150) |
+| status        | TINYINT(1)   |
+| created_at    | DATETIME     |
+| updated_at    | DATETIME     |
+
+---
+
+# TABLE: supervisors
+
+## Purpose
+
+Stores Industrial Supervisors.
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | BIGINT       |
+| full_name  | VARCHAR(150) |
+| staff_no   | VARCHAR(50)  |
+| phone      | VARCHAR(30)  |
+| email      | VARCHAR(150) |
+| status     | TINYINT(1)   |
+| created_at | DATETIME     |
+| updated_at | DATETIME     |
+
+---
+
+# TABLE: students
+
+## Purpose
+
+Stores Student Records.
+
+| Field               | Type         |
+| ------------------- | ------------ |
+| id                  | BIGINT       |
+| matric_no           | VARCHAR(100) |
+| surname             | VARCHAR(100) |
+| first_name          | VARCHAR(100) |
+| other_name          | VARCHAR(100) |
+| gender              | ENUM         |
+| email               | VARCHAR(150) |
+| phone               | VARCHAR(30)  |
+| photo               | VARCHAR(255) |
+| faculty_id          | BIGINT       |
+| department_id       | BIGINT       |
+| programme_id        | BIGINT       |
+| level_id            | BIGINT       |
+| study_mode_id       | BIGINT       |
+| academic_session_id | BIGINT       |
+| status              | TINYINT(1)   |
+| created_at          | DATETIME     |
+| updated_at          | DATETIME     |
+
+---
+
+# TABLE: siwes_exercises
+
+## Purpose
+
+Stores SIWES Exercise Configuration.
+
+| Field               | Type         |
+| ------------------- | ------------ |
+| id                  | BIGINT       |
+| exercise_name       | VARCHAR(200) |
+| academic_session_id | BIGINT       |
+| start_date          | DATE         |
+| end_date            | DATE         |
+| attendance_radius   | INT          |
+| status              | TINYINT(1)   |
+| created_at          | DATETIME     |
+| updated_at          | DATETIME     |
+
+---
+
+# TABLE: siwes_exercise_levels
+
+## Purpose
+
+Stores Eligible Levels for SIWES.
+
+| Field             | Type   |
+| ----------------- | ------ |
+| id                | BIGINT |
+| siwes_exercise_id | BIGINT |
+| level_id          | BIGINT |
+
+---
+
+# TABLE: organizations
+
+## Purpose
+
+Stores Approved Organizations.
+
+| Field             | Type          |
+| ----------------- | ------------- |
+| id                | BIGINT        |
+| department_id     | BIGINT        |
+| organization_name | VARCHAR(200)  |
+| contact_person    | VARCHAR(150)  |
+| phone             | VARCHAR(30)   |
+| email             | VARCHAR(150)  |
+| address           | TEXT          |
+| latitude          | DECIMAL(10,8) |
+| longitude         | DECIMAL(11,8) |
+| status            | TINYINT(1)    |
+| created_by        | BIGINT        |
+| created_at        | DATETIME      |
+| updated_at        | DATETIME      |
+
+---
+
+# TABLE: organization_requests
+
+## Purpose
+
+Stores Student Submitted Organizations.
+
+| Field             | Type          |
+| ----------------- | ------------- |
+| id                | BIGINT        |
+| student_id        | BIGINT        |
+| organization_name | VARCHAR(200)  |
+| contact_person    | VARCHAR(150)  |
+| phone             | VARCHAR(30)   |
+| email             | VARCHAR(150)  |
+| address           | TEXT          |
+| latitude          | DECIMAL(10,8) |
+| longitude         | DECIMAL(11,8) |
+| status            | ENUM          |
+| remarks           | TEXT          |
+| reviewed_by       | BIGINT        |
+| reviewed_at       | DATETIME      |
+| created_at        | DATETIME      |
+| updated_at        | DATETIME      |
+
+### Status
+
+```text
+Pending
+Approved
+Rejected
+```
+
+---
+
+# TABLE: placements
+
+## Purpose
+
+Stores Student Placements.
+
+| Field                | Type     |
+| -------------------- | -------- |
+| id                   | BIGINT   |
+| student_id           | BIGINT   |
+| organization_id      | BIGINT   |
+| supervisor_id        | BIGINT   |
+| siwes_exercise_id    | BIGINT   |
+| placement_start_date | DATE     |
+| placement_end_date   | DATE     |
+| status               | ENUM     |
+| approved_by          | BIGINT   |
+| approved_at          | DATETIME |
+| created_at           | DATETIME |
+| updated_at           | DATETIME |
+
+### Status
+
+```text
+Pending
+Approved
+Rejected
+Completed
+```
+
+---
+
+# TABLE: attendance
+
+## Purpose
+
+Stores Attendance Records.
+
+| Field             | Type          |
+| ----------------- | ------------- |
+| id                | BIGINT        |
+| student_id        | BIGINT        |
+| placement_id      | BIGINT        |
+| siwes_exercise_id | BIGINT        |
+| attendance_date   | DATE          |
+| check_in_time     | TIME          |
+| latitude          | DECIMAL(10,8) |
+| longitude         | DECIMAL(11,8) |
+| accuracy          | DECIMAL(10,2) |
+| distance          | DECIMAL(10,2) |
+| attendance_photo  | VARCHAR(255)  |
+| status            | ENUM          |
+| created_at        | DATETIME      |
+
+### Status
+
+```text
+Present
+Rejected
+```
+
+---
+
+# TABLE: activities
+
+## Purpose
+
+Stores Daily Activity Logs.
+
+| Field                | Type         |
+| -------------------- | ------------ |
+| id                   | BIGINT       |
+| student_id           | BIGINT       |
+| placement_id         | BIGINT       |
+| activity_date        | DATE         |
+| activity_title       | VARCHAR(255) |
+| work_category        | VARCHAR(150) |
+| activity_description | LONGTEXT     |
+| learning_outcome     | LONGTEXT     |
+| status               | ENUM         |
+| created_at           | DATETIME     |
+| updated_at           | DATETIME     |
+
+### Status
+
+```text
+Draft
+Submitted
+Reviewed
+Requires Attention
+```
+
+---
+
+# TABLE: activity_files
+
+## Purpose
+
+Stores Activity Evidence.
+
+| Field       | Type         |
+| ----------- | ------------ |
+| id          | BIGINT       |
+| activity_id | BIGINT       |
+| file_type   | ENUM         |
+| file_name   | VARCHAR(255) |
+| file_path   | VARCHAR(255) |
+| uploaded_at | DATETIME     |
+
+### File Types
+
+```text
+Image
+Video
+```
+
+---
+
+# TABLE: feedback
+
+## Purpose
+
+Stores Supervisor Feedback.
+
+| Field         | Type     |
+| ------------- | -------- |
+| id            | BIGINT   |
+| activity_id   | BIGINT   |
+| supervisor_id | BIGINT   |
+| comment       | LONGTEXT |
+| feedback_type | ENUM     |
+| created_at    | DATETIME |
+
+### Types
+
+```text
+Comment
+Recommendation
+Clarification
+```
+
+---
+
+# TABLE: evaluations
+
+## Purpose
+
+Stores Final Student Evaluations.
+
+| Field            | Type         |
+| ---------------- | ------------ |
+| id               | BIGINT       |
+| student_id       | BIGINT       |
+| placement_id     | BIGINT       |
+| supervisor_id    | BIGINT       |
+| attendance_score | DECIMAL(5,2) |
+| activity_score   | DECIMAL(5,2) |
+| remarks          | LONGTEXT     |
+| recommendation   | VARCHAR(100) |
+| status           | ENUM         |
+| submitted_at     | DATETIME     |
+| created_at       | DATETIME     |
+| updated_at       | DATETIME     |
+
+### Status
+
+```text
+Draft
+Submitted
+Completed
+```
+
+---
+
+# TABLE: notifications
+
+## Purpose
+
+Stores User Notifications.
+
+| Field      | Type         |
+| ---------- | ------------ |
+| id         | BIGINT       |
+| user_type  | VARCHAR(50)  |
+| user_id    | BIGINT       |
+| title      | VARCHAR(255) |
+| message    | LONGTEXT     |
+| is_read    | TINYINT(1)   |
+| created_at | DATETIME     |
+
+---
+
+# TABLE: audit_logs
+
+## Purpose
+
+Stores System Audit Trail.
+
+| Field       | Type         |
+| ----------- | ------------ |
+| id          | BIGINT       |
+| user_type   | VARCHAR(50)  |
+| user_id     | BIGINT       |
+| action      | VARCHAR(255) |
+| description | LONGTEXT     |
+| ip_address  | VARCHAR(100) |
+| created_at  | DATETIME     |
+
+---
+
+# TABLE: settings
+
+## Purpose
+
+Stores Global System Settings.
+
+| Field         | Type         |
+| ------------- | ------------ |
+| id            | BIGINT       |
+| setting_key   | VARCHAR(150) |
+| setting_value | LONGTEXT     |
+| updated_at    | DATETIME     |
+
+---
+
+# CRITICAL DATABASE RULES
+
+### Rule 1
+
+One Academic Session can be Current.
+
+---
+
+### Rule 2
+
+One Student can have only One Active Placement per SIWES Exercise.
+
+---
+
+### Rule 3
+
+One Attendance Record per Student per Day.
+
+Unique Index:
+
+```sql
+(student_id, attendance_date)
+```
+
+---
+
+### Rule 4
+
+Attendance requires:
+
+* Approved Placement
+* Active SIWES Exercise
+* GPS Verification
+* Selfie Capture
+
+---
+
+### Rule 5
+
+Department Coordinators can only access students belonging to their departments.
+
+---
+
+### Rule 6
+
+Completed Evaluations become Read-Only.
+
+---
+
+### Rule 7
+
+Completed SIWES Placements cannot be modified.

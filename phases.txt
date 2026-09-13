@@ -1,0 +1,695 @@
+# SYSTEM DEVELOPMENT PHASES
+
+## PHASE 1: FOUNDATION, ACADEMIC STRUCTURE AND SIWES MANAGEMENT
+
+### Objective
+
+Establish the foundation of the system including academic structure management, user management, authentication, SIWES configuration, organization management, and placement management.
+
+This phase prepares the institution, departments, coordinators, supervisors, students, and organizations before attendance monitoring begins.
+
+---
+
+### Features
+
+### Academic Structure Management
+
+* Faculty / Institute Management
+* Department Management
+* Programme Management
+* Level Management
+* Study Mode Management (FT, PT, ODFeL, etc.)
+* Academic Session Management
+* Current Session Configuration
+
+---
+
+### Authentication System
+
+* Unified Login Page
+* Role-Based Authentication
+* Password Reset
+* Session Management
+* Access Control
+
+Supported Roles:
+
+* System Administrator
+* Department SIWES Coordinator
+* Industrial Supervisor
+* Student
+
+---
+
+### User Management
+
+#### System Administrator
+
+Can manage:
+
+* Faculties
+* Departments
+* Programmes
+* Levels
+* Academic Sessions
+* Coordinators
+* Supervisors
+* Students
+
+---
+
+#### Department SIWES Coordinator
+
+Can manage only students within assigned department.
+
+Can:
+
+* Import Students
+* Manage Department Students
+* Manage Department Organizations
+* Approve Student Organization Requests
+* Create Placements
+* Assign Supervisors
+* Monitor Department Attendance
+* Monitor Department Activities
+
+---
+
+#### Industrial Supervisor
+
+Can:
+
+* Monitor Assigned Students
+* Review Attendance
+* Review Activities
+* Provide Feedback
+* Evaluate Students
+
+---
+
+#### Student
+
+Can:
+
+* View Profile
+* Submit Organization Request
+* View Placement Status
+* View SIWES Status
+
+---
+
+### SIWES Configuration
+
+Administrator can configure:
+
+* SIWES Exercise Name
+* Academic Session
+* SIWES Start Date
+* SIWES End Date
+* Attendance Radius
+
+Example:
+
+2025/2026 SIWES Exercise
+
+Start Date:
+01-Aug-2026
+
+End Date:
+31-Jan-2027
+
+---
+
+### Organization Management
+
+#### Coordinator Created Organizations
+
+Coordinator can:
+
+* Create Organization
+* Edit Organization
+* Approve Organization
+* Deactivate Organization
+
+---
+
+#### Student Organization Requests
+
+Students can submit organizations not already existing in the system.
+
+Required Fields:
+
+* Organization Name
+* Address
+* Contact Person
+* Phone Number
+* Email
+* Latitude
+* Longitude
+
+Status:
+
+* Pending
+* Approved
+* Rejected
+
+Department Coordinator reviews requests.
+
+Approved requests become official organizations.
+
+---
+
+### SIWES Placement Management
+
+#### Student Placement Workflow
+
+Student
+
+↓
+
+Submit Organization Request
+
+↓
+
+Coordinator Review
+
+↓
+
+Approval
+
+↓
+
+Placement Creation
+
+↓
+
+Supervisor Assignment
+
+↓
+
+SIWES Ready
+
+---
+
+#### Direct Placement Workflow
+
+Coordinator
+
+↓
+
+Create Organization
+
+↓
+
+Assign Student
+
+↓
+
+Assign Supervisor
+
+↓
+
+Approve Placement
+
+---
+
+### Student SIWES Status Tracking
+
+Student Dashboard should display:
+
+* Not Eligible
+* Awaiting Placement
+* Placement Pending Approval
+* Placement Approved
+* SIWES Starts In X Days
+* SIWES Active
+* SIWES Completed
+
+---
+
+### Dashboard Foundation
+
+#### Administrator Dashboard
+
+* Total Students
+* Total Supervisors
+* Total Coordinators
+* Total Organizations
+* Active Placements
+* Current Session
+
+---
+
+#### Coordinator Dashboard
+
+* Department Students
+* Organizations
+* Pending Approvals
+* Active Placements
+
+---
+
+#### Supervisor Dashboard
+
+* Assigned Students
+* Active Placements
+
+---
+
+#### Student Dashboard
+
+* SIWES Status
+* Placement Information
+* Organization Information
+* Assigned Supervisor
+* SIWES Countdown
+
+---
+
+### Deliverables
+
+* Complete Academic Structure Setup
+* Unified Authentication System
+* User Role Management
+* Organization Management
+* Organization Request Workflow
+* Placement Approval Workflow
+* Supervisor Assignment Workflow
+* SIWES Configuration Module
+* Basic Dashboards
+
+---
+
+# PHASE 2: ATTENDANCE AND LOCATION VERIFICATION
+
+### Objective
+
+Implement a location-based attendance monitoring system that verifies student presence at approved SIWES organizations.
+
+Attendance should only be available during an active SIWES period.
+
+---
+
+### Features
+
+### Attendance Eligibility Validation
+
+Attendance is only allowed when:
+
+✓ Student has approved placement
+
+✓ SIWES period is active
+
+✓ GPS permission granted
+
+✓ Attendance not previously recorded
+
+✓ Attendance selfie captured
+
+---
+
+### Attendance Check-In
+
+Student can:
+
+* Mark Attendance
+* Capture GPS Coordinates
+* Capture Selfie Evidence
+* Submit Attendance
+
+Captured Data:
+
+* Date
+* Time
+* Latitude
+* Longitude
+* Distance
+* Attendance Selfie
+
+---
+
+### Location Verification
+
+* Organization Location Registration
+* Latitude and Longitude Storage
+* Google Maps Integration
+* Distance Calculation
+* Attendance Radius Validation
+
+---
+
+### Attendance Monitoring
+
+#### Student
+
+* Daily Attendance Status
+* Attendance History
+* Attendance Percentage
+
+---
+
+#### Industrial Supervisor
+
+* View Assigned Student Attendance
+* Attendance Analytics
+
+---
+
+#### Department Coordinator
+
+* Department Attendance Monitoring
+* Attendance Compliance Tracking
+
+---
+
+#### Administrator
+
+* Institution-Wide Attendance Monitoring
+* Attendance Statistics
+
+---
+
+### Attendance Records
+
+* Daily Attendance History
+* Monthly Attendance History
+* Attendance Statistics
+* Attendance Calendar View
+
+---
+
+### Student Dashboard Enhancements
+
+Show:
+
+Today's Attendance
+
+Status:
+
+✓ Already Marked
+
+Time:
+
+08:12 AM
+
+OR
+
+Pending
+
+Mark Attendance
+
+---
+
+If SIWES has not started:
+
+Display Countdown
+
+Example:
+
+SIWES Begins In
+
+14 Days
+
+12 Hours
+
+20 Minutes
+
+---
+
+If SIWES has ended:
+
+Display
+
+SIWES Exercise Completed
+
+---
+
+### Deliverables
+
+* Fully Functional Attendance System
+* GPS Verification
+* Attendance Selfie Capture
+* Attendance Monitoring
+* Attendance Analytics
+* Attendance Compliance Tracking
+
+---
+
+# PHASE 3: ACTIVITY TRACKING AND SUPERVISION
+
+### Objective
+
+Track student daily activities and enable supervisors to monitor progress throughout the SIWES exercise.
+
+---
+
+### Features
+
+### Daily Activity Log
+
+Students can:
+
+* Submit Daily Activities
+* Enter Activity Title
+* Enter Activity Description
+* Select Work Category
+* Submit Activity Date
+
+---
+
+### Evidence Upload
+
+Students can upload:
+
+* Images
+* Videos
+
+Evidence becomes part of activity records.
+
+---
+
+### Supervisor Monitoring
+
+Industrial Supervisors can:
+
+* View Student Activities
+* Review Submissions
+* Provide Comments
+* Provide Feedback
+
+---
+
+### Department Coordinator Monitoring
+
+Can monitor:
+
+* Student Activities
+* Submission Compliance
+* Department Progress
+
+---
+
+### Progress Tracking
+
+* Activity Timeline
+* Submission History
+* Student Progress History
+* Feedback History
+
+---
+
+### Dashboard Analytics
+
+Display:
+
+* Activities Submitted
+* Pending Reviews
+* Students Without Activity Logs
+* Activity Submission Rate
+
+---
+
+### Deliverables
+
+* Activity Management System
+* Evidence Management
+* Supervisor Feedback Workflow
+* Department Monitoring
+* Progress Tracking
+
+---
+
+# PHASE 4: EVALUATION, REPORTING AND SYSTEM COMPLETION
+
+### Objective
+
+Complete the SIWES lifecycle with student evaluation, institutional reporting, and administrative monitoring.
+
+---
+
+### Features
+
+### Evaluation Module
+
+Industrial Supervisors can:
+
+* Evaluate Students
+* Score Attendance
+* Score Activities
+* Add Remarks
+* Add Recommendations
+
+---
+
+### Reporting Module
+
+Generate:
+
+* Attendance Reports
+* Activity Reports
+* Evaluation Reports
+* Student Performance Reports
+* Department Reports
+* Organization Reports
+
+---
+
+### Report Filters
+
+Reports should support filtering by:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Academic Session
+* Organization
+* Supervisor
+
+---
+
+### Export Functionality
+
+* PDF Export
+* Print View
+
+---
+
+### Administration Tools
+
+#### Administrator
+
+* Institution Statistics
+* Monitoring Dashboard
+* Audit Logs
+* Compliance Analytics
+
+---
+
+#### Department Coordinator
+
+* Department Reports
+* Department Analytics
+* Student Monitoring
+
+---
+
+### Final Analytics
+
+* Attendance Rate
+* Activity Completion Rate
+* Evaluation Completion Rate
+* Department Performance
+* Organization Participation Statistics
+
+---
+
+### Deliverables
+
+* Complete Evaluation Workflow
+* Comprehensive Reporting System
+* Administrative Monitoring
+* Department Monitoring
+* Institutional Analytics
+* Production-Ready System
+
+---
+
+# FINAL ARCHITECTURE FLOW
+
+PHASE 1
+
+Academic Structure + Users + Organizations + Placement Management
+
+↓
+
+PHASE 2
+
+Attendance + GPS Verification + Attendance Selfie Capture
+
+↓
+
+PHASE 3
+
+Activity Tracking + Evidence Upload + Supervision
+
+↓
+
+PHASE 4
+
+Evaluation + Reporting + Analytics
+
+---
+
+# COMPLETE SIWES LIFECYCLE
+
+Student Imported
+
+↓
+
+SIWES Eligibility Determined
+
+↓
+
+Organization Request OR Coordinator Assignment
+
+↓
+
+Placement Approval
+
+↓
+
+Supervisor Assignment
+
+↓
+
+SIWES Countdown
+
+↓
+
+SIWES Start Date
+
+↓
+
+Attendance Monitoring
+
+↓
+
+Activity Tracking
+
+↓
+
+Supervisor Feedback
+
+↓
+
+Evaluation
+
+↓
+
+Reporting
+
+↓
+
+SIWES Completed

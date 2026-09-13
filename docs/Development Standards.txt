@@ -1,0 +1,607 @@
+# DEVELOPMENT STANDARDS AND CODING GUIDELINES
+
+## OVERVIEW
+
+This document defines the software engineering standards, coding principles, architectural rules, and development practices that must be followed throughout the development of the SIWES Monitoring and Attendance System.
+
+The goal is to ensure that the codebase remains:
+
+* Maintainable
+* Scalable
+* Secure
+* Reusable
+* Testable
+* Consistent
+
+regardless of project size or future enhancements.
+
+---
+
+# GENERAL DEVELOPMENT PRINCIPLES
+
+The system shall follow:
+
+### DRY Principle
+
+**Don't Repeat Yourself**
+
+Avoid duplicating:
+
+* Business Logic
+* Queries
+* Validation Rules
+* Upload Logic
+* Utility Functions
+
+---
+
+### KISS Principle
+
+**Keep It Simple and Straightforward**
+
+Avoid:
+
+* Overengineering
+* Unnecessary complexity
+* Deep nested logic
+
+---
+
+### SOLID Principles
+
+All modules should follow SOLID principles.
+
+Benefits:
+
+* Better maintainability
+* Easier extension
+* Cleaner architecture
+
+---
+
+# MVC COMPLIANCE
+
+The system must strictly follow MVC architecture.
+
+---
+
+## Controllers
+
+Controllers should:
+
+✓ Receive Requests
+
+✓ Validate Input
+
+✓ Call Services
+
+✓ Return Response
+
+---
+
+Controllers should NOT:
+
+✗ Contain Business Logic
+
+✗ Contain Complex Queries
+
+✗ Contain Validation Rules
+
+---
+
+## Services
+
+Services should contain:
+
+✓ Business Logic
+
+✓ System Rules
+
+✓ Workflow Processing
+
+✓ Data Coordination
+
+---
+
+## Models
+
+Models should:
+
+✓ Insert Data
+
+✓ Update Data
+
+✓ Delete Data
+
+✓ Fetch Data
+
+---
+
+Models should NOT:
+
+✗ Contain Business Rules
+
+✗ Contain Workflow Logic
+
+---
+
+# SERVICE LAYER ENFORCEMENT
+
+Every major module must have a service.
+
+Example:
+
+```text
+StudentService
+
+OrganizationService
+
+PlacementService
+
+AttendanceService
+
+ActivityService
+
+EvaluationService
+
+ReportService
+```
+
+---
+
+# DATABASE STANDARDS
+
+## Primary Keys
+
+Every table must contain:
+
+```sql
+id BIGINT AUTO_INCREMENT PRIMARY KEY
+```
+
+---
+
+## Foreign Keys
+
+Every relationship must use proper foreign keys.
+
+Example:
+
+```sql
+student_id
+
+department_id
+
+organization_id
+
+placement_id
+```
+
+---
+
+## Soft Delete
+
+Use soft delete where appropriate.
+
+Example:
+
+```sql
+deleted_at
+```
+
+instead of permanently deleting records.
+
+---
+
+## Timestamps
+
+Every major table should contain:
+
+```sql
+created_at
+
+updated_at
+```
+
+---
+
+# VALIDATION STANDARDS
+
+Validation must exist in two layers.
+
+---
+
+## Client Side Validation
+
+Using:
+
+* JavaScript
+* jQuery
+
+---
+
+## Server Side Validation
+
+Using:
+
+* CodeIgniter Validation Rules
+
+---
+
+Never trust client-side validation alone.
+
+---
+
+# AJAX STANDARDS
+
+All CRUD operations should use AJAX.
+
+---
+
+## Examples
+
+* Student Creation
+* Student Update
+* Organization Approval
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+
+---
+
+## Benefits
+
+* Faster Interface
+* Better UX
+* Reduced Page Reloads
+
+---
+
+# STANDARD RESPONSE FORMAT
+
+All AJAX responses should follow one format.
+
+---
+
+## Success
+
+```json
+{
+  "status": true,
+  "message": "Operation successful",
+  "data": {}
+}
+```
+
+---
+
+## Error
+
+```json
+{
+  "status": false,
+  "message": "Operation failed"
+}
+```
+
+---
+
+# ALERT STANDARDS
+
+Use SweetAlert2 globally.
+
+---
+
+## Success
+
+```text
+Operation completed successfully
+```
+
+---
+
+## Error
+
+```text
+An error occurred
+```
+
+---
+
+## Warning
+
+```text
+Please complete required fields
+```
+
+---
+
+## Confirmation
+
+```text
+Are you sure you want to continue?
+```
+
+---
+
+Browser alert() should never be used.
+
+---
+
+# FILE UPLOAD STANDARDS
+
+All uploads must use centralized upload handlers.
+
+---
+
+## Allowed Images
+
+```text
+jpg
+
+jpeg
+
+png
+
+webp
+```
+
+---
+
+## Allowed Videos
+
+```text
+mp4
+
+webm
+```
+
+---
+
+## Validation
+
+Verify:
+
+* File Size
+* File Extension
+* MIME Type
+
+---
+
+# HELPER FUNCTION STANDARDS
+
+Reusable functions must be centralized.
+
+---
+
+## Examples
+
+```php
+currentUser()
+```
+
+---
+
+```php
+uploadFile()
+```
+
+---
+
+```php
+generateReference()
+```
+
+---
+
+```php
+formatDate()
+```
+
+---
+
+```php
+calculateDistance()
+```
+
+---
+
+```php
+responseSuccess()
+```
+
+---
+
+```php
+responseError()
+```
+
+---
+
+Avoid duplicate helper functions.
+
+---
+
+# CODE REUSABILITY STANDARDS
+
+Create reusable:
+
+* Forms
+* Tables
+* Modals
+* Cards
+* Filters
+* Components
+
+---
+
+Never recreate the same component multiple times.
+
+---
+
+# UI STANDARDS
+
+All pages should maintain:
+
+* Same Layout
+* Same Table Design
+* Same Form Design
+* Same Modal Design
+* Same Button Styles
+
+---
+
+# SECURITY STANDARDS
+
+Mandatory:
+
+✓ Password Hashing
+
+✓ CSRF Protection
+
+✓ XSS Protection
+
+✓ Role-Based Access Control
+
+✓ Audit Logging
+
+✓ Input Sanitization
+
+✓ File Validation
+
+---
+
+# LOGGING STANDARDS
+
+Important events must be logged.
+
+Examples:
+
+* Login
+* Logout
+* Organization Approval
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+* Evaluation Submission
+
+---
+
+# QUERY STANDARDS
+
+Avoid:
+
+```php
+SELECT *
+```
+
+Always select required fields.
+
+---
+
+Use:
+
+* Proper Indexing
+* Query Optimization
+* Pagination
+
+---
+
+# PERFORMANCE STANDARDS
+
+Must implement:
+
+✓ Server-Side Pagination
+
+✓ AJAX Loading
+
+✓ Optimized Queries
+
+✓ Database Indexing
+
+✓ Lazy Loading Where Necessary
+
+---
+
+# GIT AND VERSION CONTROL STANDARDS
+
+Recommended Branches:
+
+```text
+main
+
+development
+
+feature/*
+```
+
+---
+
+Commit Messages:
+
+```text
+feat: add attendance module
+
+fix: resolve placement approval issue
+
+refactor: optimize student service
+```
+
+---
+
+# TESTING STANDARDS
+
+Every module should be tested for:
+
+✓ Functionality
+
+✓ Validation
+
+✓ Security
+
+✓ User Permissions
+
+✓ Error Handling
+
+✓ Mobile Responsiveness
+
+---
+
+# DOCUMENTATION STANDARDS
+
+Every major module should contain:
+
+* Purpose
+* Workflow
+* Dependencies
+* Validation Rules
+
+---
+
+Important functions should be documented using PHPDoc comments.
+
+---
+
+# FINAL DEVELOPMENT RULE
+
+Before any feature is considered complete, it must satisfy:
+
+✓ Business Rules Implemented
+
+✓ Validation Implemented
+
+✓ Security Implemented
+
+✓ Audit Logging Implemented
+
+✓ AJAX Implemented
+
+✓ Mobile Responsive
+
+✓ Role Permission Verified
+
+✓ Error Handling Implemented
+
+✓ Successfully Tested
+
+Only then can a feature be marked as production-ready.

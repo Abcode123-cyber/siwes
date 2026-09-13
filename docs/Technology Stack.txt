@@ -1,0 +1,548 @@
+# TECHNOLOGY STACK AND DEVELOPMENT STANDARDS
+
+## OVERVIEW
+
+The Web-Based SIWES Monitoring and Attendance System shall be developed using a modern, secure, scalable, and maintainable technology stack capable of supporting institutional deployment across multiple departments, programmes, and academic sessions.
+
+The selected technologies should prioritize:
+
+* Maintainability
+* Scalability
+* Security
+* Performance
+* Ease of deployment
+* Long-term support
+* Cost effectiveness
+
+The architecture must support future expansion without requiring major system redesign.
+
+---
+
+# BACKEND TECHNOLOGY
+
+## Framework
+
+### CodeIgniter 4
+
+CodeIgniter 4 shall serve as the primary backend framework.
+
+Reasons for Selection:
+
+* Modern MVC architecture
+* Lightweight and fast
+* Secure by default
+* Excellent documentation
+* Easy deployment
+* Built-in validation
+* Environment configuration support
+* Strong database integration
+* Service-oriented architecture support
+* Suitable for enterprise web applications
+
+---
+
+## PHP Version
+
+### PHP 8.2+
+
+The system shall use PHP 8.2 or higher.
+
+Benefits:
+
+* Improved performance
+* Better security
+* Modern language features
+* Long-term support
+* Better compatibility with CodeIgniter 4
+
+---
+
+# DATABASE TECHNOLOGY
+
+## MySQL
+
+### MySQL 8+
+
+The system shall use MySQL as the primary database engine.
+
+Reasons:
+
+* High performance
+* Reliability
+* Wide hosting support
+* Strong indexing capabilities
+* Excellent CodeIgniter integration
+* Scalability for institutional deployments
+
+---
+
+# FRONTEND TECHNOLOGY
+
+## HTML5
+
+Used for:
+
+* Page structure
+* Semantic markup
+* Accessibility
+
+---
+
+## CSS3
+
+Used for:
+
+* Styling
+* Responsive design
+* Animations
+* Layout management
+
+---
+
+## Bootstrap 5
+
+Bootstrap shall be used as the primary frontend UI framework.
+
+Benefits:
+
+* Mobile responsive design
+* Modern components
+* Rapid development
+* Consistent UI experience
+
+---
+
+## JavaScript ES6+
+
+Used for:
+
+* Client-side interactions
+* Form validation
+* Dynamic content loading
+* AJAX operations
+
+---
+
+## jQuery
+
+Used for:
+
+* AJAX requests
+* DOM manipulation
+* Event handling
+* Form interactions
+
+---
+
+# LOCATION SERVICES
+
+## Browser Geolocation API
+
+Used for:
+
+* Student location capture
+* Attendance verification
+* GPS coordinate retrieval
+
+Captured Information:
+
+* Latitude
+* Longitude
+* Accuracy
+
+---
+
+## Google Maps API
+
+Used for:
+
+* Organization location selection
+* Organization location visualization
+* Attendance location mapping
+
+Features:
+
+* Map display
+* Coordinate selection
+* Marker placement
+* Location preview
+
+---
+
+# REPORTING TOOLS
+
+## DomPDF
+
+Used for:
+
+* Attendance reports
+* Activity reports
+* Evaluation reports
+* Student reports
+
+Output Formats:
+
+* PDF
+* Print-ready documents
+
+---
+
+# USER INTERFACE COMPONENTS
+
+## SweetAlert2
+
+Used for:
+
+* Success notifications
+* Error notifications
+* Warning notifications
+* Confirmation dialogs
+
+Standard Alert Types:
+
+* Success
+* Error
+* Warning
+* Information
+* Confirmation
+
+No browser alert() should be used anywhere in the system.
+
+---
+
+## DataTables
+
+Used for:
+
+* Student listings
+* Organization listings
+* Attendance records
+* Activity records
+* Reports
+
+Features:
+
+* Pagination
+* Search
+* Filtering
+* Sorting
+* Export support
+
+---
+
+## Select2
+
+Used for:
+
+* Advanced dropdowns
+* Searchable selections
+* Large datasets
+
+Examples:
+
+* Student selection
+* Organization selection
+* Department selection
+
+---
+
+## Chart.js
+
+Used for:
+
+* Attendance analytics
+* Activity analytics
+* Department statistics
+* Student performance charts
+
+---
+
+# DEVELOPMENT ARCHITECTURE
+
+## MVC Architecture
+
+The application shall follow:
+
+Model
+
+↓
+
+View
+
+↓
+
+Controller
+
+Benefits:
+
+* Clean code structure
+* Easy maintenance
+* Separation of concerns
+
+---
+
+# SERVICE LAYER ARCHITECTURE
+
+Business logic must not be written directly inside controllers.
+
+Example:
+
+```text id="5u90kn"
+AttendanceController
+
+↓
+
+AttendanceService
+
+↓
+
+AttendanceModel
+```
+
+Controllers should only:
+
+* Receive requests
+* Validate requests
+* Call services
+* Return responses
+
+Services should:
+
+* Process business rules
+* Execute application logic
+* Coordinate database operations
+
+Models should:
+
+* Perform database operations only
+
+---
+
+# DEVELOPMENT PRINCIPLES
+
+The application must strictly follow:
+
+## DRY Principle
+
+Don't Repeat Yourself.
+
+Avoid duplicated:
+
+* Queries
+* Validations
+* Upload logic
+* Calculations
+
+---
+
+## SOLID Principles
+
+Ensure:
+
+* Maintainability
+* Extensibility
+* Clean architecture
+
+---
+
+## Reusable Components
+
+Create reusable:
+
+* Forms
+* Tables
+* Cards
+* Modals
+* Alerts
+
+---
+
+## Centralized Validation
+
+All validation rules should be centralized.
+
+Avoid repeating validation logic across controllers.
+
+---
+
+## Centralized Error Handling
+
+Implement a standard error handling mechanism throughout the application.
+
+---
+
+# PROJECT STRUCTURE
+
+```text id="9zjyd9"
+app/
+
+├── Config/
+
+├── Controllers/
+│   ├── Auth/
+│   ├── Admin/
+│   ├── Coordinator/
+│   ├── Supervisor/
+│   └── Student/
+
+├── Models/
+
+├── Services/
+
+├── Libraries/
+
+├── Helpers/
+
+├── Filters/
+
+├── Traits/
+
+├── Views/
+
+└── Database/
+```
+
+---
+
+# AJAX ARCHITECTURE
+
+The following operations must use AJAX:
+
+* Login
+* Student Management
+* Organization Requests
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+* Feedback Submission
+* Evaluation Submission
+* Record Updates
+* Record Deletion
+
+Benefits:
+
+* Faster user experience
+* Reduced page reloads
+* Better responsiveness
+
+---
+
+# STANDARD API RESPONSE FORMAT
+
+Success:
+
+```json
+{
+  "status": true,
+  "message": "Operation completed successfully",
+  "data": {}
+}
+```
+
+Error:
+
+```json
+{
+  "status": false,
+  "message": "Operation failed"
+}
+```
+
+All modules must use the same response structure.
+
+---
+
+# FILE MANAGEMENT ARCHITECTURE
+
+Uploads should be centrally managed.
+
+Supported Files:
+
+* Images
+* Videos
+
+Examples:
+
+* Attendance Selfies
+* Activity Evidence
+
+Benefits:
+
+* Consistency
+* Security
+* Easier maintenance
+
+---
+
+# REUSABLE HELPER FUNCTIONS
+
+Create reusable helper methods such as:
+
+```text id="87xt4i"
+currentUser()
+```
+
+```text id="v0n84i"
+uploadFile()
+```
+
+```text id="pk7ayr"
+generateReference()
+```
+
+```text id="l7zq17"
+formatDate()
+```
+
+```text id="9z2pkf"
+calculateDistance()
+```
+
+```text id="yb0lgj"
+responseSuccess()
+```
+
+```text id="2v7msh"
+responseError()
+```
+
+Avoid duplicate implementations throughout the project.
+
+---
+
+# PERFORMANCE STANDARDS
+
+The system should support:
+
+* Pagination
+* Lazy Loading
+* Query Optimization
+* Database Indexing
+* Efficient File Storage
+
+Avoid:
+
+* Large page loads
+* Unnecessary database queries
+* Duplicate processing
+
+---
+
+# MOBILE RESPONSIVENESS
+
+The entire application must function properly on:
+
+* Desktop
+* Laptop
+* Tablet
+* Mobile Devices
+
+The attendance feature should be optimized for mobile usage because students will primarily use mobile phones during SIWES activities.
+
+---
+
+# FINAL DEVELOPMENT GOAL
+
+The system should be developed as a professional institutional platform using modern software engineering principles, modular architecture, reusable components, centralized logic, secure coding practices, and scalable infrastructure.
+
+The final solution should be maintainable, easy to extend, easy to deploy, and capable of supporting real-world SIWES administration across departments, programmes, and academic sessions.

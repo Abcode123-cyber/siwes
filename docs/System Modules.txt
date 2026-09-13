@@ -1,0 +1,629 @@
+# SYSTEM MODULES ARCHITECTURE
+
+## OVERVIEW
+
+The SIWES Monitoring and Attendance System is divided into independent but interconnected modules.
+
+Each module performs a specific responsibility while interacting with other modules through defined workflows.
+
+This modular architecture ensures:
+
+* Maintainability
+* Scalability
+* Reusability
+* Easier Testing
+* Easier Future Enhancements
+
+---
+
+# MODULE HIERARCHY
+
+```text
+Authentication Module
+        │
+        ▼
+Academic Structure Module
+        │
+        ▼
+User Management Module
+        │
+        ▼
+SIWES Configuration Module
+        │
+        ▼
+Organization Module
+        │
+        ▼
+Organization Request Module
+        │
+        ▼
+Placement Module
+        │
+        ▼
+Attendance Module
+        │
+        ▼
+Activity Tracking Module
+        │
+        ▼
+Feedback Module
+        │
+        ▼
+Evaluation Module
+        │
+        ▼
+Reporting & Analytics Module
+        │
+        ▼
+Notification Module
+        │
+        ▼
+Audit Log Module
+```
+
+---
+
+# MODULE 1: AUTHENTICATION MODULE
+
+## Purpose
+
+Manage user access and security.
+
+### Features
+
+* Unified Login
+* Logout
+* Password Reset
+* Change Password
+* Session Management
+* Role Detection
+* Role-Based Redirection
+
+### Users
+
+* Administrator
+* Coordinator
+* Supervisor
+* Student
+
+---
+
+# MODULE 2: ACADEMIC STRUCTURE MODULE
+
+## Purpose
+
+Manage institutional academic hierarchy.
+
+### Features
+
+#### Faculty / Institute Management
+
+* Create
+* Edit
+* Activate
+* Deactivate
+
+#### Department Management
+
+* Create
+* Edit
+* Activate
+* Deactivate
+
+#### Programme Management
+
+* Create
+* Edit
+* Activate
+* Deactivate
+
+#### Level Management
+
+* ND I
+* ND II
+* HND I
+* HND II
+* Others
+
+#### Study Mode Management
+
+* FT
+* PT
+* ODFeL
+
+#### Academic Session Management
+
+* Create Session
+* Activate Session
+* Set Current Session
+
+---
+
+# MODULE 3: USER MANAGEMENT MODULE
+
+## Purpose
+
+Manage all system users.
+
+### Administrator Management
+
+* Create
+* Edit
+* Activate
+
+### Coordinator Management
+
+* Create
+* Edit
+* Assign Department
+
+### Supervisor Management
+
+* Create
+* Edit
+* Activate
+
+### Student Management
+
+* Create
+* Edit
+* Activate
+* Deactivate
+
+### Student Import
+
+* Excel Import
+* CSV Import
+
+---
+
+# MODULE 4: SIWES CONFIGURATION MODULE
+
+## Purpose
+
+Manage SIWES exercises.
+
+### Features
+
+* Create SIWES Exercise
+* Configure Start Date
+* Configure End Date
+* Configure Attendance Radius
+* Configure Eligible Levels
+* Activate Exercise
+
+### Example
+
+```text
+2025/2026 SIWES Exercise
+```
+
+---
+
+# MODULE 5: ORGANIZATION MODULE
+
+## Purpose
+
+Manage approved SIWES organizations.
+
+### Features
+
+* Add Organization
+* Edit Organization
+* Deactivate Organization
+* View Organization Details
+
+### Organization Information
+
+* Name
+* Address
+* Contact Person
+* Phone
+* Email
+* Latitude
+* Longitude
+
+---
+
+# MODULE 6: ORGANIZATION REQUEST MODULE
+
+## Purpose
+
+Allow students to submit organizations for approval.
+
+### Student Features
+
+* Submit Organization Request
+* View Request Status
+
+### Coordinator Features
+
+* Approve Request
+* Reject Request
+* Request Correction
+
+### Request Status
+
+* Pending
+* Approved
+* Rejected
+
+---
+
+# MODULE 7: PLACEMENT MANAGEMENT MODULE
+
+## Purpose
+
+Manage student placements.
+
+### Features
+
+* Create Placement
+* Approve Placement
+* Reject Placement
+* Assign Organization
+* Assign Supervisor
+* Complete Placement
+
+### Placement Status
+
+* Pending
+* Approved
+* Rejected
+* Completed
+
+---
+
+# MODULE 8: SIWES STATUS MODULE
+
+## Purpose
+
+Track student SIWES progression.
+
+### Statuses
+
+* Not Eligible
+* Awaiting Placement
+* Placement Pending Approval
+* Placement Approved
+* SIWES Starts Soon
+* SIWES Active
+* SIWES Completed
+
+### Features
+
+* Automatic Status Update
+* Dashboard Status Display
+* Countdown Display
+
+---
+
+# MODULE 9: ATTENDANCE MODULE
+
+## Purpose
+
+Manage attendance verification.
+
+### Features
+
+* Attendance Check-In
+* GPS Capture
+* Location Verification
+* Selfie Capture
+* Attendance History
+* Attendance Analytics
+
+### Attendance Validation
+
+✓ Approved Placement
+
+✓ Active SIWES
+
+✓ GPS Verified
+
+✓ Selfie Captured
+
+✓ Not Previously Marked
+
+---
+
+# MODULE 10: LOCATION VERIFICATION MODULE
+
+## Purpose
+
+Verify student physical presence.
+
+### Features
+
+* GPS Coordinate Capture
+* Distance Calculation
+* Attendance Radius Validation
+* Google Maps Integration
+
+### Validation
+
+```text
+Student Location
+       ↓
+Organization Location
+       ↓
+Distance Calculation
+       ↓
+Attendance Approval
+```
+
+---
+
+# MODULE 11: ACTIVITY TRACKING MODULE
+
+## Purpose
+
+Track student industrial activities.
+
+### Features
+
+* Daily Activity Submission
+* Activity History
+* Work Categories
+* Learning Outcomes
+* Activity Timeline
+
+### Information Captured
+
+* Title
+* Description
+* Category
+* Date
+* Learning Outcome
+
+---
+
+# MODULE 12: EVIDENCE MANAGEMENT MODULE
+
+## Purpose
+
+Manage activity evidence uploads.
+
+### Features
+
+* Image Upload
+* Video Upload
+* Evidence Preview
+* Evidence History
+
+### File Types
+
+Images:
+
+* JPG
+* PNG
+* WEBP
+
+Videos:
+
+* MP4
+* WEBM
+
+---
+
+# MODULE 13: FEEDBACK MODULE
+
+## Purpose
+
+Manage supervisor reviews and comments.
+
+### Features
+
+* Review Activities
+* Add Comments
+* Add Recommendations
+* Request Clarifications
+
+### Access
+
+Supervisor → Create
+
+Student → View
+
+---
+
+# MODULE 14: EVALUATION MODULE
+
+## Purpose
+
+Manage student assessment.
+
+### Components
+
+#### Attendance Assessment
+
+* Attendance Compliance
+* Attendance Rate
+
+#### Activity Assessment
+
+* Participation
+* Submission Quality
+
+#### Final Remarks
+
+* Comments
+* Recommendations
+
+### Status
+
+* Draft
+* Submitted
+* Completed
+
+---
+
+# MODULE 15: REPORTING MODULE
+
+## Purpose
+
+Generate reports.
+
+### Reports
+
+#### Attendance Reports
+
+* Student
+* Department
+* Institution
+
+#### Activity Reports
+
+* Student
+* Department
+* Institution
+
+#### Evaluation Reports
+
+* Student
+* Department
+* Institution
+
+#### Placement Reports
+
+* Placement Statistics
+* Completion Statistics
+
+---
+
+# MODULE 16: ANALYTICS MODULE
+
+## Purpose
+
+Provide statistical insights.
+
+### Administrator Analytics
+
+* Total Students
+* Attendance Rate
+* Activity Rate
+* Completion Rate
+
+### Coordinator Analytics
+
+* Department Performance
+* Attendance Compliance
+
+### Supervisor Analytics
+
+* Student Progress
+
+### Student Analytics
+
+* Personal Performance
+
+---
+
+# MODULE 17: DASHBOARD MODULE
+
+## Purpose
+
+Provide role-specific summaries.
+
+### Administrator Dashboard
+
+* Institution Overview
+
+### Coordinator Dashboard
+
+* Department Overview
+
+### Supervisor Dashboard
+
+* Assigned Student Overview
+
+### Student Dashboard
+
+* SIWES Overview
+
+---
+
+# MODULE 18: NOTIFICATION MODULE
+
+## Purpose
+
+Provide real-time alerts.
+
+### Events
+
+* Organization Approved
+* Placement Approved
+* Attendance Submitted
+* Feedback Added
+* Evaluation Completed
+
+### Notification Types
+
+* In-App Notifications
+
+---
+
+# MODULE 19: AUDIT LOG MODULE
+
+## Purpose
+
+Track critical system activities.
+
+### Logged Events
+
+* Login
+* Logout
+* Organization Approval
+* Placement Approval
+* Attendance Submission
+* Activity Submission
+* Evaluation Submission
+
+### Benefits
+
+* Accountability
+* Transparency
+* Security Monitoring
+
+---
+
+# MODULE 20: SETTINGS MODULE
+
+## Purpose
+
+Manage global application settings.
+
+### Features
+
+* Institution Name
+* Institution Logo
+* Attendance Radius
+* System Email
+* System Configuration
+
+---
+
+# FINAL MODULE SUMMARY
+
+| Module                | Purpose                |
+| --------------------- | ---------------------- |
+| Authentication        | User Access            |
+| Academic Structure    | Institution Setup      |
+| User Management       | User Administration    |
+| SIWES Configuration   | Exercise Setup         |
+| Organization          | Approved Organizations |
+| Organization Request  | Student Requests       |
+| Placement Management  | Student Placement      |
+| SIWES Status          | Lifecycle Tracking     |
+| Attendance            | Attendance Monitoring  |
+| Location Verification | GPS Validation         |
+| Activity Tracking     | Daily Activities       |
+| Evidence Management   | File Uploads           |
+| Feedback              | Supervisor Comments    |
+| Evaluation            | Student Assessment     |
+| Reporting             | Report Generation      |
+| Analytics             | Statistics             |
+| Dashboard             | User Overview          |
+| Notification          | Alerts                 |
+| Audit Log             | Activity Tracking      |
+| Settings              | Global Configuration   |

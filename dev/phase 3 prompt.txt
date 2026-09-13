@@ -1,0 +1,757 @@
+# PHASE 3 IMPLEMENTATION PROMPT
+
+## IMPORTANT
+
+Phase 1 and Phase 2 have been completed successfully.
+
+Before starting Phase 3, verify that the following modules are fully functional:
+
+✓ Authentication Module
+
+✓ Academic Structure Module
+
+✓ User Management Module
+
+✓ SIWES Configuration Module
+
+✓ Organization Module
+
+✓ Organization Request Module
+
+✓ Placement Module
+
+✓ SIWES Status Module
+
+✓ Attendance Module
+
+✓ GPS Verification Module
+
+✓ Attendance Monitoring Module
+
+Do not modify completed modules unless fixing defects.
+
+---
+
+# CURRENT IMPLEMENTATION SCOPE
+
+## IMPLEMENT ONLY PHASE 3
+
+Do NOT implement:
+
+* Final Evaluation
+* Report Generation
+* Analytics Dashboard
+* Completion Reports
+
+These belong to Phase 4.
+
+Focus strictly on:
+
+### Activity Tracking
+
+### Evidence Management
+
+### Supervisor Review
+
+### Supervisor Feedback
+
+### Progress Monitoring
+
+---
+
+# PHASE 3 OBJECTIVE
+
+Build a complete digital SIWES logbook and supervision system.
+
+The objective is to ensure that:
+
+* Students document daily industrial activities.
+* Students provide evidence of work.
+* Supervisors review activities.
+* Supervisors provide feedback.
+* Institutions monitor participation and engagement.
+
+Phase 3 should completely replace traditional SIWES paper logbooks.
+
+---
+
+# MODULES TO IMPLEMENT
+
+```text id="c9j2a8"
+Activity Eligibility Validation
+
+↓
+
+Daily Activity Submission
+
+↓
+
+Evidence Upload
+
+↓
+
+Activity History
+
+↓
+
+Supervisor Review
+
+↓
+
+Supervisor Feedback
+
+↓
+
+Progress Tracking
+
+↓
+
+Compliance Monitoring
+```
+
+---
+
+# STEP 1: DATABASE IMPLEMENTATION
+
+Create migrations and models for:
+
+## activities
+
+## activity_files
+
+## feedback
+
+Use the Database Dictionary exactly.
+
+Do not rename fields.
+
+Do not remove fields.
+
+---
+
+# STEP 2: ACTIVITY ELIGIBILITY ENGINE
+
+Create:
+
+## ActivityService
+
+---
+
+Validate:
+
+✓ Student Active
+
+✓ Approved Placement Exists
+
+✓ Active SIWES Exercise
+
+✓ SIWES Start Date Reached
+
+✓ SIWES End Date Not Passed
+
+---
+
+Only eligible students can submit activities.
+
+---
+
+# STEP 3: DAILY ACTIVITY SUBMISSION
+
+Implement:
+
+## Activity Creation
+
+Fields:
+
+```text id="7f5k1x"
+Activity Date
+
+Activity Title
+
+Work Category
+
+Activity Description
+
+Learning Outcome
+```
+
+---
+
+## Activity Status
+
+Default:
+
+```text id="y3k7n4"
+Draft
+```
+
+---
+
+Student may:
+
+* Save Draft
+* Submit Activity
+
+---
+
+Workflow:
+
+```text id="z8p2m5"
+Create Activity
+
+↓
+
+Save Draft
+
+↓
+
+Submit
+
+↓
+
+Supervisor Review
+```
+
+---
+
+# STEP 4: WORK CATEGORY MANAGEMENT
+
+Implement predefined categories.
+
+Examples:
+
+```text id="p6r1w8"
+Software Development
+
+Networking
+
+Database Administration
+
+Technical Support
+
+System Maintenance
+
+Hardware Repairs
+
+Cybersecurity
+
+Research
+```
+
+---
+
+Administrator should be able to manage categories from Settings.
+
+---
+
+# STEP 5: EVIDENCE MANAGEMENT
+
+Implement:
+
+## Multiple File Upload
+
+Allow:
+
+* Images
+* Videos
+
+---
+
+Supported Formats
+
+Images:
+
+```text id="r2m7v9"
+jpg
+
+jpeg
+
+png
+
+webp
+```
+
+---
+
+Videos:
+
+```text id="s8k4n3"
+mp4
+
+webm
+```
+
+---
+
+Activity Structure:
+
+```text id="n1q6w5"
+Activity
+
+├── Image 1
+
+├── Image 2
+
+├── Video 1
+```
+
+---
+
+Multiple evidence files per activity must be supported.
+
+---
+
+# STEP 6: ACTIVITY HISTORY
+
+Create:
+
+## Student Activity History
+
+Display:
+
+* Activity Date
+* Title
+* Category
+* Status
+
+---
+
+Filters:
+
+* Month
+* Year
+* Category
+
+---
+
+Student can:
+
+* View Activity
+* Edit Draft Activity
+* Submit Draft Activity
+
+---
+
+Restriction:
+
+Submitted activities cannot be edited.
+
+---
+
+# STEP 7: ACTIVITY STATUS MANAGEMENT
+
+Implement:
+
+```text id="f9v3q7"
+Draft
+
+Submitted
+
+Reviewed
+
+Requires Attention
+```
+
+---
+
+Workflow:
+
+```text id="1k5r8t"
+Draft
+
+↓
+
+Submitted
+
+↓
+
+Reviewed
+```
+
+---
+
+or
+
+```text id="j6m2w9"
+Submitted
+
+↓
+
+Requires Attention
+```
+
+---
+
+# STEP 8: SUPERVISOR REVIEW SYSTEM
+
+Implement:
+
+## Activity Review Page
+
+Supervisor can view:
+
+* Student Information
+* Activity Details
+* Uploaded Evidence
+
+---
+
+Filters:
+
+* Student
+* Date Range
+* Status
+
+---
+
+Supervisor can:
+
+* Review Activity
+* View Evidence
+* Provide Feedback
+
+---
+
+# STEP 9: SUPERVISOR FEEDBACK MODULE
+
+Implement:
+
+## Feedback Creation
+
+Types:
+
+```text id="4n7p2m"
+Comment
+
+Recommendation
+
+Clarification
+```
+
+---
+
+Supervisor can provide:
+
+### Comment
+
+Example:
+
+```text id="v8q1w4"
+Good progress on system maintenance tasks.
+```
+
+---
+
+### Recommendation
+
+Example:
+
+```text id="a2m6r9"
+Improve documentation of troubleshooting activities.
+```
+
+---
+
+### Clarification
+
+Example:
+
+```text id="u5k8x1"
+Provide more details about network configuration performed.
+```
+
+---
+
+# STEP 10: STUDENT FEEDBACK ACCESS
+
+Students can:
+
+* View Feedback
+* View Recommendations
+* View Clarification Requests
+
+---
+
+Students cannot:
+
+* Modify Feedback
+* Delete Feedback
+
+---
+
+# STEP 11: STUDENT PROGRESS TRACKING
+
+Dashboard Cards:
+
+---
+
+## Activities Submitted
+
+Example:
+
+```text id="0m5v8q"
+45 Activities
+```
+
+---
+
+## Reviewed Activities
+
+---
+
+## Pending Reviews
+
+---
+
+## Evidence Uploaded
+
+---
+
+# STEP 12: SUPERVISOR MONITORING DASHBOARD
+
+Display:
+
+* Assigned Students
+* Activities Submitted
+* Pending Reviews
+* Reviewed Activities
+
+---
+
+Compliance Monitoring:
+
+Identify:
+
+* Students Not Submitting Activities
+* Students Behind Schedule
+
+---
+
+# STEP 13: COORDINATOR MONITORING
+
+Display:
+
+* Total Activities Submitted
+* Activity Compliance
+* Students Without Activities
+* Students Requiring Follow-Up
+
+---
+
+Filters:
+
+* Session
+* Programme
+* Level
+* Organization
+
+---
+
+# STEP 14: ADMINISTRATIVE MONITORING
+
+Display:
+
+* Institution Activity Statistics
+* Active Students
+* Activity Participation Rate
+* Pending Reviews
+
+---
+
+Analytics:
+
+* Activities by Department
+* Activities by Organization
+
+---
+
+# STEP 15: COMPLIANCE TRACKING
+
+Implement:
+
+## Compliance Engine
+
+Determine:
+
+### Good Compliance
+
+Regular activity submissions.
+
+---
+
+### Moderate Compliance
+
+Irregular submissions.
+
+---
+
+### Poor Compliance
+
+Long periods without activity submissions.
+
+---
+
+Flag:
+
+* Students With No Recent Activities
+* Students Falling Behind
+
+---
+
+# UI REQUIREMENTS
+
+Activity Submission Page:
+
+---
+
+## Activity Form
+
+Fields:
+
+* Title
+* Category
+* Description
+* Learning Outcome
+
+---
+
+## Evidence Upload Area
+
+Support:
+
+* Drag & Drop
+* Multiple Files
+
+---
+
+## Activity Timeline
+
+Display activity history.
+
+---
+
+# AJAX REQUIREMENTS
+
+Use AJAX for:
+
+* Activity Creation
+* Activity Submission
+* Evidence Upload
+* Feedback Submission
+
+No page refresh.
+
+---
+
+# SWEETALERT2 REQUIREMENTS
+
+Success:
+
+```text id="7p4k2v"
+Activity Submitted Successfully
+```
+
+---
+
+Error:
+
+```text id="m1q8r6"
+Unable To Save Activity
+```
+
+---
+
+Warning:
+
+```text id="x5n3w9"
+Please Complete Required Fields
+```
+
+---
+
+# SECURITY REQUIREMENTS
+
+Implement:
+
+✓ Activity Eligibility Validation
+
+✓ File Validation
+
+✓ MIME Validation
+
+✓ Upload Security
+
+✓ Role Permissions
+
+✓ Audit Logging
+
+---
+
+# AUDIT LOGGING
+
+Log:
+
+* Activity Creation
+* Activity Submission
+* Activity Review
+* Feedback Creation
+
+---
+
+# TESTING REQUIREMENTS
+
+Verify:
+
+✓ Activity Creation Works
+
+✓ Draft Save Works
+
+✓ Activity Submission Works
+
+✓ Evidence Upload Works
+
+✓ Multiple Files Supported
+
+✓ Activity History Works
+
+✓ Supervisor Review Works
+
+✓ Feedback Works
+
+✓ Student Feedback Access Works
+
+✓ Compliance Tracking Works
+
+✓ Monitoring Dashboards Work
+
+---
+
+# PHASE 3 COMPLETION CRITERIA
+
+Phase 3 is complete only when:
+
+✓ Students can create activities.
+
+✓ Draft workflow works.
+
+✓ Activity submission works.
+
+✓ Evidence uploads work.
+
+✓ Multiple file uploads work.
+
+✓ Activity history works.
+
+✓ Supervisor reviews work.
+
+✓ Feedback works.
+
+✓ Students can view feedback.
+
+✓ Progress tracking works.
+
+✓ Compliance monitoring works.
+
+✓ Audit logs generated.
+
+Do not proceed to Phase 4 until all Phase 3 requirements have been fully implemented, tested, and verified.

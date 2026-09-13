@@ -1,0 +1,603 @@
+# SCREEN AND PAGE ARCHITECTURE
+
+## OVERVIEW
+
+This document defines every page, screen, form, modal, and major interface within the SIWES Monitoring and Attendance System.
+
+It serves as the UI blueprint for frontend and backend development.
+
+---
+
+# PUBLIC PAGES
+
+## Login Page
+
+### Features
+
+* Username / Email
+* Password
+* Remember Me
+* Login Button
+* Forgot Password
+
+---
+
+## Forgot Password Page
+
+### Features
+
+* Email Input
+* Reset Request
+
+---
+
+## Reset Password Page
+
+### Features
+
+* New Password
+* Confirm Password
+
+---
+
+# ADMIN MODULE PAGES
+
+---
+
+## Dashboard
+
+### Statistics
+
+* Total Students
+* Total Coordinators
+* Total Supervisors
+* Total Organizations
+* Active Placements
+* Attendance Today
+* Current SIWES Exercise
+
+### Analytics
+
+* Attendance Trends
+* Activity Trends
+* Completion Rate
+
+---
+
+# Academic Structure
+
+---
+
+## Faculty Management
+
+### Pages
+
+* Faculty List
+* Add Faculty
+* Edit Faculty
+
+---
+
+## Department Management
+
+### Pages
+
+* Department List
+* Add Department
+* Edit Department
+
+---
+
+## Programme Management
+
+### Pages
+
+* Programme List
+* Add Programme
+* Edit Programme
+
+---
+
+## Level Management
+
+### Pages
+
+* Level List
+* Add Level
+* Edit Level
+
+---
+
+## Study Mode Management
+
+### Pages
+
+* Mode List
+* Add Mode
+* Edit Mode
+
+---
+
+## Academic Session Management
+
+### Pages
+
+* Session List
+* Add Session
+* Edit Session
+* Set Current Session
+
+---
+
+# User Management
+
+---
+
+## Student Management
+
+### Pages
+
+* Student List
+* Add Student
+* Edit Student
+* View Student
+* Import Students
+
+---
+
+## Coordinator Management
+
+### Pages
+
+* Coordinator List
+* Add Coordinator
+* Edit Coordinator
+
+---
+
+## Supervisor Management
+
+### Pages
+
+* Supervisor List
+* Add Supervisor
+* Edit Supervisor
+
+---
+
+## Administrator Management
+
+### Pages
+
+* Administrator List
+* Add Administrator
+* Edit Administrator
+
+---
+
+# SIWES Management
+
+---
+
+## SIWES Exercise Management
+
+### Pages
+
+* Exercise List
+* Create Exercise
+* Edit Exercise
+
+---
+
+## Organization Management
+
+### Pages
+
+* Organization List
+* Add Organization
+* Edit Organization
+* View Organization
+
+---
+
+## Placement Management
+
+### Pages
+
+* Placement List
+* Placement Details
+* Placement Approval
+
+---
+
+# Reports
+
+### Pages
+
+* Attendance Reports
+* Activity Reports
+* Evaluation Reports
+* Completion Reports
+
+---
+
+# Audit Logs
+
+### Pages
+
+* Audit Log List
+* Activity Details
+
+---
+
+# Settings
+
+### Pages
+
+* Institution Settings
+* System Settings
+
+---
+
+# COORDINATOR MODULE PAGES
+
+---
+
+## Dashboard
+
+### Statistics
+
+* Department Students
+* Pending Requests
+* Placements
+* Attendance Compliance
+
+---
+
+# Student Management
+
+### Pages
+
+* Student List
+* View Student
+* Import Students
+
+---
+
+# Organization Management
+
+### Pages
+
+* Organization List
+* Add Organization
+* Edit Organization
+
+---
+
+# Organization Requests
+
+### Pages
+
+* Pending Requests
+* Approved Requests
+* Rejected Requests
+* Request Details
+
+---
+
+# Placement Management
+
+### Pages
+
+* Placement List
+* Create Placement
+* Assign Supervisor
+* Approve Placement
+
+---
+
+# Attendance Monitoring
+
+### Pages
+
+* Attendance List
+* Attendance Analytics
+* Attendance Details
+
+---
+
+# Activity Monitoring
+
+### Pages
+
+* Activity List
+* Activity Details
+* Feedback Review
+
+---
+
+# Reports
+
+### Pages
+
+* Department Reports
+* Attendance Reports
+* Activity Reports
+
+---
+
+# SUPERVISOR MODULE PAGES
+
+---
+
+## Dashboard
+
+### Statistics
+
+* Assigned Students
+* Pending Reviews
+* Pending Evaluations
+
+---
+
+# Assigned Students
+
+### Pages
+
+* Student List
+* Student Profile
+
+---
+
+# Attendance Monitoring
+
+### Pages
+
+* Attendance List
+* Attendance Details
+
+### Attendance Details
+
+Display:
+
+* GPS Coordinates
+* Distance
+* Attendance Selfie
+
+---
+
+# Activity Monitoring
+
+### Pages
+
+* Activity List
+* Activity Details
+
+---
+
+# Feedback
+
+### Pages
+
+* Create Feedback
+* Feedback History
+
+---
+
+# Evaluation
+
+### Pages
+
+* Evaluation List
+* Create Evaluation
+* View Evaluation
+
+---
+
+# STUDENT MODULE PAGES
+
+---
+
+## Dashboard
+
+### Cards
+
+* SIWES Status
+* Placement Information
+* Assigned Supervisor
+* Attendance Status
+* SIWES Countdown
+
+---
+
+# Profile
+
+### Pages
+
+* View Profile
+* Update Profile
+* Change Password
+
+---
+
+# Organization Requests
+
+### Pages
+
+* Submit Request
+* Request History
+* Request Details
+
+---
+
+# Placement Information
+
+### Pages
+
+* Placement Details
+* Organization Details
+* Supervisor Information
+
+---
+
+# Attendance
+
+### Pages
+
+* Mark Attendance
+* Attendance History
+* Attendance Calendar
+
+---
+
+## Mark Attendance Page
+
+### Components
+
+* Organization Information
+* GPS Status
+* Camera Capture
+* Attendance Button
+
+---
+
+# Activities
+
+### Pages
+
+* Submit Activity
+* Activity History
+* Activity Details
+
+---
+
+## Submit Activity
+
+### Components
+
+* Activity Title
+* Category
+* Description
+* Learning Outcome
+* Evidence Upload
+
+---
+
+# Feedback
+
+### Pages
+
+* Feedback List
+* Feedback Details
+
+---
+
+# Evaluation
+
+### Pages
+
+* Evaluation Result
+* Evaluation Details
+
+---
+
+# SHARED MODALS
+
+## Confirmation Modal
+
+Used For:
+
+* Delete
+* Approve
+* Reject
+
+---
+
+## View Details Modal
+
+Used For:
+
+* Students
+* Organizations
+* Activities
+* Placements
+
+---
+
+## Upload Modal
+
+Used For:
+
+* Student Import
+* Evidence Upload
+
+---
+
+# GLOBAL COMPONENTS
+
+### Navbar
+
+* Notifications
+* User Menu
+* Logout
+
+---
+
+### Sidebar
+
+Role-Based Navigation
+
+---
+
+### Footer
+
+System Information
+
+---
+
+### Notification Center
+
+* Organization Approved
+* Placement Approved
+* Feedback Added
+* Evaluation Completed
+
+---
+
+# TOTAL ESTIMATED SCREENS
+
+| Role          | Approx. Screens |
+| ------------- | --------------- |
+| Admin         | 25+             |
+| Coordinator   | 15+             |
+| Supervisor    | 10+             |
+| Student       | 12+             |
+| Shared/Public | 5+              |
+
+Total:
+
+```text
+65+ Screens
+```
+
+---
+
+# FINAL GOAL
+
+Every page within the system should support:
+
+✓ Role-Based Access
+
+✓ AJAX Operations
+
+✓ SweetAlert Notifications
+
+✓ Mobile Responsiveness
+
+✓ Consistent UI Design
+
+✓ Audit Logging
+
+✓ Security Validation
+
+✓ Reusable Components

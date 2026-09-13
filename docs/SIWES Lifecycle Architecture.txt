@@ -1,0 +1,602 @@
+# SIWES LIFECYCLE AND PLACEMENT ARCHITECTURE
+
+## OVERVIEW
+
+The SIWES Lifecycle Architecture defines how students move through the industrial training process from eligibility determination to final completion of SIWES.
+
+This architecture serves as the operational workflow of the entire system and connects all major modules including:
+
+* Student Management
+* Organization Management
+* Placement Management
+* Attendance Monitoring
+* Activity Tracking
+* Supervision
+* Evaluation
+* Reporting
+
+The lifecycle ensures that every student follows a structured and verifiable process throughout the SIWES exercise.
+
+---
+
+# SIWES LIFECYCLE FLOW
+
+```text id="8r8pnm"
+Student Imported
+        │
+        ▼
+SIWES Eligibility Check
+        │
+        ▼
+Organization Request
+OR
+Coordinator Assignment
+        │
+        ▼
+Organization Approval
+        │
+        ▼
+Placement Approval
+        │
+        ▼
+Supervisor Assignment
+        │
+        ▼
+SIWES Countdown
+        │
+        ▼
+SIWES Start Date
+        │
+        ▼
+Attendance Monitoring
+        │
+        ▼
+Activity Tracking
+        │
+        ▼
+Supervisor Feedback
+        │
+        ▼
+Evaluation
+        │
+        ▼
+SIWES Completion
+```
+
+---
+
+# SIWES CONFIGURATION MANAGEMENT
+
+## Purpose
+
+Provide institution-wide control of each SIWES exercise.
+
+---
+
+## SIWES Exercise Setup
+
+Administrator should be able to create and manage SIWES exercises.
+
+Example:
+
+```text id="o6s9yo"
+2025/2026 SIWES Exercise
+```
+
+---
+
+## Configuration Fields
+
+```text id="vbzyu4"
+Exercise Name
+
+Academic Session
+
+Start Date
+
+End Date
+
+Attendance Radius
+
+Eligible Levels
+
+Status
+```
+
+---
+
+## Example
+
+```text id="6g0d4y"
+Exercise Name:
+2025/2026 SIWES Exercise
+
+Academic Session:
+2025/2026
+
+Start Date:
+01-Aug-2026
+
+End Date:
+31-Jan-2027
+
+Attendance Radius:
+100 Meters
+
+Eligible Levels:
+ND II
+HND I
+```
+
+---
+
+# SIWES ELIGIBILITY
+
+## Purpose
+
+Determine students eligible for SIWES participation.
+
+---
+
+## Eligibility Rules
+
+A student is eligible only if:
+
+* Student belongs to current session.
+* Student belongs to approved level.
+* Student account is active.
+* Student is registered in the system.
+
+---
+
+## Eligible Examples
+
+```text id="80xg6m"
+ND II
+
+HND I
+```
+
+---
+
+## Non-Eligible Examples
+
+```text id="w0znaw"
+ND I
+
+HND II
+```
+
+---
+
+# STUDENT SIWES STATUS MANAGEMENT
+
+Each student should have a SIWES status.
+
+---
+
+## Status Types
+
+### Not Eligible
+
+Example:
+
+```text id="h9x18z"
+You are not eligible for SIWES in your current level.
+```
+
+---
+
+### Awaiting Placement
+
+Example:
+
+```text id="0g6v6n"
+You have not been assigned to any organization yet.
+```
+
+---
+
+### Placement Pending Approval
+
+Example:
+
+```text id="r0xjxe"
+Your placement request is awaiting approval.
+```
+
+---
+
+### Placement Approved
+
+Example:
+
+```text id="s07hyy"
+Your placement has been approved.
+```
+
+---
+
+### SIWES Starts Soon
+
+Example:
+
+```text id="knwukr"
+SIWES begins in 14 days.
+```
+
+---
+
+### SIWES Active
+
+Example:
+
+```text id="7kmhpn"
+Attendance and activity submission are available.
+```
+
+---
+
+### SIWES Completed
+
+Example:
+
+```text id="w78gki"
+Your SIWES exercise has been completed.
+```
+
+---
+
+# ORGANIZATION MANAGEMENT ARCHITECTURE
+
+Organizations can enter the system through two different workflows.
+
+---
+
+# WORKFLOW A: STUDENT ORGANIZATION REQUEST
+
+## Purpose
+
+Allow students to find organizations independently.
+
+This reflects how SIWES operates in most institutions.
+
+---
+
+## Student Submission
+
+Student submits:
+
+```text id="3wwxmr"
+Organization Name
+
+Contact Person
+
+Phone Number
+
+Email
+
+Address
+
+Latitude
+
+Longitude
+```
+
+---
+
+## Request Status
+
+Every request must have status:
+
+```text id="64it0r"
+Pending
+
+Approved
+
+Rejected
+```
+
+---
+
+## Review Process
+
+Department SIWES Coordinator reviews request.
+
+Actions:
+
+* Approve
+* Reject
+* Request Correction
+
+---
+
+## Approved Request
+
+If approved:
+
+* Organization becomes active.
+* Placement process begins.
+
+---
+
+# WORKFLOW B: COORDINATOR-CREATED ORGANIZATION
+
+## Purpose
+
+Allow coordinators to create organizations directly.
+
+---
+
+## Coordinator Actions
+
+Can:
+
+* Create Organization
+* Edit Organization
+* Deactivate Organization
+* Assign Students
+
+---
+
+## Benefits
+
+Useful when departments already maintain lists of approved organizations.
+
+---
+
+# PLACEMENT MANAGEMENT ARCHITECTURE
+
+## Purpose
+
+Link students to approved organizations.
+
+---
+
+## Placement Creation
+
+A placement contains:
+
+```text id="o2i53k"
+Student
+
+Organization
+
+Assigned Supervisor
+
+Start Date
+
+End Date
+
+Approval Status
+```
+
+---
+
+## Placement Status
+
+```text id="q7zspm"
+Pending
+
+Approved
+
+Rejected
+
+Completed
+```
+
+---
+
+## Approval Process
+
+Coordinator reviews placement.
+
+If approved:
+
+* Placement becomes active.
+* Student gains SIWES access.
+
+---
+
+# SUPERVISOR ASSIGNMENT
+
+## Purpose
+
+Assign industrial supervisors to students.
+
+---
+
+## Assignment Methods
+
+### Single Assignment
+
+Assign one student.
+
+---
+
+### Bulk Assignment
+
+Assign multiple students simultaneously.
+
+Useful for:
+
+* ND II Students
+* HND I Students
+
+---
+
+## Supervisor Scope
+
+Supervisor can only access assigned students.
+
+Cannot access unrelated students.
+
+---
+
+# STUDENT DASHBOARD STATUS SYSTEM
+
+The dashboard should continuously display the student's SIWES state.
+
+---
+
+## Before Placement
+
+Display:
+
+```text id="jkx4my"
+Awaiting Placement
+```
+
+---
+
+## Pending Approval
+
+Display:
+
+```text id="dyhtf3"
+Placement Pending Approval
+```
+
+---
+
+## Approved Placement
+
+Display:
+
+```text id="t5f72g"
+Placement Approved
+```
+
+Organization details visible.
+
+---
+
+# SIWES COUNTDOWN SYSTEM
+
+## Purpose
+
+Prepare students before SIWES begins.
+
+---
+
+## Countdown Display
+
+When placement is approved but SIWES has not started:
+
+```text id="3md2md"
+SIWES Begins In
+
+14 Days
+
+08 Hours
+
+22 Minutes
+```
+
+---
+
+## Benefits
+
+Students know exactly when attendance becomes available.
+
+---
+
+# SIWES ACTIVATION RULE
+
+Attendance and activities should only become available when:
+
+```text id="gk4i5o"
+Current Date >= SIWES Start Date
+```
+
+and
+
+```text id="4baxoq"
+Current Date <= SIWES End Date
+```
+
+---
+
+# ATTENDANCE ACTIVATION
+
+Attendance module becomes active only when:
+
+✓ Placement Approved
+
+✓ SIWES Active
+
+✓ Student Eligible
+
+---
+
+Otherwise attendance remains locked.
+
+---
+
+# ACTIVITY ACTIVATION
+
+Activity submission becomes available only when:
+
+✓ Placement Approved
+
+✓ SIWES Active
+
+---
+
+# SIWES COMPLETION
+
+At end date:
+
+```text id="7jztx8"
+Current Date > End Date
+```
+
+System automatically changes student status to:
+
+```text id="7ahwm9"
+SIWES Completed
+```
+
+---
+
+# COMPLETION REQUIREMENTS
+
+Before SIWES can be marked complete:
+
+System verifies:
+
+* Attendance Records Exist
+* Activities Submitted
+* Evaluation Completed
+
+---
+
+# COMPLETION DASHBOARD
+
+Student sees:
+
+```text id="qgk1gb"
+SIWES Exercise Completed
+```
+
+---
+
+Supervisor sees:
+
+```text id="qkztx4"
+Evaluation Completed
+```
+
+---
+
+Coordinator sees:
+
+```text id="zqjlwm"
+Student Successfully Completed SIWES
+```
+
+---
+
+# ARCHITECTURAL GOAL
+
+The SIWES Lifecycle Architecture should provide a structured, traceable, and transparent workflow that guides every student from eligibility determination to successful completion of industrial training while ensuring institutional oversight, supervisor engagement, attendance accountability, and proper documentation throughout the SIWES exercise.

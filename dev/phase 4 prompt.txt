@@ -1,0 +1,807 @@
+# PHASE 4 IMPLEMENTATION PROMPT
+
+## IMPORTANT
+
+Phase 1, Phase 2, and Phase 3 have been completed successfully.
+
+Before starting Phase 4, verify that the following modules are fully functional:
+
+✓ Authentication Module
+
+✓ Academic Structure Module
+
+✓ User Management Module
+
+✓ SIWES Configuration Module
+
+✓ Organization Module
+
+✓ Organization Request Module
+
+✓ Placement Module
+
+✓ SIWES Status Module
+
+✓ Attendance Module
+
+✓ GPS Verification Module
+
+✓ Activity Tracking Module
+
+✓ Evidence Management Module
+
+✓ Feedback Module
+
+✓ Progress Monitoring Module
+
+Do not modify completed modules unless fixing defects.
+
+---
+
+# CURRENT IMPLEMENTATION SCOPE
+
+## IMPLEMENT ONLY PHASE 4
+
+This is the final implementation phase.
+
+Focus strictly on:
+
+### Student Evaluation
+
+### Performance Assessment
+
+### Reporting
+
+### Analytics
+
+### Compliance Monitoring
+
+### SIWES Completion
+
+### Final Dashboard Enhancements
+
+---
+
+# PHASE 4 OBJECTIVE
+
+Build a complete SIWES assessment, reporting, and monitoring framework that allows institutions to evaluate students, generate reports, analyze participation, monitor compliance, and formally complete the SIWES lifecycle.
+
+---
+
+# MODULES TO IMPLEMENT
+
+```text id="d9k3m1"
+Student Evaluation
+
+↓
+
+Performance Summary
+
+↓
+
+Attendance Reports
+
+↓
+
+Activity Reports
+
+↓
+
+Evaluation Reports
+
+↓
+
+SIWES Completion Reports
+
+↓
+
+Analytics
+
+↓
+
+Compliance Monitoring
+
+↓
+
+SIWES Completion Workflow
+```
+
+---
+
+# STEP 1: DATABASE IMPLEMENTATION
+
+Create migrations and models for:
+
+## evaluations
+
+Use the Database Dictionary exactly.
+
+Do not modify documented fields.
+
+---
+
+## Evaluation Table
+
+Must contain:
+
+```text id="e7m2r4"
+student_id
+
+placement_id
+
+supervisor_id
+
+attendance_score
+
+activity_score
+
+remarks
+
+recommendation
+
+status
+
+submitted_at
+```
+
+---
+
+# STEP 2: EVALUATION ENGINE
+
+Create:
+
+## EvaluationService
+
+This service handles all evaluation logic.
+
+---
+
+## Evaluation Eligibility
+
+Student must have:
+
+✓ Approved Placement
+
+✓ Attendance Records
+
+✓ Activity Records
+
+✓ Assigned Supervisor
+
+---
+
+Only assigned supervisors can evaluate students.
+
+---
+
+# STEP 3: STUDENT EVALUATION FORM
+
+Implement:
+
+## Evaluation Form
+
+Fields:
+
+### Attendance Score
+
+Numeric score.
+
+---
+
+### Activity Score
+
+Numeric score.
+
+---
+
+### Remarks
+
+Long text observations.
+
+---
+
+### Recommendation
+
+Options:
+
+```text id="k4r9m2"
+Excellent
+
+Very Good
+
+Good
+
+Fair
+
+Poor
+```
+
+---
+
+# STEP 4: EVALUATION STATUS WORKFLOW
+
+Statuses:
+
+```text id="m8w3q7"
+Draft
+
+Submitted
+
+Completed
+```
+
+---
+
+Workflow:
+
+```text id="x1v5n8"
+Draft
+
+↓
+
+Submitted
+
+↓
+
+Completed
+```
+
+---
+
+Completed evaluations become read-only.
+
+---
+
+# STEP 5: STUDENT PERFORMANCE SUMMARY
+
+Create:
+
+## Student Performance Profile
+
+Display:
+
+* Student Information
+* Placement Information
+* Organization Information
+* Attendance Statistics
+* Activity Statistics
+* Supervisor Feedback
+* Evaluation Summary
+
+---
+
+## Dashboard Cards
+
+Display:
+
+### Attendance Rate
+
+### Activities Submitted
+
+### Feedback Count
+
+### Evaluation Status
+
+---
+
+# STEP 6: ATTENDANCE REPORTING
+
+Create:
+
+## Student Attendance Report
+
+---
+
+## Department Attendance Report
+
+---
+
+## Organization Attendance Report
+
+---
+
+## Institution Attendance Report
+
+---
+
+Filters:
+
+* Faculty
+* Department
+* Programme
+* Level
+* Session
+* Organization
+* Date Range
+
+---
+
+# STEP 7: ACTIVITY REPORTING
+
+Create:
+
+## Student Activity Report
+
+---
+
+## Department Activity Report
+
+---
+
+## Organization Activity Report
+
+---
+
+## Institution Activity Report
+
+---
+
+Include:
+
+* Activities Submitted
+* Evidence Uploaded
+* Feedback Count
+
+---
+
+# STEP 8: EVALUATION REPORTING
+
+Create:
+
+## Student Evaluation Report
+
+---
+
+## Department Evaluation Report
+
+---
+
+## Institution Evaluation Report
+
+---
+
+Include:
+
+* Evaluation Statistics
+* Recommendations
+* Completion Status
+
+---
+
+# STEP 9: SIWES COMPLETION REPORTING
+
+Create:
+
+## Completion Reports
+
+Display:
+
+### Students Eligible
+
+### Students Placed
+
+### Students Completed
+
+### Students Pending Evaluation
+
+---
+
+## Completion Rate
+
+Example:
+
+```text id="q6n2v8"
+95%
+```
+
+---
+
+# STEP 10: ADMIN ANALYTICS DASHBOARD
+
+Implement:
+
+## Student Analytics
+
+Display:
+
+* Total Students
+* Eligible Students
+* Active Students
+
+---
+
+## Placement Analytics
+
+Display:
+
+* Active Placements
+* Completed Placements
+
+---
+
+## Attendance Analytics
+
+Display:
+
+* Daily Attendance Trend
+* Monthly Attendance Trend
+
+---
+
+## Activity Analytics
+
+Display:
+
+* Activity Submission Trends
+
+---
+
+## Evaluation Analytics
+
+Display:
+
+* Evaluation Completion Rate
+* Recommendation Distribution
+
+---
+
+Use:
+
+### Chart.js
+
+for visual analytics.
+
+---
+
+# STEP 11: COORDINATOR ANALYTICS
+
+Display:
+
+* Department Students
+* Attendance Compliance
+* Activity Compliance
+* Evaluation Completion
+
+---
+
+Provide:
+
+* Department Trends
+* Department Performance Indicators
+
+---
+
+# STEP 12: SUPERVISOR ANALYTICS
+
+Display:
+
+* Assigned Students
+* Completed Evaluations
+* Pending Evaluations
+* Student Attendance Compliance
+
+---
+
+# STEP 13: COMPLIANCE MONITORING ENGINE
+
+Create:
+
+## ComplianceService
+
+Identify:
+
+### Students Without Attendance
+
+---
+
+### Students Without Activities
+
+---
+
+### Students Without Evaluation
+
+---
+
+### Students With Poor Compliance
+
+---
+
+Provide compliance summaries to:
+
+* Administrators
+* Coordinators
+
+---
+
+# STEP 14: REPORT EXPORT SYSTEM
+
+Implement:
+
+## PDF Export
+
+For:
+
+* Attendance Reports
+* Activity Reports
+* Evaluation Reports
+* Completion Reports
+
+---
+
+## Print View
+
+Create printer-friendly layouts.
+
+---
+
+Reports should preserve:
+
+* Filters
+* Institution Branding
+* Date Range
+
+---
+
+# STEP 15: SIWES COMPLETION WORKFLOW
+
+Implement automatic completion process.
+
+---
+
+Workflow:
+
+```text id="f2k8m4"
+Placement Approved
+
+↓
+
+Attendance Tracking
+
+↓
+
+Activity Tracking
+
+↓
+
+Supervisor Feedback
+
+↓
+
+Evaluation Completed
+
+↓
+
+SIWES Completed
+```
+
+---
+
+Update student status:
+
+```text id="a7v1r5"
+SIWES Completed
+```
+
+---
+
+# STEP 16: FINAL DASHBOARD ENHANCEMENTS
+
+---
+
+## Administrator Dashboard
+
+Display:
+
+* Completion Rate
+* Attendance Compliance
+* Activity Compliance
+* Evaluation Completion
+
+---
+
+## Coordinator Dashboard
+
+Display:
+
+* Department Performance
+* Students Requiring Attention
+
+---
+
+## Supervisor Dashboard
+
+Display:
+
+* Pending Evaluations
+* Student Performance
+
+---
+
+## Student Dashboard
+
+Display:
+
+* Attendance Summary
+* Activity Summary
+* Evaluation Result
+* Completion Status
+
+---
+
+# UI REQUIREMENTS
+
+Use:
+
+* Bootstrap 5
+* Chart.js
+* DataTables
+* Select2
+* SweetAlert2
+
+---
+
+All reports must support:
+
+✓ Filtering
+
+✓ Searching
+
+✓ Pagination
+
+✓ Exporting
+
+✓ Printing
+
+---
+
+# AJAX REQUIREMENTS
+
+Use AJAX for:
+
+* Evaluation Submission
+* Report Filtering
+* Analytics Loading
+* Dashboard Refresh
+
+No page refresh.
+
+---
+
+# SWEETALERT2 REQUIREMENTS
+
+Success:
+
+```text id="h3m7q2"
+Evaluation Submitted Successfully
+```
+
+---
+
+Error:
+
+```text id="n5v8r1"
+Unable To Complete Operation
+```
+
+---
+
+Warning:
+
+```text id="p9k2w6"
+Please Complete Required Fields
+```
+
+---
+
+# SECURITY REQUIREMENTS
+
+Implement:
+
+✓ Role Permissions
+
+✓ Evaluation Ownership Validation
+
+✓ Report Access Validation
+
+✓ Export Permission Validation
+
+✓ Audit Logging
+
+---
+
+# AUDIT LOGGING
+
+Log:
+
+* Evaluation Creation
+* Evaluation Submission
+* Report Export
+* Completion Processing
+
+---
+
+# TESTING REQUIREMENTS
+
+Verify:
+
+✓ Evaluation Workflow Works
+
+✓ Evaluation Locking Works
+
+✓ Attendance Reports Work
+
+✓ Activity Reports Work
+
+✓ Evaluation Reports Work
+
+✓ Completion Reports Work
+
+✓ Analytics Accurate
+
+✓ Compliance Engine Works
+
+✓ PDF Export Works
+
+✓ Print View Works
+
+✓ Dashboard Enhancements Work
+
+✓ Audit Logs Generated
+
+---
+
+# PHASE 4 COMPLETION CRITERIA
+
+Phase 4 is complete only when:
+
+✓ Student evaluation works correctly.
+
+✓ Performance summaries work correctly.
+
+✓ Attendance reports work correctly.
+
+✓ Activity reports work correctly.
+
+✓ Evaluation reports work correctly.
+
+✓ Completion reports work correctly.
+
+✓ Analytics dashboards work correctly.
+
+✓ Compliance monitoring works correctly.
+
+✓ PDF export works correctly.
+
+✓ Print layouts work correctly.
+
+✓ SIWES completion workflow works correctly.
+
+✓ Audit logs generated.
+
+---
+
+# FINAL PROJECT COMPLETION CRITERIA
+
+The project is considered complete only when:
+
+✓ Phase 1 completed.
+
+✓ Phase 2 completed.
+
+✓ Phase 3 completed.
+
+✓ Phase 4 completed.
+
+✓ Security requirements implemented.
+
+✓ Development standards followed.
+
+✓ Database integrity maintained.
+
+✓ Role permissions enforced.
+
+✓ Mobile responsiveness verified.
+
+✓ Production deployment ready.
+
+At this stage, the SIWES Monitoring and Attendance System should be fully operational and capable of managing the entire SIWES lifecycle from student onboarding to final evaluation and institutional reporting.

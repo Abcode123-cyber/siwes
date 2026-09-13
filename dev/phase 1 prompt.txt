@@ -1,0 +1,697 @@
+# PHASE 1 IMPLEMENTATION PROMPT
+
+## IMPORTANT
+
+You have already completed the Project Discovery Phase and have read all documentation inside the `/docs` directory.
+
+You now understand:
+
+* Project Architecture
+* User Roles
+* Academic Structure
+* SIWES Lifecycle
+* Database Design
+* Security Rules
+* Development Standards
+* UI/UX Requirements
+* Business Rules
+
+You may now begin implementation.
+
+---
+
+# CURRENT IMPLEMENTATION SCOPE
+
+## IMPLEMENT ONLY PHASE 1
+
+Do NOT implement:
+
+* Attendance Module
+* GPS Verification
+* Selfie Capture
+* Activity Tracking
+* Feedback
+* Evaluation
+* Reporting
+* Analytics
+
+These belong to later phases.
+
+Focus strictly on Phase 1.
+
+---
+
+# PHASE 1 OBJECTIVE
+
+Build the complete system foundation.
+
+At the end of Phase 1, the institution should be able to:
+
+* Configure academic structure
+* Manage users
+* Configure SIWES exercises
+* Manage organizations
+* Process organization requests
+* Create placements
+* Assign supervisors
+* Track SIWES statuses
+* Access dashboards
+
+No attendance or activity functionality should exist yet.
+
+---
+
+# DEVELOPMENT STANDARDS
+
+Strictly follow all documented standards.
+
+Must use:
+
+* PHP 8.2+
+* CodeIgniter 4
+* MySQL 8+
+* Bootstrap 5
+* jQuery
+* AJAX
+* SweetAlert2
+* DataTables
+* Select2
+
+---
+
+# ARCHITECTURE REQUIREMENTS
+
+Must follow:
+
+```text
+Controller
+     ↓
+Service
+     ↓
+Model
+     ↓
+Database
+```
+
+---
+
+Controllers:
+
+* Thin
+* No business logic
+
+---
+
+Services:
+
+* All business rules
+* All workflow logic
+
+---
+
+Models:
+
+* Database operations only
+
+---
+
+# STEP 1: DATABASE IMPLEMENTATION
+
+Create migrations and models ONLY for Phase 1 tables.
+
+Implement:
+
+### users
+
+### faculties
+
+### departments
+
+### programmes
+
+### levels
+
+### study_modes
+
+### academic_sessions
+
+### administrators
+
+### coordinators
+
+### supervisors
+
+### students
+
+### siwes_exercises
+
+### siwes_exercise_levels
+
+### organizations
+
+### organization_requests
+
+### placements
+
+### notifications
+
+### audit_logs
+
+### settings
+
+Use the Database Dictionary exactly.
+
+Do not modify field names.
+
+Do not remove fields.
+
+---
+
+# STEP 2: AUTHENTICATION MODULE
+
+Implement:
+
+## Unified Login
+
+Single login page for:
+
+* Administrator
+* Coordinator
+* Supervisor
+* Student
+
+---
+
+## Features
+
+* Login
+* Logout
+* Password Change
+* Password Reset
+* Session Management
+
+---
+
+## Role Detection
+
+After login:
+
+Automatically redirect:
+
+```text
+Admin → Admin Dashboard
+
+Coordinator → Coordinator Dashboard
+
+Supervisor → Supervisor Dashboard
+
+Student → Student Dashboard
+```
+
+---
+
+# STEP 3: ACADEMIC STRUCTURE MODULE
+
+Implement full CRUD.
+
+---
+
+## Faculties
+
+* Create
+* Edit
+* Activate
+* Deactivate
+* List
+
+---
+
+## Departments
+
+* Create
+* Edit
+* Activate
+* Deactivate
+* List
+
+---
+
+## Programmes
+
+* Create
+* Edit
+* Activate
+* Deactivate
+* List
+
+---
+
+## Levels
+
+* Create
+* Edit
+* Activate
+* Deactivate
+* List
+
+---
+
+## Study Modes
+
+* Create
+* Edit
+* Activate
+* Deactivate
+* List
+
+---
+
+## Academic Sessions
+
+* Create
+* Edit
+* Activate
+* Deactivate
+* Set Current Session
+
+---
+
+# STEP 4: USER MANAGEMENT MODULE
+
+Implement:
+
+---
+
+## Administrator Management
+
+* Create
+* Edit
+* Activate
+* Deactivate
+
+---
+
+## Coordinator Management
+
+* Create
+* Edit
+* Assign Department
+* Activate
+* Deactivate
+
+---
+
+## Supervisor Management
+
+* Create
+* Edit
+* Activate
+* Deactivate
+
+---
+
+## Student Management
+
+* Create
+* Edit
+* Activate
+* Deactivate
+* View Profile
+
+---
+
+## Student Import
+
+Support:
+
+* Excel
+* CSV
+
+Import:
+
+* Matric Number
+* Student Name
+* Faculty
+* Department
+* Programme
+* Level
+* Study Mode
+* Session
+
+Validate:
+
+* Duplicate Matric Number
+* Invalid Academic Structure
+
+---
+
+# STEP 5: SIWES CONFIGURATION MODULE
+
+Implement:
+
+## SIWES Exercise Management
+
+Create:
+
+* Exercise Name
+* Session
+* Start Date
+* End Date
+* Attendance Radius
+
+---
+
+## Eligible Levels
+
+Allow multiple eligible levels.
+
+Example:
+
+```text
+ND II
+
+HND I
+```
+
+---
+
+## Status
+
+* Active
+* Inactive
+
+---
+
+# STEP 6: ORGANIZATION MODULE
+
+Implement:
+
+## Organization Management
+
+Create:
+
+* Organization Name
+* Contact Person
+* Phone
+* Email
+* Address
+* Latitude
+* Longitude
+
+---
+
+Features:
+
+* Create
+* Edit
+* View
+* Activate
+* Deactivate
+
+---
+
+# STEP 7: ORGANIZATION REQUEST MODULE
+
+Student can:
+
+* Submit Organization Request
+* View Request Status
+
+---
+
+Coordinator can:
+
+* Approve Request
+* Reject Request
+* Add Remarks
+
+---
+
+Status:
+
+```text
+Pending
+
+Approved
+
+Rejected
+```
+
+---
+
+Approved requests should automatically create organization records.
+
+---
+
+# STEP 8: PLACEMENT MODULE
+
+Implement:
+
+## Placement Creation
+
+Placement requires:
+
+* Student
+* Organization
+* Supervisor
+* SIWES Exercise
+
+---
+
+## Placement Status
+
+```text
+Pending
+
+Approved
+
+Rejected
+
+Completed
+```
+
+---
+
+## Placement Approval
+
+Coordinator can:
+
+* Approve
+* Reject
+
+---
+
+## Supervisor Assignment
+
+Coordinator assigns supervisor.
+
+---
+
+## Rule
+
+One student can only have one active placement per SIWES exercise.
+
+---
+
+# STEP 9: SIWES STATUS MODULE
+
+Implement automatic status tracking.
+
+---
+
+Statuses:
+
+```text
+Not Eligible
+
+Awaiting Placement
+
+Placement Pending Approval
+
+Placement Approved
+
+SIWES Starts Soon
+
+SIWES Active
+
+SIWES Completed
+```
+
+---
+
+Display status on dashboard.
+
+---
+
+# STEP 10: DASHBOARDS
+
+---
+
+## Admin Dashboard
+
+Display:
+
+* Total Students
+* Total Coordinators
+* Total Supervisors
+* Total Organizations
+* Active Placements
+* Current Session
+* Current SIWES Exercise
+
+---
+
+## Coordinator Dashboard
+
+Display:
+
+* Department Students
+* Pending Requests
+* Approved Placements
+* Organizations
+
+---
+
+## Supervisor Dashboard
+
+Display:
+
+* Assigned Students
+* Active Placements
+
+---
+
+## Student Dashboard
+
+Display:
+
+* SIWES Status
+* Placement Information
+* Organization Information
+* Assigned Supervisor
+
+---
+
+If SIWES not started:
+
+Display countdown.
+
+---
+
+# UI REQUIREMENTS
+
+Use:
+
+* Bootstrap 5
+* DataTables
+* Select2
+* SweetAlert2
+
+---
+
+All forms:
+
+AJAX Submission
+
+---
+
+All tables:
+
+Server-Side Pagination
+
+Search
+
+Filtering
+
+Sorting
+
+---
+
+# SECURITY REQUIREMENTS
+
+Implement:
+
+* Password Hashing
+* CSRF Protection
+* XSS Protection
+* Role-Based Access Control
+* Department Data Isolation
+* Audit Logging
+
+---
+
+# AUDIT LOGGING
+
+Log:
+
+* Login
+* Logout
+* Student Creation
+* Student Import
+* Organization Creation
+* Organization Approval
+* Placement Approval
+
+---
+
+# TESTING REQUIREMENTS
+
+Verify:
+
+✓ Authentication
+
+✓ Role Detection
+
+✓ Academic Structure CRUD
+
+✓ Student Import
+
+✓ User Management
+
+✓ SIWES Exercise Management
+
+✓ Organization Management
+
+✓ Organization Request Workflow
+
+✓ Placement Workflow
+
+✓ Supervisor Assignment
+
+✓ Dashboard Statistics
+
+✓ Role Permissions
+
+---
+
+# PHASE 1 COMPLETION CRITERIA
+
+Phase 1 is complete only when:
+
+✓ Authentication works.
+
+✓ Academic structure works.
+
+✓ User management works.
+
+✓ Student import works.
+
+✓ SIWES configuration works.
+
+✓ Organization management works.
+
+✓ Organization request workflow works.
+
+✓ Placement workflow works.
+
+✓ Supervisor assignment works.
+
+✓ SIWES statuses update correctly.
+
+✓ Dashboards function correctly.
+
+✓ Security requirements are enforced.
+
+✓ Audit logs are generated.
+
+Do not proceed to Phase 2 until all Phase 1 requirements are fully implemented and tested.
